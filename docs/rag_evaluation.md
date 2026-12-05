@@ -87,6 +87,52 @@ winner from the five-query development subset alone.
 Stage 1 prepares the protocol and manifest only: no benchmark scores or winning
 configuration have been produced yet.
 
+## Stage 2 commands (retrieval capture only)
+
+Run from the repository root in an environment with `requirements-rag.txt`.
+The default workspace is `data/raw/rag_evaluation/` (ignored by Git). Preparation
+is offline and leaves the original corpora unchanged:
+
+```powershell
+python scripts/evaluate_rag.py --prepare
+```
+
+With BGE-M3 and the chat model loaded in LM Studio as `lmusic-embed` and
+`lmusic-chat`, build the three complete indexes. This embeds the matched corpus
+and can take substantial time; it is not part of the quick unit tests.
+Replace the example tag if your actual model builds differ:
+
+```powershell
+python scripts/evaluate_rag.py --build --model-tag "BGE-M3 Q8_0; Qwen2.5-7B-Instruct Q4_K_M"
+python scripts/evaluate_rag.py --run --model-tag "BGE-M3 Q8_0; Qwen2.5-7B-Instruct Q4_K_M"
+python scripts/evaluate_rag.py --export-candidates
+```
+
+`--run` defaults to the five-query subset. Successful cases are skipped when the
+same command is repeated; failed cases are retried. Fallbacks and empty retrievals
+remain visible in the trace and are not benchmark scores. `--full` selects all
+50 requests; use another `--repeat` number when changing subset/full selection.
+Use a new workspace when inputs, code revision or model settings change. Index
+builds are reused only with matching metadata; unfinished builds require a fresh
+workspace. The model tag is caller-supplied provenance, not model auto-detection.
+
+Results are in `runs/repeat_1/cases/`, with run metadata alongside them. The
+`candidates.unreviewed.json` packet pools retrieved poems across strategies and
+sizes without exposing strategy/rank labels. Copy it for review; re-exporting
+will refuse to overwrite an existing packet. It is not a reviewed reference set:
+reviewers must inspect the full source where needed, add independent candidates,
+and record positive/negative decisions before reference-based scoring.
+
+Offline capture/resume checks:
+
+```powershell
+python -m pytest tests/test_rag_evaluation.py -v
+```
+
+Stage 2 has validated preparation and capture/resume using simulated retrieval.
+It has not built full indexes, run the 45 real retrieval cases, or computed RAGAS
+scores yet. Those practical subset checks follow in Stage 3.
+
 Sources: RAGAS 0.3.8 documentation for
 [precision](https://docs.ragas.io/en/v0.3.8/concepts/metrics/available_metrics/context_precision/),
 [recall](https://docs.ragas.io/en/v0.3.8/concepts/metrics/available_metrics/context_recall/)
