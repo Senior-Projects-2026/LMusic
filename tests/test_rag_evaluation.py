@@ -1,5 +1,6 @@
 """Offline checks for retrieval capture, resume and annotation packets."""
 
+import json
 from dataclasses import replace
 
 import pytest
@@ -126,3 +127,26 @@ def test_annotation_packet_is_blind_deduplicated_and_not_overwritten(capture_set
     assert rows[0]["relevant"] is None
     with pytest.raises(ValueError, match="exists"):
         evaluation.export_candidates(root, 1)
+
+
+def test_prepare_uses_same_deterministic_poem_pool(tmp_path, monkeypatch):
+    monkeypatch.setattr(evaluation, "ROOT", tmp_path)
+    for size, poems in [(2, ["a", "b", "c"]), (4, ["b", "c"]), (8, ["b", "c", "d"])]:
+        path = tmp_path / f"data/corpus/chunks_{size}.jsonl"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            "".join(json.dumps({"poem_id": poem}) + "\n" for poem in poems),
+            encoding="utf-8",
+        )
+    config = {"inputs_sha256": {}, "chunk_sizes": [2, 4, 8]}
+    workspace = tmp_path / "work"
+    info = evaluation.prepare(config, workspace, poem_limit=1)
+    assert len(info["common_poem_ids"]) == 1
+    assert info["scope"] == "development_corpus"
+    assert all(c["poems"] == 1 and c["chunks"] == 1 for c in info["counts"].values())
+    assert evaluation.prepare(config, workspace, poem_limit=1) == info
+    with pytest.raises(ValueError, match="Poem limit changed"):
+        evaluation.prepare(config, workspace)
+    (workspace / "corpus/chunks_2.jsonl").write_text("changed", encoding="utf-8")
+    with pytest.raises(ValueError, match="Prepared corpus changed"):
+        evaluation.prepare(config, workspace, poem_limit=1)

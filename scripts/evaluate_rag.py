@@ -1,4 +1,4 @@
-"""Capture Experiment 2 retrievals; RAGAS scoring is a separate stage."""
+"""Capture/resume Experiment 2 retrievals and score them separately with RAGAS."""
 
 from __future__ import annotations
 
@@ -43,13 +43,15 @@ def load_manifest(path):
     return config, {item["id"]: item for item in golden}
 
 
-def prepare(config, workspace):
+def prepare(config, workspace, poem_limit=None):
     """Freeze a matched poem pool without touching the original corpora."""
     target = workspace / "prepared.json"
     if target.exists():
         info = read_json(target)
         if info["inputs_sha256"] != config["inputs_sha256"]:
             raise ValueError("Workspace belongs to different inputs; use a new folder")
+        if info.get("poem_limit") != poem_limit:
+            raise ValueError("Poem limit changed; use a new workspace")
         for name, expected in info["corpus_sha256"].items():
             if digest(workspace / name) != expected:
                 raise ValueError(f"Prepared corpus changed: {name}")
@@ -68,9 +70,20 @@ def prepare(config, workspace):
     common = set.intersection(*pools.values())
     if not common:
         raise ValueError("No common poems across chunk sizes")
+    if poem_limit is not None:
+        if poem_limit < 1:
+            raise ValueError("poem_limit must be positive")
+        # A deterministic development sample, never a production benchmark.
+        common = set(
+            sorted(common, key=lambda x: hashlib.sha256(x.encode()).hexdigest())[
+                :poem_limit
+            ]
+        )
     info = {
         "inputs_sha256": config["inputs_sha256"],
         "common_poem_ids": sorted(common),
+        "poem_limit": poem_limit,
+        "scope": "development_corpus" if poem_limit else "matched_full_corpus",
         "counts": {},
         "corpus_sha256": {},
     }
@@ -291,22 +304,31 @@ def main(argv=None):
     parser.add_argument("--build", action="store_true")
     parser.add_argument("--run", action="store_true")
     parser.add_argument("--export-candidates", action="store_true")
+    parser.add_argument("--score", action="store_true")
+    parser.add_argument("--references", type=Path, help="Reviewed annotation packet")
+    parser.add_argument("--judge-tag", help="Actual judge model build and quantization")
+    parser.add_argument("--score-name", default="default")
+    parser.add_argument("--poem-limit", type=int, help="Development-only corpus sample")
     parser.add_argument("--full", action="store_true")
     parser.add_argument(
         "--model-tag", help="Actual embedding/chat builds and quantizations"
     )
     parser.add_argument("--repeat", type=int, default=1)
     args = parser.parse_args(argv)
-    if not any((args.prepare, args.build, args.run, args.export_candidates)):
-        parser.error("Select --prepare, --build, --run or --export-candidates")
+    if not any(
+        (args.prepare, args.build, args.run, args.export_candidates, args.score)
+    ):
+        parser.error("Select a preparation, capture, export or scoring action")
     if (args.build or args.run) and not args.model_tag:
         parser.error("--model-tag is required for build/run reproducibility")
     if args.repeat < 1:
         parser.error("--repeat must be positive")
+    if args.score and not args.judge_tag:
+        parser.error("--judge-tag is required for scoring")
     try:
         config, golden = load_manifest(args.manifest)
         if args.prepare or args.build or args.run:
-            info = prepare(config, args.workspace)
+            info = prepare(config, args.workspace, args.poem_limit)
             print("Matched corpora:", info["counts"], flush=True)
         if args.build or args.run:
             settings = experiment_settings(args.workspace)
@@ -326,7 +348,22 @@ def main(argv=None):
             )
         if args.export_candidates:
             print(export_candidates(args.workspace, args.repeat))
+        if args.score:
+            from scripts.rag_scoring import score_run
+
+            failures += score_run(
+                config,
+                args.workspace,
+                args.repeat,
+                args.references,
+                args.judge_tag,
+                args.score_name,
+            )
         return 1 if failures else 0
+    except ImportError as error:
+        parser.exit(
+            1, f"Install requirements-eval.txt in the evaluation venv: {error}\n"
+        )
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"Evaluation setup error: {error}\n")
 

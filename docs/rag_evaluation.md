@@ -22,7 +22,7 @@ Configuration: [`data/evaluation/rag_benchmark.json`](../data/evaluation/rag_ben
 
 ## Metrics and references
 
-Proposed compatibility target: **RAGAS 0.3.8**, whose documented API includes:
+Validated compatibility target: **RAGAS 0.3.8**, whose documented API includes:
 
 | Report column | RAGAS metric | Inputs |
 |---|---|---|
@@ -58,10 +58,8 @@ and identify shared-model runs in the report. Never reuse the Evaluator strategy
 own grades as its benchmark score. RAGAS prompts were designed for QA; document
 this domain limitation for creative lyric requests.
 
-Metric imports, dependencies and LM Studio compatibility must be smoke-tested in
-Stage 3 before treating the proposed RAGAS version as validated. Use a separate
-evaluation virtual environment; the main and RAG requirements conflict on NumPy.
-Do not install new dependencies into the existing environment during Stage 1.
+Use a separate evaluation virtual environment; the main and RAG requirements
+conflict on NumPy. Stage 3 validated the metric imports and LM Studio adapter.
 
 ## Run and reporting rules
 
@@ -132,6 +130,65 @@ python -m pytest tests/test_rag_evaluation.py -v
 Stage 2 has validated preparation and capture/resume using simulated retrieval.
 It has not built full indexes, run the 45 real retrieval cases, or computed RAGAS
 scores yet. Those practical subset checks follow in Stage 3.
+
+## Stage 3: install and score
+
+Use Python 3.12 (tested) or a compatible environment. Do not install the main
+`requirements.txt` in this evaluation venv. The environment and artifacts below
+are ignored by Git:
+
+```powershell
+python -m venv data/raw/rag-eval-venv
+.\data\raw\rag-eval-venv\Scripts\Activate.ps1
+python -m pip install -r requirements-eval.txt
+python -m pip check
+```
+
+For a quick real development run, limit the matched corpus to the same six
+deterministically selected poems at every chunk size. Keep LM Studio running
+with both model identifiers configured:
+
+```powershell
+python scripts/evaluate_rag.py --prepare --poem-limit 6 --workspace data/raw/rag_eval_stage3
+python scripts/evaluate_rag.py --build --run --poem-limit 6 --workspace data/raw/rag_eval_stage3 --model-tag "BGE-M3 Q8_0; Qwen2.5-7B-Instruct Q4_K_M"
+python scripts/evaluate_rag.py --score --workspace data/raw/rag_eval_stage3 --judge-tag "Qwen2.5-7B-Instruct Q4_K_M" --score-name stage3
+```
+
+Without reviewed references, scoring computes Context Relevancy only;
+Precision/Recall stay null with `references_pending`. To enable them, export
+the candidates as described above, copy the packet to a separate file, and
+review every candidate: set `relevant` to true/false, provide `reviewer` and
+`rationale`, and set the packet's top-level `status` to `reviewed`. These are
+human labels, not the Evaluator strategy's grades. Include independent positive
+sources in the same format as needed. All reference poems must belong to this
+workspace's matched corpus. The runtime packet is the scoring input; the manifest's
+pending entries are just the initial annotation checklist.
+
+```powershell
+python scripts/evaluate_rag.py --score --workspace data/raw/rag_eval_stage3 --references data/raw/rag_eval_stage3/runs/repeat_1/candidates.reviewed.json --judge-tag "Qwen2.5-7B-Instruct Q4_K_M" --score-name reviewed
+```
+
+Use a new score name after changing references/judge settings. Results are saved
+under `runs/repeat_1/scores/<score-name>/`, separately from retrievals. Successful
+scores resume without new judge calls; metric errors are retried. Invalid/NaN
+scores and unavailable references remain null with explicit statuses. Recall on
+an empty retrieval can be zero when positive references exist; other undefined
+empty-context scores stay null. Report coverage/no-context rates alongside means.
+
+Validation: **27 tests passed**, including actual RAGAS ID-metric calculations
+on controlled examples. The real development run completed all **45 retrieval
+cases**, with no fallback. Context Relevancy scored **41**; **4** had no contexts.
+Precision/Recall remain pending human labels. These results validate execution,
+not a production winner. Summary: [`stage3_validation.json`](../data/evaluation/stage3_validation.json).
+Raw artifacts are local under `data/raw/rag_eval_stage3/`.
+
+```powershell
+python -m pytest tests/test_rag_evaluation.py tests/test_rag_scoring.py tests/test_ragas_metrics.py -v
+```
+
+For the full experiment, use a new workspace without `--poem-limit`, complete
+reference review, and capture all 50 queries with `--full`. That run and the
+comparison report belong to Stage 4. No production configuration is selected yet.
 
 Sources: RAGAS 0.3.8 documentation for
 [precision](https://docs.ragas.io/en/v0.3.8/concepts/metrics/available_metrics/context_precision/),
