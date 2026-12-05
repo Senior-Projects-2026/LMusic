@@ -14,6 +14,7 @@ only while the server is stopped.
 
 from __future__ import annotations
 
+import warnings
 from pathlib import Path
 from typing import Sequence
 
@@ -33,6 +34,7 @@ class StoreError(RuntimeError):
 def open_local(path: Path) -> QdrantClient:
     """Open the on-disk index, with a clear message if it is locked."""
     path.mkdir(parents=True, exist_ok=True)
+    warnings.filterwarnings("ignore", message="Local mode is not recommended")
     try:
         return QdrantClient(path=str(path))
     except RuntimeError as exc:
@@ -78,23 +80,27 @@ def form_filter(
 def relaxation_ladder(
     n_lines: int | None, rhyme_scheme: str | None, syllables: int | None
 ) -> list[tuple[str, dict]]:
-    """Filter levels from strict to none, without duplicate levels."""
+    """Filter levels from strict to none, without duplicate levels.
+
+    Each level is named after the constraints it really applies, e.g.
+    "lines+rhyme+syllables", "lines" or "none".
+    """
     levels = [
-        (
-            "lines+rhyme+syllables",
-            dict(n_lines=n_lines, rhyme_scheme=rhyme_scheme, syllables=syllables),
-        ),
-        ("lines+rhyme", dict(n_lines=n_lines, rhyme_scheme=rhyme_scheme)),
-        ("rhyme", dict(rhyme_scheme=rhyme_scheme)),
-        ("none", {}),
+        dict(n_lines=n_lines, rhyme_scheme=rhyme_scheme, syllables=syllables),
+        dict(n_lines=n_lines, rhyme_scheme=rhyme_scheme),
+        dict(rhyme_scheme=rhyme_scheme),
+        {},
     ]
+    names = {"n_lines": "lines", "rhyme_scheme": "rhyme", "syllables": "syllables"}
     out: list[tuple[str, dict]] = []
     seen: set[tuple] = set()
-    for name, kwargs in levels:
-        key = tuple(sorted((k, v) for k, v in kwargs.items() if v is not None))
+    for kwargs in levels:
+        active = {k: v for k, v in kwargs.items() if v is not None}
+        key = tuple(sorted(active.items()))
         if key not in seen:
             seen.add(key)
-            out.append((name, kwargs))
+            name = "+".join(names[k] for k in names if k in active) or "none"
+            out.append((name, active))
     return out
 
 

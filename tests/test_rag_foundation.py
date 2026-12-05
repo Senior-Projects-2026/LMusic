@@ -360,9 +360,13 @@ def test_filters_restrict_form(store):
 
 def test_relaxation_ladder_skips_duplicate_levels():
     names = [n for n, _ in relaxation_ladder(4, None, None)]
-    assert names == ["lines+rhyme+syllables", "rhyme"]
-    assert [n for n, _ in relaxation_ladder(None, None, None)] == [
-        "lines+rhyme+syllables"
+    assert names == ["lines", "none"]
+    assert [n for n, _ in relaxation_ladder(None, None, None)] == ["none"]
+    assert [n for n, _ in relaxation_ladder(4, "ABAB", 8)] == [
+        "lines+rhyme+syllables",
+        "lines+rhyme",
+        "rhyme",
+        "none",
     ]
 
 
@@ -371,7 +375,7 @@ def test_search_relaxed_keeps_one_stanza_per_poem(store):
     hits, level = store.search_relaxed(dense, sparse, n_lines=4, limit=3)
     poems = [h.stanza.poem_id for h in hits]
     assert len(poems) == len(set(poems)) == 3
-    assert level == "lines+rhyme+syllables"
+    assert level == "lines"
 
 
 def test_search_relaxed_loosens_when_too_few(store):

@@ -4,9 +4,10 @@
     python -m src.rag.indexer --chunks stanza --recreate  # natural stanzas only
     python -m src.rag.indexer --limit 200                 # quick test
 
-Stop the MCP server first: Qdrant local mode lets only one process open
-data/qdrant/. Re-running is safe: point ids are stable, so stanzas are
-overwritten, not duplicated.
+Each chunking gets its own folder, data/qdrant/<collection>/. Stop the MCP
+server first: Qdrant local mode lets only one process open a folder.
+Re-running is safe: point ids are stable, so stanzas are overwritten, not
+duplicated.
 """
 
 from __future__ import annotations
@@ -95,10 +96,10 @@ def build_one(
     settings: Settings,
     layout: ChunkLayout,
     embedder: Embedder,
-    client,
     recreate: bool,
     limit: int | None,
     batch_size: int,
+    client=None,
 ) -> None:
     stanzas = read_corpus(layout.corpus_path, limit)
     if not stanzas:
@@ -106,10 +107,16 @@ def build_one(
     print(f"[{layout.collection}] {len(stanzas)} chunks from {layout.corpus_path}")
     bm25 = BM25Encoder.fit([s.text for s in stanzas])
     bm25.save(layout.bm25_params_path)
-    store = StanzaStore(client, layout.collection, settings.embed_dim)
-    store.create(recreate=recreate)
-    index_stanzas(stanzas, store, embedder, bm25, batch_size, progress=True)
-    print(f"[{layout.collection}] {store.count()} points")
+    own_client = client is None
+    client = client or open_local(layout.qdrant_path)
+    try:
+        store = StanzaStore(client, layout.collection, settings.embed_dim)
+        store.create(recreate=recreate)
+        index_stanzas(stanzas, store, embedder, bm25, batch_size, progress=True)
+        print(f"[{layout.collection}] {store.count()} points in {layout.qdrant_path}")
+    finally:
+        if own_client:
+            client.close()
 
 
 def build(
@@ -121,13 +128,9 @@ def build(
 ) -> None:
     embedder = CachingEmbedder(LMStudioEmbedder(settings))
     embedder.embed_query("test")  # fail fast if LM Studio is not ready
-    client = open_local(settings.qdrant_path)
-    try:
-        for chunk in chunks:
-            layout = chunk_layout(settings, chunk)
-            build_one(settings, layout, embedder, client, recreate, limit, batch_size)
-    finally:
-        client.close()
+    for chunk in chunks:
+        layout = chunk_layout(settings, chunk)
+        build_one(settings, layout, embedder, recreate, limit, batch_size)
 
 
 def main(argv: list[str] | None = None) -> int:

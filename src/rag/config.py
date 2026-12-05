@@ -81,6 +81,9 @@ CHUNK_SIZES = (2, 4, 8)
 class ChunkLayout:
     """Where the corpus, BM25 parameters and collection of one chunking live.
 
+    Every chunking has its own Qdrant folder (data/qdrant/<collection>/), so
+    a process loads into memory only the chunking it uses.
+
     chunk_size None means natural stanzas (blank-line separated); 2, 4 or 8
     means fixed windows of that many consecutive lines of a poem.
     """
@@ -89,20 +92,27 @@ class ChunkLayout:
     corpus_path: Path
     bm25_params_path: Path
     collection: str
+    qdrant_path: Path
 
 
 def chunk_layout(settings: Settings, chunk_size: int | None = None) -> ChunkLayout:
     if chunk_size is None:
         return ChunkLayout(
-            None, settings.corpus_path, settings.bm25_params_path, settings.collection
+            None,
+            settings.corpus_path,
+            settings.bm25_params_path,
+            settings.collection,
+            settings.qdrant_path / settings.collection,
         )
     if chunk_size not in CHUNK_SIZES:
         raise ValueError(f"chunk_size must be None or one of {CHUNK_SIZES}")
     folder = settings.corpus_path.parent
     name = f"chunks_{chunk_size}"
+    collection = f"{settings.collection}_{name}"
     return ChunkLayout(
         chunk_size,
         folder / f"{name}.jsonl",
         folder / f"bm25_params_{name}.json",
-        f"{settings.collection}_{name}",
+        collection,
+        settings.qdrant_path / collection,
     )

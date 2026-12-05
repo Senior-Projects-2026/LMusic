@@ -198,3 +198,61 @@ def test_caching_embedder_embeds_each_text_once():
     emb.embed_documents(["a b", "c d", "a b"])
     emb.embed_documents(["a b", "e f"])
     assert Counting.calls == 3
+
+
+def test_trace_has_timings(settings, client):
+    retriever, _ = make(settings, client, grades_for(["Ninge"]))
+    result = retriever.retrieve("iarna", "evaluator")
+    assert {"embed", "search", "llm"} <= set(result.trace["timings_ms"])
+
+
+# ------------------------------------------------------------ agent contract
+
+
+def test_llm_evaluator_alias(settings, client):
+    retriever, _ = make(settings, client, grades_for(["Ninge"]))
+    assert retriever.retrieve("iarna", "llm_evaluator").strategy == "evaluator"
+
+
+@pytest.mark.parametrize(
+    "prompt,expected",
+    [
+        (
+            "4 versuri, rimă încrucișată, 8 silabe: un refren trist despre dor",
+            "un refren trist despre dor",
+        ),
+        ("Strofă cu rimă AABB și 10 silabe pe vers despre mare", "Strofă despre mare"),
+        ("ABAB", "ABAB"),  # nothing left -> keep the original
+    ],
+)
+def test_clean_query_removes_form_words(prompt, expected):
+    from src.rag.retriever import clean_query
+
+    assert clean_query(prompt) == expected
+
+
+def test_retrieve_context_returns_dicts_for_the_agent(settings, client, monkeypatch):
+    import inspect
+
+    from src.rag import retriever as module
+
+    retriever, _ = make(settings, client)
+    monkeypatch.setattr(module, "_default", retriever)
+    examples = module.retrieve_context(
+        "4 versuri despre dorul de mare", strategy="standard", top_k=2
+    )
+    assert isinstance(examples, list) and len(examples) == 2
+    assert examples[0]["text"].startswith("Marea") and "author" in examples[0]
+    assert {"strategy", "chunk_size", "top_k"} <= set(
+        inspect.signature(module.retrieve_context).parameters
+    )
+    assert format_examples(examples).startswith("Exemplul 1")
+    with_trace = module.retrieve_with_trace("dorul de mare")
+    assert with_trace.trace["query"] == "dorul de mare"
+
+
+def test_missing_index_folder_has_clear_error(tmp_path):
+    settings = Settings(embed_dim=64, qdrant_path=tmp_path / "none")
+    retriever = Retriever(settings, FakeEmbedder(64), FakeLLM(lambda m, s: "{}"))
+    with pytest.raises(RuntimeError, match="indexer --chunks 8"):
+        retriever.retrieve("mare", chunk_size=8)

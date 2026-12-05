@@ -101,10 +101,17 @@ class LMStudioLLM:
             )
         except Exception as exc:
             raise LLMError(f"chat request failed: {exc}") from exc
-        content = resp.choices[0].message.content
+        message = resp.choices[0].message
+        content = clean_output(message.content or "")
         if not content:
-            raise LLMError("model returned an empty answer")
-        return clean_output(content)
+            if getattr(message, "reasoning_content", None):
+                raise LLMError(
+                    "model spent its tokens thinking and gave no answer; "
+                    "turn thinking off in LM Studio (see docs/rag_pipeline.md)"
+                )
+            reason = getattr(resp.choices[0], "finish_reason", None)
+            raise LLMError(f"model returned an empty answer (finish_reason={reason})")
+        return content
 
 
 class FakeLLM:

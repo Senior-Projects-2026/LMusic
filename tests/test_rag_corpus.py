@@ -265,5 +265,7 @@ def test_chunk_layout_paths():
     layout = chunk_layout(s, 4)
     assert layout.collection == "stanzas_chunks_4"
     assert layout.corpus_path.name == "chunks_4.jsonl"
+    assert layout.qdrant_path.name == "stanzas_chunks_4"
+    assert chunk_layout(s).qdrant_path.name == "stanzas"
     with pytest.raises(ValueError):
         chunk_layout(s, 3)

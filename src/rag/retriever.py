@@ -11,10 +11,13 @@
 
 Public entry point for the agent and the MCP server:
 
-    from src.rag.retriever import retrieve_context
-    result = retrieve_context("dragoste pierdută", strategy="hyde",
-                              n_lines=4, rhyme_scheme="ABAB", syllables=8)
-    prompt_part = format_examples(result)
+    from src.rag.retriever import retrieve_context, format_examples
+    examples = retrieve_context("dragoste pierdută", strategy="hyde",
+                                n_lines=4, rhyme_scheme="ABAB", syllables=8)
+    prompt_part = format_examples(examples)     # list of dicts -> text
+
+retrieve_with_trace() takes the same arguments and also returns the trace
+(filter level, LLM calls, timings) for the evaluation.
 
 Command line:
 
@@ -24,7 +27,9 @@ Command line:
 from __future__ import annotations
 
 import argparse
+import atexit
 import json
+import re
 import time
 from typing import Any
 
@@ -36,6 +41,40 @@ from src.rag.sparse import BM25Encoder
 from src.rag.store import StanzaStore, open_local
 
 STRATEGIES = ("standard", "hyde", "evaluator")
+STRATEGY_ALIASES = {"llm_evaluator": "evaluator", "llm-evaluator": "evaluator"}
+
+# Form words in a request ("4 versuri, rimă ABAB, 8 silabe") say nothing about
+# the theme and only add noise to the search; the form goes in the filters.
+_FORM_NOISE = [
+    re.compile(
+        r"\b\d+\s*(?:de\s+)?(?:versuri|vers|silabe|silabă|strofe|strofă)"
+        r"(?:\s+pe\s+vers)?\b",
+        re.I,
+    ),
+    re.compile(
+        r"\b(?:cu\s+)?rim[ăa]\s+(?:încrucișată|încrucisata|împerecheată|"
+        r"imperecheata|îmbrățișată|imbratisata|monorimă|[A-H]{2,8})\b",
+        re.I,
+    ),
+    re.compile(r"\b(?:schem[ăa]\s+(?:de\s+)?rim[ăa]\s*)?[A-H]{4,8}\b"),
+]
+
+
+def clean_query(query: str) -> str:
+    """Remove form words so only the theme is searched."""
+    text = query
+    for pattern in _FORM_NOISE:
+        text = pattern.sub(" \u00a6 ", text)
+    # drop connectors left next to a removed part ("... și ¦ despre ...")
+    text = re.sub(
+        r"(?:\b(?:și|cu|de|în)\s+)?\u00a6(?:\s+(?:și|cu|de|în)\b)?", " ", text
+    )
+    text = re.sub(r"\s*([,;:])(\s*[,;:])+", r"\1", text)
+    text = re.sub(r"\s+([,;:.?!])", r"\1", text)
+    text = re.sub(r"\s+", " ", text).strip(" ,;:.-")
+    return text if len(text) >= 3 else query.strip()
+
+
 EVALUATOR_CANDIDATES = 10
 MIN_USEFUL = 2
 
@@ -140,45 +179,74 @@ def rewrite_messages(query: str) -> list[dict[str, str]]:
     ]
 
 
+class _Timer:
+    """Adds elapsed milliseconds to trace["timings_ms"][name]."""
+
+    def __init__(self, trace: dict, name: str):
+        self.trace, self.name = trace, name
+
+    def __enter__(self):
+        self.start = time.perf_counter()
+
+    def __exit__(self, *exc):
+        timings = self.trace.setdefault("timings_ms", {})
+        elapsed = round((time.perf_counter() - self.start) * 1000)
+        timings[self.name] = timings.get(self.name, 0) + elapsed
+
+
 class Retriever:
     def __init__(
         self,
         settings: Settings,
         embedder: Embedder,
         llm: LLM,
-        client,
+        client=None,
         fusion: str = "rrf",
     ):
+        """`client`: one Qdrant client for every chunking (tests). Without
+        it, each chunking's own folder is opened the first time it is used."""
         self.settings = settings
         self.embedder = embedder
         self.llm = llm
         self.client = client
         self.fusion = fusion
+        self._clients: dict[int | None, Any] = {}
         self._indexes: dict[int | None, tuple[StanzaStore, BM25Encoder]] = {}
 
     @classmethod
     def from_settings(cls, settings: Settings | None = None) -> "Retriever":
         settings = settings or get_settings()
-        return cls(
-            settings,
-            LMStudioEmbedder(settings),
-            LMStudioLLM(settings),
-            open_local(settings.qdrant_path),
-        )
+        return cls(settings, LMStudioEmbedder(settings), LMStudioLLM(settings))
 
     def close(self) -> None:
-        self.client.close()
+        for client in self._clients.values():
+            client.close()
+        self._clients.clear()
+        self._indexes.clear()
+
+    def _client_for(self, chunk_size: int | None, layout):
+        if self.client is not None:
+            return self.client
+        if chunk_size not in self._clients:
+            if not layout.qdrant_path.exists():
+                raise RuntimeError(
+                    f"index folder {layout.qdrant_path} not found; run "
+                    f"python -m src.rag.indexer --chunks {chunk_size or 'stanza'}"
+                )
+            self._clients[chunk_size] = open_local(layout.qdrant_path)
+        return self._clients[chunk_size]
 
     def index(self, chunk_size: int | None) -> tuple[StanzaStore, BM25Encoder]:
         if chunk_size not in self._indexes:
             layout = chunk_layout(self.settings, chunk_size)
-            if not self.client.collection_exists(layout.collection):
+            client = self._client_for(chunk_size, layout)
+            if not client.collection_exists(layout.collection):
                 raise RuntimeError(
                     f"collection '{layout.collection}' not found; run "
                     f"python -m src.rag.indexer --chunks "
                     f"{chunk_size or 'stanza'}"
                 )
-            store = StanzaStore(self.client, layout.collection, self.settings.embed_dim)
+            store = StanzaStore(client, layout.collection, self.settings.embed_dim)
             bm25 = BM25Encoder.load(layout.bm25_params_path)
             self._indexes[chunk_size] = (store, bm25)
         return self._indexes[chunk_size]
@@ -195,12 +263,15 @@ class Retriever:
         rhyme_scheme: str | None = None,
         syllables: int | None = None,
     ) -> RetrievalResult:
+        strategy = STRATEGY_ALIASES.get(strategy, strategy)
         if strategy not in STRATEGIES:
             raise ValueError(f"strategy must be one of {STRATEGIES}")
         if not query.strip():
             raise ValueError("query is empty")
+        original, query = query, clean_query(query)
         form = dict(n_lines=n_lines, rhyme_scheme=rhyme_scheme, syllables=syllables)
         trace: dict[str, Any] = {
+            "request": original,
             "query": query,
             "chunk_size": chunk_size or "stanza",
             "form": {k: v for k, v in form.items() if v is not None},
@@ -227,11 +298,18 @@ class Retriever:
     ):
         store, bm25 = self.index(chunk_size)
         if dense is None:
-            dense = self.embedder.embed_query(query)
+            with _Timer(trace, "embed"):
+                dense = self.embedder.embed_query(query)
         sparse = bm25.encode_query(sparse_text or query)
-        hits, level = store.search_relaxed(
-            dense, sparse, limit=limit, min_hits=min_hits, fusion=self.fusion, **form
-        )
+        with _Timer(trace, "search"):
+            hits, level = store.search_relaxed(
+                dense,
+                sparse,
+                limit=limit,
+                min_hits=min_hits,
+                fusion=self.fusion,
+                **form,
+            )
         trace["filter_level"] = level
         return hits
 
@@ -241,13 +319,14 @@ class Retriever:
     def _hyde(self, query, chunk_size, top_k, form, trace) -> list[Hit]:
         trace["llm_calls"] += 1
         try:
-            answer = chat_json(
-                self.llm,
-                hyde_messages(query, form_hint(**form)),
-                HYDE_SCHEMA,
-                temperature=0.7,
-                max_tokens=400,
-            )
+            with _Timer(trace, "llm"):
+                answer = chat_json(
+                    self.llm,
+                    hyde_messages(query, form_hint(**form)),
+                    HYDE_SCHEMA,
+                    temperature=0.7,
+                    max_tokens=400,
+                )
             hypotheses = [s.strip() for s in answer["stanzas"] if s.strip()][:3]
             if not hypotheses:
                 raise LLMError("no hypothetical stanzas")
@@ -255,8 +334,9 @@ class Retriever:
             trace["fallback"] = f"standard ({exc})"
             return self._standard(query, chunk_size, top_k, form, trace)
         trace["hypotheses"] = hypotheses
-        vectors = [self.embedder.embed_query(query)]
-        vectors += self.embedder.embed_documents(hypotheses)
+        with _Timer(trace, "embed"):
+            vectors = [self.embedder.embed_query(query)]
+            vectors += self.embedder.embed_documents(hypotheses)
         return self._search(
             query,
             chunk_size,
@@ -270,9 +350,10 @@ class Retriever:
 
     def _grade(self, query: str, hits: list[Hit], trace) -> list[tuple[Hit, int]]:
         trace["llm_calls"] += 1
-        answer = chat_json(
-            self.llm, grade_messages(query, hits), GRADES_SCHEMA, max_tokens=300
-        )
+        with _Timer(trace, "llm"):
+            answer = chat_json(
+                self.llm, grade_messages(query, hits), GRADES_SCHEMA, max_tokens=300
+            )
         scores = {
             g["id"]: g["score"]
             for g in answer.get("grades", [])
@@ -301,9 +382,13 @@ class Retriever:
                 break
             trace["llm_calls"] += 1
             try:
-                rewritten = chat_json(
-                    self.llm, rewrite_messages(query), REWRITE_SCHEMA, max_tokens=80
-                )["query"].strip()
+                with _Timer(trace, "llm"):
+                    rewritten = chat_json(
+                        self.llm,
+                        rewrite_messages(query),
+                        REWRITE_SCHEMA,
+                        max_tokens=80,
+                    )["query"].strip()
             except (LLMError, KeyError, TypeError, AttributeError):
                 break
             if not rewritten:
@@ -322,7 +407,22 @@ class Retriever:
 _default: Retriever | None = None
 
 
-def retrieve_context(
+def _close_default() -> None:
+    global _default
+    if _default is not None:
+        _default.close()
+        _default = None
+
+
+def _default_retriever() -> Retriever:
+    global _default
+    if _default is None:
+        _default = Retriever.from_settings()
+        atexit.register(_close_default)  # close Qdrant before Python shuts down
+    return _default
+
+
+def retrieve_with_trace(
     query: str,
     strategy: str = "standard",
     chunk_size: int | None = None,
@@ -331,35 +431,55 @@ def retrieve_context(
     rhyme_scheme: str | None = None,
     syllables: int | None = None,
 ) -> RetrievalResult:
-    """Team contract: example stanzas for one generation request.
-
-    chunk_size None = natural stanzas; 2, 4 or 8 = windows of that many lines.
-    The index is opened once per process (Qdrant local mode allows only one
-    process: the MCP server or this one).
-    """
-    global _default
-    if _default is None:
-        _default = Retriever.from_settings()
-    return _default.retrieve(
+    """Like retrieve_context, but returns hits and the trace (for Experiment 2)."""
+    return _default_retriever().retrieve(
         query, strategy, chunk_size, top_k, n_lines, rhyme_scheme, syllables
     )
 
 
-def format_examples(result: RetrievalResult) -> str:
+def retrieve_context(
+    query: str,
+    strategy: str = "standard",
+    chunk_size: int | None = None,
+    top_k: int = 3,
+    n_lines: int | None = None,
+    rhyme_scheme: str | None = None,
+    syllables: int | None = None,
+) -> list[dict[str, Any]]:
+    """Team contract: example stanzas for one generation request.
+
+    Returns a list of dicts with "text", "author", "title", "source_url",
+    "n_lines", "rhyme_scheme", "syllables" and "score" (what the ReAct agent
+    puts in its prompt). strategy: "standard", "hyde", "evaluator" (alias
+    "llm_evaluator"). chunk_size None = natural stanzas; 2, 4 or 8 = windows of
+    that many lines. The query may be the whole user prompt: form words are
+    removed before searching.
+    """
+    result = retrieve_with_trace(
+        query, strategy, chunk_size, top_k, n_lines, rhyme_scheme, syllables
+    )
+    return result.to_dict()["examples"]
+
+
+def format_examples(result: RetrievalResult | list[dict[str, Any]]) -> str:
     """Examples as a block of text for the generator prompt."""
-    if not result.hits:
+    examples = (
+        result.to_dict()["examples"] if isinstance(result, RetrievalResult) else result
+    )
+    if not examples:
         return "Nu am găsit exemple relevante."
-    blocks = []
-    for i, hit in enumerate(result.hits, 1):
-        s = hit.stanza
-        blocks.append(f"Exemplul {i} ({s.author}, «{s.title}»):\n{s.text}")
-    return "\n\n".join(blocks)
+    return "\n\n".join(
+        f"Exemplul {i} ({ex['author']}, «{ex['title']}»):\n{ex['text']}"
+        for i, ex in enumerate(examples, 1)
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Try the retriever.")
     parser.add_argument("query")
-    parser.add_argument("--strategy", choices=STRATEGIES, default="standard")
+    parser.add_argument(
+        "--strategy", choices=[*STRATEGIES, *STRATEGY_ALIASES], default="standard"
+    )
     parser.add_argument("--chunk-size", type=int, default=None)
     parser.add_argument("--top-k", type=int, default=3)
     parser.add_argument("--lines", type=int, default=None)
