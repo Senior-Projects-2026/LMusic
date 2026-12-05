@@ -305,6 +305,8 @@ def main(argv=None):
     parser.add_argument("--run", action="store_true")
     parser.add_argument("--export-candidates", action="store_true")
     parser.add_argument("--score", action="store_true")
+    parser.add_argument("--report", action="store_true")
+    parser.add_argument("--report-output", type=Path)
     parser.add_argument("--references", type=Path, help="Reviewed annotation packet")
     parser.add_argument("--judge-tag", help="Actual judge model build and quantization")
     parser.add_argument("--score-name", default="default")
@@ -316,7 +318,14 @@ def main(argv=None):
     parser.add_argument("--repeat", type=int, default=1)
     args = parser.parse_args(argv)
     if not any(
-        (args.prepare, args.build, args.run, args.export_candidates, args.score)
+        (
+            args.prepare,
+            args.build,
+            args.run,
+            args.export_candidates,
+            args.score,
+            args.report,
+        )
     ):
         parser.error("Select a preparation, capture, export or scoring action")
     if (args.build or args.run) and not args.model_tag:
@@ -359,6 +368,13 @@ def main(argv=None):
                 args.judge_tag,
                 args.score_name,
             )
+        if args.report:
+            from scripts.rag_report import report_run
+
+            report = report_run(
+                args.workspace, args.repeat, args.score_name, args.report_output
+            )
+            print("Report recommendation status:", report["recommendation_status"])
         return 1 if failures else 0
     except ImportError as error:
         parser.exit(

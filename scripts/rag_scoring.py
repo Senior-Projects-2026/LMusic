@@ -121,7 +121,7 @@ async def score_case(record, references, metrics):
             if not judgments:
                 output["status"][name] = "references_pending"
                 continue
-            if not positives:
+            if not positives and name == "context_recall":
                 output["status"][name] = "no_positive_references"
                 continue
             if output["unjudged_poem_ids"]:

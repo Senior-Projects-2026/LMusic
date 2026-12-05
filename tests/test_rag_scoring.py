@@ -96,8 +96,12 @@ def test_bad_metric_values_are_reported(value):
 
 
 def test_no_positive_references_are_undefined():
-    result = asyncio.run(score_case(record(), {1: {"a": False, "b": False}}, Metrics()))
+    result = asyncio.run(
+        score_case(record(), {1: {"a": False, "b": False}}, Metrics(0))
+    )
     assert result["status"]["context_recall"] == "no_positive_references"
+    assert result["scores"]["context_recall"] is None
+    assert result["scores"]["context_precision"] == 0
 
 
 def packet_row(**changes):

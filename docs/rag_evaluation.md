@@ -190,6 +190,53 @@ For the full experiment, use a new workspace without `--poem-limit`, complete
 reference review, and capture all 50 queries with `--full`. That run and the
 comparison report belong to Stage 4. No production configuration is selected yet.
 
+## Stage 4: full run and comparison report
+
+The full matched corpus has 2,430 poems and 64,761 / 32,225 / 15,504 chunks
+for sizes 2 / 4 / 8. This is substantially slower to index than the development
+sample. Do not mix the two scopes when interpreting results.
+
+With both LM Studio models loaded, run these steps in order. Each command must
+finish successfully before starting the next:
+
+```powershell
+python scripts/evaluate_rag.py --prepare --workspace data/raw/rag_eval_full
+python scripts/evaluate_rag.py --build --run --full --workspace data/raw/rag_eval_full --model-tag "BGE-M3 Q8_0; Qwen2.5-7B-Instruct Q4_K_M"
+python scripts/evaluate_rag.py --export-candidates --workspace data/raw/rag_eval_full
+```
+
+Review the candidate packet and save a separate `candidates.reviewed.json`, as
+explained in Stage 3. References must include reviewed negative candidates too;
+unjudged retrieved poems are not automatically counted as wrong. If every
+reviewed candidate is negative, precision can be zero, but recall has no positive
+denominator and remains undefined.
+
+```powershell
+python scripts/evaluate_rag.py --score --workspace data/raw/rag_eval_full --references data/raw/rag_eval_full/runs/repeat_1/candidates.reviewed.json --judge-tag "Qwen2.5-7B-Instruct Q4_K_M" --score-name reviewed
+python scripts/evaluate_rag.py --report --workspace data/raw/rag_eval_full --score-name reviewed --report-output results/experiment2
+```
+
+Reporting writes `comparison.csv`, `comparison.md` and `summary.json`. These
+include all nine configurations, score denominators/statuses, missing/error
+cases, empty-return rates, fallback counts, p50/p95 latency and LLM calls.
+Only captured cases enter score means: nulls are not converted to zero.
+`relevance_utility` is a separately named composite dividing summed relevance by
+successful retrieval cases, including empty returns as providing no context.
+
+A provisional recommendation is allowed only for a complete full-corpus,
+50-query matrix with reviewed references, no retrieval failures/fallbacks, and
+no missing required metric judgments. Selection uses relevance utility, then
+recall, precision and p50 latency as tie-breakers. Judge calibration and repeated
+runs remain necessary before presenting it as a final production decision.
+
+The committed [`experiment2_development`](../results/experiment2_development/comparison.md)
+report contains the actual five-query/six-poem smoke results. It deliberately
+has no winner and is **not the full experiment**. The full indexing/capture job
+was started locally during Stage 4; its log is
+`data/raw/rag_eval_full/build_capture.log`. No full-corpus result is claimed
+until that job and reference review have finished. Do not start a second indexer
+against the same workspace while it is running.
+
 Sources: RAGAS 0.3.8 documentation for
 [precision](https://docs.ragas.io/en/v0.3.8/concepts/metrics/available_metrics/context_precision/),
 [recall](https://docs.ragas.io/en/v0.3.8/concepts/metrics/available_metrics/context_recall/)
