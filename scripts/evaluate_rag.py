@@ -217,13 +217,13 @@ def capture(config, golden, workspace, settings, ids, model_tag, repeat):
                             strategy=strategy,
                             chunk_size=size,
                             top_k=config["top_k"],
-                            n_lines=constraints["lines"]
+                            n_lines=constraints.get("lines")
                             if config["form_filters"]
                             else None,
-                            rhyme_scheme=constraints["rhyme_scheme"]
+                            rhyme_scheme=constraints.get("rhyme_scheme")
                             if config["form_filters"]
                             else None,
-                            syllables=constraints["syllables_per_line"]
+                            syllables=constraints.get("syllables_per_line")
                             if config["form_filters"]
                             else None,
                         )

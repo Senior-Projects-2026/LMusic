@@ -131,6 +131,27 @@ def report_run(workspace, repeat=1, score_name="default", output=None):
         and complete
     )
     candidate = None
+    observed_leader = None
+    relevance_complete = all(
+        not row["missing"]
+        and not row["retrieval_errors"]
+        and row["relevance_utility"] is not None
+        for row in groups
+    )
+    if relevance_complete:
+        best = min(
+            groups,
+            key=lambda row: (
+                -row["relevance_utility"],
+                row["latency_p50_ms"] or float("inf"),
+            ),
+        )
+        observed_leader = {
+            "strategy": best["strategy"],
+            "chunk_size": best["chunk_size"],
+            "relevance_utility": best["relevance_utility"],
+            "basis": "Context Relevancy only; not a validated production winner",
+        }
     has_useful_context = any((row["relevance_utility"] or 0) > 0 for row in groups)
     if (
         ready
@@ -160,6 +181,7 @@ def report_run(workspace, repeat=1, score_name="default", output=None):
         "corpus_counts": prepared["counts"],
         "configurations": groups,
         "recommendation": candidate,
+        "observed_relevancy_leader": observed_leader,
         "recommendation_status": "provisional_needs_calibration_and_repeats"
         if candidate
         else "not_ready",
@@ -184,9 +206,9 @@ def report_run(workspace, repeat=1, score_name="default", output=None):
         "",
         f"Scope: **{result['scope']}**; queries: {len(meta['ids'])}.",
         "",
-        "| Strategy | Lines | Captured/expected | Precision (n) | Recall (n) "
+        "| Strategy | Lines | Captured/expected | Errors | Precision (n) | Recall (n) "
         "| Relevancy (n) | Empty | p50 ms |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for row in groups:
         cells = [
@@ -197,12 +219,22 @@ def report_run(workspace, repeat=1, score_name="default", output=None):
         ]
         lines.append(
             f"| {row['strategy']} | {row['chunk_size']} | "
-            f"{row['captured']}/{row['expected']} | "
+            f"{row['captured']}/{row['expected']} | {row['retrieval_errors']} | "
             + " | ".join(cells)
             + f" | {row['no_contexts']} | {row['latency_p50_ms']} |"
         )
     lines.extend(
         [
+            "",
+            (
+                f"Observed leader on Context Relevancy utility: "
+                f"**{observed_leader['strategy']} + "
+                f"{observed_leader['chunk_size']} lines** "
+                f"({observed_leader['relevance_utility']:.3f}). "
+                "This excludes any claim of complete precision/recall validation."
+            )
+            if observed_leader
+            else "Observed leader: unavailable until coverage is complete.",
             "",
             f"Recommendation: **{result['recommendation_status']}**.",
             "",

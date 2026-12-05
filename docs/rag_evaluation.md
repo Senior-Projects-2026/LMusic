@@ -219,9 +219,15 @@ python scripts/evaluate_rag.py --report --workspace data/raw/rag_eval_full --sco
 Reporting writes `comparison.csv`, `comparison.md` and `summary.json`. These
 include all nine configurations, score denominators/statuses, missing/error
 cases, empty-return rates, fallback counts, p50/p95 latency and LLM calls.
+Golden requests may leave line count, rhyme or syllable targets unspecified;
+the corresponding retrieval filters are omitted rather than invented.
 Only captured cases enter score means: nulls are not converted to zero.
 `relevance_utility` is a separately named composite dividing summed relevance by
 successful retrieval cases, including empty returns as providing no context.
+When retrieval and relevancy coverage are complete for every configuration, the
+report also identifies an **observed Context Relevancy leader**, with latency as
+a tie-breaker. This is separate from the complete-metric recommendation below;
+missing Precision/Recall do not hide the observed relevancy ranking.
 
 A provisional recommendation is allowed only for a complete full-corpus,
 50-query matrix with reviewed references, no retrieval failures/fallbacks, and

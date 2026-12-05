@@ -70,6 +70,7 @@ def test_report_shows_coverage_and_never_awards_smoke_winner(workspace):
     assert row["no_context_rate"] == 0.5
     assert row["latency_p50_ms"] == 15
     assert report["recommendation"] is None
+    assert report["observed_relevancy_leader"]["strategy"] == "standard"
     assert (workspace / "runs/repeat_1/report/test/comparison.csv").exists()
 
 
@@ -78,6 +79,7 @@ def test_report_includes_missing_expected_cases(workspace):
     report = report_run(workspace, score_name="test")
     assert report["configurations"][0]["missing"] == 1
     assert report["recommendation"] is None
+    assert report["observed_relevancy_leader"] is None
 
 
 def test_report_rejects_stale_scoring(workspace):

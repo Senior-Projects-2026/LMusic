@@ -110,6 +110,19 @@ def test_failed_cases_are_retried(capture_setup):
     assert len(fake.calls) == 4
 
 
+@pytest.mark.parametrize(
+    "constraints",
+    [{}, {"lines": 6}, {"rhyme_scheme": "ABAB"}, {"syllables_per_line": 8}],
+)
+def test_optional_constraints_are_not_required(capture_setup, constraints):
+    capture_setup[1][1]["expected_constraints"] = constraints
+    assert run_capture(capture_setup) == 0
+    call = capture_setup[-1].calls[0]
+    assert call["n_lines"] == constraints.get("lines")
+    assert call["rhyme_scheme"] == constraints.get("rhyme_scheme")
+    assert call["syllables"] == constraints.get("syllables_per_line")
+
+
 def test_resume_rejects_changed_settings(capture_setup):
     run_capture(capture_setup)
     capture_setup[0]["top_k"] = 2
