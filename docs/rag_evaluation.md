@@ -237,13 +237,49 @@ runs remain necessary before presenting it as a final production decision.
 
 The committed [`experiment2_development`](../results/experiment2_development/comparison.md)
 report contains the actual five-query/six-poem smoke results. It deliberately
-has no winner and is **not the full experiment**. The full indexing/capture job
-was started locally during Stage 4; its log is
-`data/raw/rag_eval_full/build_capture.log`. No full-corpus result is claimed
-until that job and reference review have finished. Do not start a second indexer
-against the same workspace while it is running.
+has no winner and is **not the full experiment**. The completed full capture
+contains 450 successful retrievals. The
+[`direct-assistant AI-reference report`](../results/experiment2_assistant_ai_references/comparison.md)
+contains all three metrics using 894 AI-labeled query/poem pairs; their decisions
+and rationales are saved in `references.ai.json` beside the report. Evaluator with
+8-line chunks has the highest observed scores on all three metrics. One HyDE
+8-line retrieval fell back to standard search, so the strict no-fallback
+recommendation gate remains closed. This does not hide the measured comparison.
 
 Sources: RAGAS 0.3.8 documentation for
 [precision](https://docs.ragas.io/en/v0.3.8/concepts/metrics/available_metrics/context_precision/),
 [recall](https://docs.ragas.io/en/v0.3.8/concepts/metrics/available_metrics/context_recall/)
 and [context relevance](https://docs.ragas.io/en/v0.3.8/concepts/metrics/available_metrics/nvidia_metrics/).
+
+## AI reference option
+
+Human annotation is optional. To create AI labels for the pooled candidates,
+keep the original packet and use a separate output:
+
+```powershell
+python scripts/label_rag_references.py --input data/raw/rag_eval_full/runs/repeat_1/candidates.unreviewed.json --output data/raw/rag_eval_full/runs/repeat_1/candidates.ai_labeled.json --model-tag "Qwen2.5-7B-Instruct Q4_K_M" --batch-size 4
+```
+
+The script resumes saved batches. It sets `reviewer` to `AI`, includes
+a rationale for every decision, and retains `human_validated: false`.
+It judges thematic usefulness of the supplied excerpts, independently of
+retrieval strategy and rank. These are AI references, not human-validated gold;
+recall is relative to the pooled poems, not the entire corpus.
+
+```powershell
+python scripts/evaluate_rag.py --score --workspace data/raw/rag_eval_full --references data/raw/rag_eval_full/runs/repeat_1/candidates.ai_labeled.json --allow-ai-references --judge-tag "Qwen2.5-7B-Instruct Q4_K_M" --score-name ai_references --reuse-relevancy corrected_capture
+python scripts/evaluate_rag.py --report --workspace data/raw/rag_eval_full --score-name ai_references --report-output results/experiment2_ai_references
+```
+
+`--reuse-relevancy` is optional and requires an existing score set with matching
+cases, capture, judge and RAGAS version. It avoids repeating those model calls;
+Precision/Recall are recalculated using the new reference file. Reports identify
+AI references explicitly. Sharing the model between labeling and judging can
+produce correlated errors; the recommendation remains provisional.
+
+The current direct-assistant annotations are separate from that local-Qwen
+script output: `results/experiment2_assistant_ai_references/references.ai.json`.
+All 894 pairs were read and labeled directly by the conversation assistant,
+with `reviewer: AI`. Annotation metadata records the method. Precision/Recall
+use these labels; Context Relevancy retains the original Qwen judge scores.
+The earlier Qwen-reference report remains under `results/experiment2_ai_references/`.

@@ -1,0 +1,13 @@
+{
+  "queries": 50,
+  "configurations": 9,
+  "scored_retrievals": 450,
+  "ai_labeled_pairs": 894,
+  "positive_labels": 487,
+  "negative_labels": 407,
+  "human_validated": false,
+  "label_model": "Qwen2.5-7B-Instruct Q4_K_M",
+  "reference_sha256": "5a24547f2ff226d722d08a4847d00828f9487f4a15bde014a6746586a08ad68c",
+  "metric_coverage": "450/450 for each metric",
+  "fallbacks": 1
+}

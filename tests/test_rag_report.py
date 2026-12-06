@@ -97,6 +97,20 @@ def test_report_works_without_scores(workspace):
     assert report["recommendation_status"] == "not_ready"
 
 
+def test_ai_reference_report_is_explicit(workspace):
+    from scripts.evaluate_rag import read_json
+
+    path = workspace / "runs/repeat_1/scores/test/metadata.json"
+    metadata = read_json(path)
+    metadata["reference_kind"] = "ai_labeled"
+    save(path, metadata)
+    result = report_run(workspace, score_name="test")
+    assert result["reference_kind"] == "ai_labeled"
+    report = (workspace / "runs/repeat_1/report/test/comparison.md").read_text()
+    assert "not human-validated gold" in report
+    assert "Reference labels: **ai_labeled**" in report
+
+
 def test_latency_percentile():
     assert percentile95([]) is None
     assert percentile95(list(range(1, 101))) == 95

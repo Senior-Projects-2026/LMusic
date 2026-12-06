@@ -151,6 +151,8 @@ def report_run(workspace, repeat=1, score_name="default", output=None):
             "chunk_size": best["chunk_size"],
             "relevance_utility": best["relevance_utility"],
             "basis": "Context Relevancy only; not a validated production winner",
+            "context_precision": best["context_precision"],
+            "context_recall": best["context_recall"],
         }
     has_useful_context = any((row["relevance_utility"] or 0) > 0 for row in groups)
     if (
@@ -192,6 +194,38 @@ def report_run(workspace, repeat=1, score_name="default", output=None):
             "One run/shared model cannot establish a final production winner.",
         ],
     }
+    result["reference_kind"] = (
+        score_meta.get("reference_kind", "unspecified") if score_meta else "pending"
+    )
+    result["reference_annotation"] = (
+        score_meta.get("reference_annotation") if score_meta else None
+    )
+    if result["reference_kind"] == "ai_labeled":
+        result["limitations"][0] = (
+            "Precision/recall use AI-labeled pooled excerpts at poem level, "
+            "not human-validated gold."
+        )
+        result["limitations"].append(
+            "AI reference decisions are not human-validated; "
+            "labeling and judging errors may be correlated."
+        )
+        annotation = result["reference_annotation"]
+        if annotation:
+            result["limitations"].append(
+                f"Reference labeler: {annotation['model_tag']}. "
+                f"Context Relevancy judge: {score_meta['judge_tag']}."
+            )
+        if candidate:
+            result["recommendation_status"] = (
+                "provisional_ai_references_needs_calibration_and_repeats"
+            )
+    fallback_count = sum(row["fallbacks"] for row in groups)
+    if fallback_count:
+        result["limitations"].append(
+            f"{fallback_count} retrieval(s) used a fallback strategy. "
+            "The strict recommendation gate requires none; "
+            "observed scores remain available."
+        )
     output = output or run / "report" / score_name
     output.mkdir(parents=True, exist_ok=True)
     save(output / "summary.json", result)
@@ -205,10 +239,11 @@ def report_run(workspace, repeat=1, score_name="default", output=None):
         "# Experiment 2 comparison",
         "",
         f"Scope: **{result['scope']}**; queries: {len(meta['ids'])}.",
+        f"Reference labels: **{result['reference_kind']}**.",
         "",
-        "| Strategy | Lines | Captured/expected | Errors | Precision (n) | Recall (n) "
-        "| Relevancy (n) | Empty | p50 ms |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Strategy | Lines | Captured/expected | Errors | Fallbacks "
+        "| Precision (n) | Recall (n) | Relevancy (n) | Empty | p50 ms |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for row in groups:
         cells = [
@@ -220,6 +255,7 @@ def report_run(workspace, repeat=1, score_name="default", output=None):
         lines.append(
             f"| {row['strategy']} | {row['chunk_size']} | "
             f"{row['captured']}/{row['expected']} | {row['retrieval_errors']} | "
+            f"{row['fallbacks']} | "
             + " | ".join(cells)
             + f" | {row['no_contexts']} | {row['latency_p50_ms']} |"
         )
@@ -231,7 +267,7 @@ def report_run(workspace, repeat=1, score_name="default", output=None):
                 f"**{observed_leader['strategy']} + "
                 f"{observed_leader['chunk_size']} lines** "
                 f"({observed_leader['relevance_utility']:.3f}). "
-                "This excludes any claim of complete precision/recall validation."
+                "Single-run result; see reference provenance and limitations below."
             )
             if observed_leader
             else "Observed leader: unavailable until coverage is complete.",

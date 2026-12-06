@@ -148,6 +148,39 @@ def test_reference_packet_loads_without_model(tmp_path):
     assert reviewed_references(None) == {}
 
 
+@pytest.mark.parametrize("reviewer", ["AI", "AI: test"])
+def test_ai_reference_opt_in_preserves_provenance(tmp_path, reviewer):
+    path = tmp_path / "ai.json"
+    packet = {
+        "status": "ai_labeled",
+        "human_validated": False,
+        "annotation_metadata": {"model_tag": "test"},
+        "candidates": [packet_row(reviewer=reviewer)],
+    }
+    save(path, packet)
+    with pytest.raises(ValueError, match="allow-ai-references"):
+        reviewed_references(path)
+    assert reviewed_references(path, allow_ai=True) == {1: {"a": True}}
+    packet["candidates"][0]["reviewer"] = "Person"
+    save(path, packet)
+    with pytest.raises(ValueError, match="identify reviewer as AI"):
+        reviewed_references(path, allow_ai=True)
+
+
+def test_reuse_relevance_only_computes_id_metrics():
+    metrics = Metrics()
+    result = asyncio.run(
+        score_case(record(), {1: {"a": True, "b": False}}, metrics, ("ok", 0.8))
+    )
+    assert result["scores"]["context_relevancy"] == 0.8
+    assert [name for name, _ in metrics.calls] == [
+        "context_precision",
+        "context_recall",
+    ]
+    with pytest.raises(ValueError, match="Invalid cached relevance"):
+        asyncio.run(score_case(record(), {}, metrics, ("ok", float("nan"))))
+
+
 @pytest.fixture
 def score_workspace(tmp_path, monkeypatch):
     run = tmp_path / "runs/repeat_1"
@@ -178,6 +211,25 @@ def test_score_metric_errors_are_retried(score_workspace):
     metric.value = 0.5
     assert rag_scoring.score_run(config, root, 1, None, "test", "default") == 0
     assert len(metric.calls) == 2
+
+
+def test_reuse_requires_unchanged_cases_and_judge(score_workspace):
+    root, metric = score_workspace
+    config = {"judge": {"model": "test"}}
+    rag_scoring.score_run(config, root, 1, None, "test", "first")
+    rag_scoring.score_run(
+        config, root, 1, None, "test", "second", reuse_relevancy="first"
+    )
+    assert len(metric.calls) == 1
+    with pytest.raises(ValueError, match="judge/version mismatch"):
+        rag_scoring.score_run(
+            {"judge": {}}, root, 1, None, "test", "bad", reuse_relevancy="first"
+        )
+    save(root / "runs/repeat_1/cases/1_standard_4.json", record(["changed"]))
+    with pytest.raises(ValueError, match="case changed"):
+        rag_scoring.score_run(
+            config, root, 1, None, "test", "changed", reuse_relevancy="first"
+        )
 
 
 def test_score_name_cannot_escape_workspace(score_workspace):

@@ -308,6 +308,15 @@ def main(argv=None):
     parser.add_argument("--report", action="store_true")
     parser.add_argument("--report-output", type=Path)
     parser.add_argument("--references", type=Path, help="Reviewed annotation packet")
+    parser.add_argument(
+        "--allow-ai-references",
+        action="store_true",
+        help="Use explicitly AI-labeled references; never human gold",
+    )
+    parser.add_argument(
+        "--reuse-relevancy",
+        help="Reuse an existing score set with identical cases and judge",
+    )
     parser.add_argument("--judge-tag", help="Actual judge model build and quantization")
     parser.add_argument("--score-name", default="default")
     parser.add_argument("--poem-limit", type=int, help="Development-only corpus sample")
@@ -367,6 +376,8 @@ def main(argv=None):
                 args.references,
                 args.judge_tag,
                 args.score_name,
+                args.allow_ai_references,
+                args.reuse_relevancy,
             )
         if args.report:
             from scripts.rag_report import report_run
