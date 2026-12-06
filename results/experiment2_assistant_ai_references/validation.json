@@ -1,0 +1,17 @@
+{
+  "queries": 50,
+  "configurations": 9,
+  "scored_retrievals": 450,
+  "ai_labeled_pairs": 894,
+  "reviewer_value": "AI",
+  "positive_labels": 402,
+  "negative_labels": 492,
+  "decisions_changed_from_qwen": 325,
+  "human_validated": false,
+  "label_method": "Direct conversation assistant reading of every candidate; no local model calls",
+  "reference_sha256": "36c277604c6860bb4c563d6aa130e9fa79e7986563579f60e84a89937e0ce7fc",
+  "metric_coverage": "450/450 for each metric",
+  "relevancy_source": "Original Qwen scores reused with identical cases and judge settings",
+  "fallbacks": 1,
+  "tests_passed": 46
+}

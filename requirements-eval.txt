@@ -1,0 +1,7 @@
+# Install into a separate evaluation venv; do not combine with requirements.txt.
+-r requirements-rag.txt
+ragas==0.3.8
+# Versions compatible with the legacy RAGAS 0.3.8 metrics API.
+langchain-core>=0.3,<1
+langchain-openai>=0.3,<1
+langchain-community>=0.3,<0.4

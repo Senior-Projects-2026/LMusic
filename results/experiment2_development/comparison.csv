@@ -1,0 +1,10 @@
+strategy,chunk_size,expected,captured,retrieval_errors,no_contexts,fallbacks,unscored,missing,successful,no_context_rate,latency_p50_ms,latency_p95_ms,mean_llm_calls,context_precision,context_precision_n,context_recall,context_recall_n,context_relevancy,context_relevancy_n,relevance_utility
+standard,2,5,5,0,0,0,0,0,5,0.0,56,2116,0,,0,,0,0.4,5,0.4
+standard,4,5,5,0,0,0,0,0,5,0.0,36,2097,0,,0,,0,0.3,5,0.3
+standard,8,5,5,0,0,0,0,0,5,0.0,31,2100,0,,0,,0,0.15,5,0.15
+hyde,2,5,5,0,0,0,0,0,5,0.0,2816,3682,1,,0,,0,0.35,5,0.35
+hyde,4,5,5,0,0,0,0,0,5,0.0,3022,7687,1,,0,,0,0.2,5,0.2
+hyde,8,5,5,0,0,0,0,0,5,0.0,2293,3935,1,,0,,0,0.25,5,0.25
+evaluator,2,5,5,0,1,0,0,0,5,0.2,4650,4710,2.6,,0,,0,0.5,4,0.4
+evaluator,4,5,5,0,1,0,0,0,5,0.2,2590,4327,3,,0,,0,0.3125,4,0.25
+evaluator,8,5,5,0,2,0,0,0,5,0.4,4492,4819,3,,0,,0,0.3333333333333333,3,0.2
