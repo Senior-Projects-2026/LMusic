@@ -46,10 +46,10 @@ def main() -> None:
     parser.add_argument("--no-rag", action="store_true")
     parser.add_argument(
         "--rag-strategy",
-        choices=["standard", "hyde", "llm_evaluator"],
-        default="standard",
+        choices=["standard", "hyde", "evaluator", "llm_evaluator"],
+        default="evaluator",
     )
-    parser.add_argument("--rag-chunk-size", type=int, default=4)
+    parser.add_argument("--rag-chunk-size", type=int, default=8)
     parser.add_argument("--limit", type=int, default=None, help="Evaluate only first N prompts")
     args = parser.parse_args()
 
