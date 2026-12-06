@@ -59,10 +59,10 @@ class AgentConfig:
     syllable_tolerance: int = 0
     use_mcp_protocol: bool = True
 
-    # RAG settings (aligned with Experiment 2 parameters)
+    # RAG settings (aligned with Experiment 2 winner)
     use_rag: bool = True
-    rag_strategy: str = "standard"  # "standard" | "hyde" | "llm_evaluator"
-    rag_chunk_size: int = 4
+    rag_strategy: str = "evaluator"  # "standard" | "hyde" | "evaluator"
+    rag_chunk_size: int = 8
     rag_top_k: int = 3
 
 
@@ -322,7 +322,13 @@ class ReActLyricAgent:
             formatted_ex = []
             for idx, ex in enumerate(examples, 1):
                 snippet = ex.get("text") or ex.get("lyrics") or str(ex)
-                formatted_ex.append(f"Exemplu {idx}:\n{snippet.strip()}")
+                author, title = ex.get("author"), ex.get("title")
+                header = (
+                    f"Exemplu {idx} ({author}, «{title}»)"
+                    if author and title
+                    else f"Exemplu {idx}"
+                )
+                formatted_ex.append(f"{header}:\n{snippet.strip()}")
             parts.append(
                 "Exemple stilistice relevante (folosește-le doar ca inspirație de ritm și atmosferă, nu le copia):\n"
                 + "\n\n".join(formatted_ex)
@@ -483,6 +489,15 @@ class ReActLyricAgent:
                 kwargs["chunk_size"] = self.config.rag_chunk_size
             if "top_k" in sig.parameters:
                 kwargs["top_k"] = self.config.rag_top_k
+            if "n_lines" in sig.parameters and exp_lines is not None:
+                kwargs["n_lines"] = exp_lines
+            if "rhyme_scheme" in sig.parameters and exp_scheme:
+                kwargs["rhyme_scheme"] = exp_scheme
+            if (
+                    "syllables" in sig.parameters
+                    and active_constraints.get("syllables_per_line") is not None
+            ):
+                kwargs["syllables"] = active_constraints["syllables_per_line"]
             examples = self.retriever_fn(prompt, **kwargs)
 
         messages: list[dict[str, str]] = [

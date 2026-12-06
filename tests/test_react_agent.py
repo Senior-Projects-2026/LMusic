@@ -129,3 +129,56 @@ def test_react_agent_injects_rag_examples_into_prompt():
     assert result.passed is True
     assert len(result.retrieved_examples) == 1
     assert "Sub cerul plin de stele reci" in captured_messages[1]["content"]
+
+def test_react_agent_forwards_form_filters_and_uses_exp2_defaults():
+    cfg = AgentConfig()
+    assert cfg.rag_strategy == "evaluator"
+    assert cfg.rag_chunk_size == 8
+
+    received = {}
+
+    def mock_retriever(
+        query,
+        strategy="standard",
+        chunk_size=None,
+        top_k=3,
+        n_lines=None,
+        rhyme_scheme=None,
+        syllables=None,
+    ):
+        received.update(
+            query=query,
+            strategy=strategy,
+            chunk_size=chunk_size,
+            top_k=top_k,
+            n_lines=n_lines,
+            rhyme_scheme=rhyme_scheme,
+            syllables=syllables,
+        )
+        return [
+            {
+                "text": "Sub cerul plin de stele reci\nPrin gânduri liniștite treci",
+                "author": "Mihai Eminescu",
+                "title": "Test",
+            }
+        ]
+
+    agent = ReActLyricAgent(
+        config=cfg,
+        generator_fn=lambda _: VALID_STANZA,
+        retriever_fn=mock_retriever,
+    )
+    agent.generate(
+        prompt="Scrie 2 versuri",
+        constraints={"lines": 2, "syllables_per_line": 8, "rhyme_scheme": "AA"},
+    )
+
+    assert received == {
+        "query": "Scrie 2 versuri",
+        "strategy": "evaluator",
+        "chunk_size": 8,
+        "top_k": 3,
+        "n_lines": 2,
+        "rhyme_scheme": "AA",
+        "syllables": 8,
+    }
