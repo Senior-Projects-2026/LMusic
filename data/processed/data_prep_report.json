@@ -1,0 +1,70 @@
+{
+  "corpus": 21496,
+  "final": 3919,
+  "train": 3741,
+  "val": 178,
+  "val_poems": 49,
+  "stats": {
+    "corpus_total": 21496,
+    "rejected_scheme_or_length_not_requested": 14818,
+    "rejected_syllables_inconsistent_or_out_of_range": 2545,
+    "built_4_line_windows_from_longer_stanzas": 1370,
+    "rejected_markdown": 1,
+    "built_8_line_from_pairs": 774,
+    "rejected_duplicate": 17,
+    "dropped_by_bucket_or_poem_cap": 1104,
+    "prompt_redraws_(too_close_or_copied_phrasing_from_golden)": 738
+  },
+  "max_similarity_to_golden": 82.6,
+  "by_lines_scheme": {
+    "(2, 'AA')": 308,
+    "(4, 'AAAA')": 17,
+    "(4, 'AABB')": 548,
+    "(4, 'ABAB')": 1243,
+    "(4, 'ABBA')": 824,
+    "(6, 'AABBCC')": 42,
+    "(6, 'ABABAB')": 41,
+    "(8, 'AABBCCDD')": 18,
+    "(8, 'ABABCDCD')": 700
+  },
+  "by_syllables": {
+    "6": 224,
+    "7": 869,
+    "8": 1006,
+    "9": 497,
+    "10": 380,
+    "11": 601,
+    "12": 164
+  },
+  "config": {
+    "REQUIRE_VERIFIED_RHYME": false,
+    "UNVERIFIED_MAX_SHARE": 0.5,
+    "SPLIT_LONG_STANZAS": true,
+    "PARTIAL_PROMPT_PROB": 0.25,
+    "SYLLABLE_TOLERANCE": 1,
+    "MAX_PER_BUCKET": 300,
+    "MAX_PER_POEM": 10,
+    "FUZZY_THRESHOLD": 85,
+    "ALLOWED_SCHEMES": {
+      "2": [
+        "AA"
+      ],
+      "4": [
+        "AABB",
+        "ABAB",
+        "ABBA",
+        "AAAA"
+      ],
+      "6": [
+        "AABBCC",
+        "ABABAB"
+      ],
+      "8": [
+        "ABABCDCD",
+        "AABBCCDD"
+      ]
+    },
+    "BUILD_8_LINE_FROM_PAIRS": true,
+    "SEED": 42
+  }
+}
