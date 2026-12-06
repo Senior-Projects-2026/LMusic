@@ -1,0 +1,1187 @@
+{
+  "metadata": {
+    "type": "finetuned_qlora_no_mcp",
+    "base_model": "unsloth/Llama-3.2-3B-Instruct",
+    "adapter_dir": "/content/drive/MyDrive/LMusic/adapters/llama-3.2-3b-lyrics-qlora",
+    "load_in_4bit": true,
+    "generation_config": {
+      "max_new_tokens": 300,
+      "do_sample": false
+    },
+    "system_prompt_used": false,
+    "seed": 42,
+    "n_prompts": 50,
+    "n_train_examples": 3741,
+    "rhyme_check": "HEURISTIC PROXY (orthographic, no RoLEX)"
+  },
+  "outputs": [
+    {
+      "id": 1,
+      "model": "llama-3.2-3b",
+      "prompt": "4 versuri, rimă încrucișată, 8 silabe: un refren trist despre o dragoste care s-a terminat. Mă ajuți?",
+      "theme": "dragoste tristă",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Îmi pare rău, dar nu pot găsi o versificare cu 4 versuri, rimă încrucișată și 8 silabe. Cu toate acestea, pot sugerați o versificare care îndeplinșește aceste condiții:\n\nVersul 1:\nLuna plină, o noapte frigă\nS-a despărțit de mine, fără să mă gândi\nCăldura noastră, o flacără\nCare a dispărut, fără să mai stea\n\nVersul 2:\nMă gândesc la tine, în noapte\nCând am fost împreună, în lumea noastră\nAmprentele tale, pe mine rămân\nDar acum, tu ești departe, fără să mai fi\n\nVersul 3:\nOchii mei, ei știu totul\nCă dragostea noastră, a fost o flacără\nCare a ars, fără să mai stea\nIar acum, eu sunt singur, fără să mai fi\n\nVersul 4:\nSunt într-o lume, fără tine\nCăldura noastră, a dispărut, fără să"
+    },
+    {
+      "id": 2,
+      "model": "llama-3.2-3b",
+      "prompt": "Fac o piesă pop pentru vară și am nevoie de o strofă, 4 versuri cu rimă AABB și 10 silabe pe vers, despre cum se termină vacanța. Să aibă ritm alert.",
+      "theme": "sfârșit de vară",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "În vară, am visat să merg,\nPentru plăcere, fără griji și frică.\nCu prietenii, am dansat și cântat,\nÎntr-un lângă-lângă, fără vreo ură.\n\nAm vizitat locuri frumoase,\nCu soare și cu plăcere, fără vreo ură.\nAm împărtășit momente frumoase,\nCu prietenii, fără vreo ură.\n\nAm petrecut zile de vară,\nCu plăcere, fără griji și frică.\nAm făcut amintiri frumoase,\nCu prietenii, fără vreo ură.\n\nAcum, vacanța se termină,\nCu plăcere, fără griji și frică.\nAm împărtășit momente frumoase,\nCu prietenii, fără vreo ură."
+    },
+    {
+      "id": 3,
+      "model": "llama-3.2-3b",
+      "prompt": "Rimă îmbrățișată, 4 versuri, 8 silabe. Tema: ploaia.",
+      "theme": "ploaie",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Ploaia cadă pe pământ,\nUmplând liniștea noaptea,\nNimbozii se străjuiesc,\nPloaia îmbrăcă pământul."
+    },
+    {
+      "id": 4,
+      "model": "llama-3.2-3b",
+      "prompt": "Sunt plecat de acasă de 2 ani. Aș vrea un refren de 4 versuri despre dorul de casă, cu rimă încrucișată, și să fie în jur de 10 silabe fiecare vers.",
+      "theme": "dor de casă",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Într-un război de sentimente,\nDorul meu de casă este un foc,\nÎntr-un luptă cu tristețea,\nSunt într-o luptă cu frigul.\n\nÎntr-un vis de libertate,\nSunt într-o luptă cu frigul,\nÎntr-un război de sentimente,\nDorul meu de casă este un foc.\n\nÎntr-un vis de libertate,\nSunt într-o luptă cu frigul,\nÎntr-un război de sentimente,\nSunt într-o luptă cu frigul.\n\nÎntr-un vis de libertate,\nSunt într-o luptă cu frigul,\nÎntr-un război de sentimente,\nDorul meu de casă este un foc."
+    },
+    {
+      "id": 5,
+      "model": "llama-3.2-3b",
+      "prompt": "Vreau o strofă din copilărie, cu bicicleta, vara la bunici, genul ăsta. 6 versuri, rimă AABBCC, 8 silabe.",
+      "theme": "copilărie",
+      "expected_constraints": {
+        "rhyme_scheme": "AABBCC",
+        "lines": 6,
+        "syllables_per_line": 8
+      },
+      "output": "În vară, când soarele strălucește,\nBicicleta mea era mea, o pasăre.\nLa bunici, unde mă bucur și mă joc,\nÎn grădină, unde florile zăcuseră.\nCu bicicleta, mă simt liber și frânt,\nÎn vară, când viața este plină de sunet."
+    },
+    {
+      "id": 6,
+      "model": "llama-3.2-3b",
+      "prompt": "Pentru trupa mea am nevoie de un refren cu energie, 4 versuri și 8 silabe, rimă împerecheată, despre libertate.",
+      "theme": "libertate",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Îmi pare rău, dar nu pot găsi un refren cu energie, 4 versuri și 8 silabe, rimă împerecheată, despre libertate."
+    },
+    {
+      "id": 7,
+      "model": "llama-3.2-3b",
+      "prompt": "Mi-a plecat iubita. Dă-mi te rog o strofă despre despărțire, ABAB, 4 versuri, 11 silabe, să doară puțin.",
+      "theme": "despărțire",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 11
+      },
+      "output": "În umbra ta, rămâi\nCăldura ta, o gândesc\nDespărțirea, o durere\nÎn inimă, o rămâne"
+    },
+    {
+      "id": 8,
+      "model": "llama-3.2-3b",
+      "prompt": "Scrie-mi 4 versuri cu rimă îmbrățișată, 10 silabe, ceva despre orașul noaptea, cu luminile și străzile goale. Ton nostalgic.",
+      "theme": "oraș noaptea",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Noaptea orașului, străzile goale,\nLuminile strălucesc, cu o melodie,\nPloaia cadă, cu un zâmbet deosebit,\nÎn noaptea orașului, am gânduri de altădată."
+    },
+    {
+      "id": 9,
+      "model": "llama-3.2-3b",
+      "prompt": "Cânt la o petrecere sâmbătă și caut un refren vesel despre iubire. Ritm cât mai alert, 4 versuri, rimă AABB, 8 silabe.",
+      "theme": "dragoste fericită",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "În sâmbătă se petrece, o noapte de dragoste,\nCu iubirea în inimă, totul este bine.\nÎn brațele mele, găsește-ți refugiu,\nÎn iubirea noastră, totul este bine."
+    },
+    {
+      "id": 10,
+      "model": "llama-3.2-3b",
+      "prompt": "Mă ajuți cu o strofă despre toamnă? 8 versuri, 8 silabe la fiecare, făcută din două catrene cu rimă încrucișată.",
+      "theme": "toamnă",
+      "expected_constraints": {
+        "rhyme_scheme": "ABABCDCD",
+        "lines": 8,
+        "syllables_per_line": 8
+      },
+      "output": "În toamnă, soarele scade,\nLumină, cald, și frumos,\nPădurea se umplă cu mări,\nCăprioarele se ascund.\nFrumos, cald, și plin de mări,\nToamna se umple de mări,\nCăprioarele se ascund,\nPădurea se umplă cu mări."
+    },
+    {
+      "id": 11,
+      "model": "llama-3.2-3b",
+      "prompt": "Un refren despre prietenie, pentru cel mai bun prieten al meu, 7 silabe pe vers, 4 versuri, ABAB. E cadou.",
+      "theme": "prietenie",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "output": "În lumea plină de străini,\nCu tine, eu am găsit un loc,\nUn prieten de inimă, un prieten de inimă,\nUnde dragostea ne va face loc.\n\nCu tine, eu am găsit un prieten,\nÎn lumea plină de străini,\nUn prieten de inimă, un prieten de inimă,\nUnde dragostea ne va face loc.\n\nCu tine, eu am găsit un prieten,\nÎn lumea plină de străini,\nUn prieten de inimă, un prieten de inimă,\nUnde dragostea ne va face loc.\n\nCu tine, eu am găsit un prieten,\nÎn lumea plină de străini,\nUn prieten de inimă, un prieten de inimă,\nUnde dragostea ne va face loc."
+    },
+    {
+      "id": 12,
+      "model": "llama-3.2-3b",
+      "prompt": "Mă simt cam singur în ultima vreme. Poți să-mi scrii despre asta, cu rimă împerecheată, 4 versuri de 10 silabe?",
+      "theme": "singurătate",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Într-un lângă lângă, singurul meu drum,\nSunt împreună cu gândurile mele,\nÎntr-un mediu vast, cu străzile lungi,\nSunt singur, fără voce, fără sunet."
+    },
+    {
+      "id": 13,
+      "model": "llama-3.2-3b",
+      "prompt": "Hai cu o strofă despre iarnă, ceva liniștit, cu rimă îmbrățișată, 4 versuri și 8 silabe.",
+      "theme": "iarnă",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Iarnă se spune cu voce susurată,\nCând zăpada coboară pe străzi,\nCântecele de iarnă ne aducă,\nLiniștea și dragoste, în noapte."
+    },
+    {
+      "id": 14,
+      "model": "llama-3.2-3b",
+      "prompt": "Track de dance, ritm foarte alert. Refren despre o noapte în club: AABB, 8 silabe, 4 versuri.",
+      "theme": "noapte în club",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "În noaptea de club, sunetul strâns\nA se desfășoară, ritmul ne-împiedică\nÎn jurul meu, oameni care dansă\nÎn armonie, cu pasul ne-împiedică\n\nÎn această noapte, eu mă simt liber\nCu muzica în jur, eu mă pot răsuci\nÎn dans, eu mă pierd, eu mă simt\nÎn această noapte, eu mă pot iubi"
+    },
+    {
+      "id": 15,
+      "model": "llama-3.2-3b",
+      "prompt": "Cum ai scrie despre cât de repede trece timpul? 6 versuri cu rimă încrucișată, 10 silabe.",
+      "theme": "trecerea timpului",
+      "expected_constraints": {
+        "rhyme_scheme": "ABABAB",
+        "lines": 6,
+        "syllables_per_line": 10
+      },
+      "output": "Într-un raps, am scris despre timpul:\n\n\"Într-o secundă, trecutul se desface,\nÎntr-o secundă, viitorul se deschide,\nÎntr-o secundă, timpul se scurte,\nÎntr-o secundă, amintiri se pierd,\nÎntr-o secundă, viitorul se străduiește,\nÎntr-o secundă, trecutul se închide.\"\n\nVersurile au 10 silabe și rimă încrucișată, cum așteptați."
+    },
+    {
+      "id": 16,
+      "model": "llama-3.2-3b",
+      "prompt": "Caut un refren care să dea speranță cuiva care trece printr-o perioadă grea. ABAB, 4 versuri, 8 silabe.",
+      "theme": "speranță",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "În umbra tenebrosului zori,\nSperanța îți va deschide drumul.\nÎntr-un lume plină de suferință,\nTreci, dar nu te pierzi, dragul meu."
+    },
+    {
+      "id": 17,
+      "model": "llama-3.2-3b",
+      "prompt": "Ador marea. Scrie-mi o strofă ABBA de 4 versuri despre ea, cu 11 silabe.",
+      "theme": "mare",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 11
+      },
+      "output": "Ador marea, ador libertatea,\nÎn marea, găsesc pacea mea,\nLibertatea mă face să zâmbe,\nÎn marea, eu sunt liberă."
+    },
+    {
+      "id": 18,
+      "model": "llama-3.2-3b",
+      "prompt": "E ziua mamei săptămâna viitoare, 4 versuri, rimă încrucișată, 10 silabe, ceva emoționant pentru ea.",
+      "theme": "mama",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Ea va fi o zi specială,\nCu amintiri de dragoste și de vis,\nUn moment de frumusețe,\nCare va rămâne în sufletul ei."
+    },
+    {
+      "id": 19,
+      "model": "llama-3.2-3b",
+      "prompt": "Pentru un rock: refren despre un drum lung făcut cu mașina. Rimă împerecheată, 8 silabe, 4 versuri.",
+      "theme": "drum lung",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Înțeleg! Aici este o sugestie de refren:\n\n\"Drumul lung, drumul dur,\nMașina mă duce departe,\nPeste străzi, peste drumuri,\nÎn căutarea drumului.\"\n\nRimă împerecheată, 8 silabe, 4 versuri."
+    },
+    {
+      "id": 20,
+      "model": "llama-3.2-3b",
+      "prompt": "Poți să-mi dai despre o dimineață frumoasă 4 versuri, ton luminos, rimă ABAB, 7 silabe?",
+      "theme": "dimineață",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "output": "În dimineață, soarele strălucește,\nAerul este cald, plin de viață,\nPăsările cântă cu voce dulce,\nUn nou zbor, un nou început de viață."
+    },
+    {
+      "id": 21,
+      "model": "llama-3.2-3b",
+      "prompt": "Mi-e dor de satul bunicilor. 6 versuri, rimă împerecheată, câte 8 silabe, te rog, despre locul ăla.",
+      "theme": "bunici și sat",
+      "expected_constraints": {
+        "rhyme_scheme": "AABBCC",
+        "lines": 6,
+        "syllables_per_line": 8
+      },
+      "output": "În satul bunicilor, unde trăiau cu drag,\nÎn jurul casei, un frumos parc străjuiau.\nPădurea era plină de copaci înalti,\nCărămizile erau bine gătite, mămăligă era.\nBunicii erau bine îngrijiți, cu grijă,\nFăcuseau mâncare, pentru toți, cu dragă.\nÎn satul bunicilor, unde trăiau cu drag,\nFăceau viață, cu gânduri bine plină."
+    },
+    {
+      "id": 22,
+      "model": "llama-3.2-3b",
+      "prompt": "Am un vis pe care nu l-am împlinit. Refren, 4 versuri, rimă îmbrățișată, 10 silabe, despre asta.",
+      "theme": "vis neîmplinit",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Visul meu, un vis de mâine,\nÎn care tot ce este, este perfect.\nSper să îl împlinesc, în curând,\nȘi să trăiesc, fără nici un răgaz."
+    },
+    {
+      "id": 23,
+      "model": "llama-3.2-3b",
+      "prompt": "Strofă despre luna de pe cer, ceva romantic. ABAB, 8 silabe, 4 versuri.",
+      "theme": "lună",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Luna, o femeie de stele,\nÎn cerul noaptea, ei se întâlnesc,\nCu o frumusețe care ne face să trecem\nÎntr-un vis, într-o lume de vis.\n\nEi se gândesc la tine, la mine,\nÎntr-un război de iubire și de dragoste,\nÎntr-un vis, într-o lume de vis,\nÎntr-un cer, într-un cer de stele."
+    },
+    {
+      "id": 24,
+      "model": "llama-3.2-3b",
+      "prompt": "4 versuri, rimă AABB, 10 silabe, ritm alert: un refren pop despre o iubire de vacanță, ca într-o melodie de radio.",
+      "theme": "iubire de vacanță",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "În vacanță, cu tine\nSunt liber, fără griji\nSuntem doi, într-un loc\nÎmpreună, cu așteptarea\n\nÎn noapte, cu lumina\nSunteti doi, într-un vis\nÎn zori, cu așteptarea\nSunteti doi, într-un iubire\n\nÎn vacanță, cu tine\nSunt liber, fără griji\nSuntem doi, într-un loc\nÎmpreună, cu așteptarea\n\nÎn vacanță, cu tine\nSunt liber, fără griji\nSuntem doi, într-un loc\nÎmpreună, cu așteptarea"
+    },
+    {
+      "id": 25,
+      "model": "llama-3.2-3b",
+      "prompt": "Mi-ai putea scrie, cu 11 silabe pe vers, 4 versuri cu rimă încrucișată, despre un tren care pleacă din gară și cineva rămâne pe peron?",
+      "theme": "tren care pleacă",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 11
+      },
+      "output": "În gară, trenul pleacă cu viteză,\nLăsând în urmă, cu tristețe,\nO persoană, care rămâne,\nÎn umbra, cu gânduri grele."
+    },
+    {
+      "id": 26,
+      "model": "llama-3.2-3b",
+      "prompt": "Aș vrea o strofă mai amplă despre regret: 8 versuri, două catrene cu rimă încrucișată, 10 silabe.",
+      "theme": "regret",
+      "expected_constraints": {
+        "rhyme_scheme": "ABABCDCD",
+        "lines": 8,
+        "syllables_per_line": 10
+      },
+      "output": "Regretul este o emoție dură,\ncare ne pune în fruntea timpului,\no amintire care ne răpe,\ndin viața noastră, fără să putem\ns-o revină, s-o împărtășim,\ndar într-adevăr, el ne rămâne,\no amintire care ne răpe.\n\nÎntr-un trecut, am făcut erori,\ncare au schimbat cursul vieții,\ndar acum, într-un moment de regret,\nmă întreb ce ar fi putut fi,\ndacă ar fi făcut altceva,\ndar viața este plină de \"ce ar fi\",\ndar nu putem să revină,\nsă împărtășim, să împărtășim."
+    },
+    {
+      "id": 27,
+      "model": "llama-3.2-3b",
+      "prompt": "Ceva amuzant despre cafeaua de dimineață, fără de care nu funcționez, AABB, 8 silabe, un refren de 4 versuri.",
+      "theme": "cafea de dimineață",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Ceva amuzant despre cafeaua de dimineață:\n\nCafeaua, o prietenă a mea,\nFără ea, eu nu pot face nimic.\nA mă trezește, a mă încântă,\nA mă face să mă simt viu și frumos.\n\nRefren:\nCafeaua, cafeaua, o sursă de viață,\nFără ea, eu sunt o persoană pierdută."
+    },
+    {
+      "id": 28,
+      "model": "llama-3.2-3b",
+      "prompt": "Mă întâlnesc cu un prieten după 10 ani. Scrie-mi o strofă despre revedere, 4 versuri, ABBA, 8 silabe.",
+      "theme": "revedere",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "În zilele trecute, am uitat\nTimpul a fugit, am crescut\nPrieteniile noastre, strălucite\nÎn amintiri, am răsărit"
+    },
+    {
+      "id": 29,
+      "model": "llama-3.2-3b",
+      "prompt": "7 silabe pe vers, rimă încrucișată, 4 versuri despre păsări și zbor.",
+      "theme": "zbor",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "output": "În pădurea verde, unde soarele strălucește,\npăsările zbură, cu aripile lor frumoase.\nEi zbură în sus, cu vântul la spate,\nși se pierd în cer, cu frumusețea lor.\n\nEi zbură peste munte, peste văi și pădure,\nși se bucură de libertatea lor.\nEi zbură cu aripile lor, cu vântul la spate,\nși se pierd în cer, cu frumusețea lor.\n\nEi zbură peste râuri, peste lacuri și mări,\nși se bucură de libertatea lor.\nEi zbură cu aripile lor, cu vântul la spate,\nși se pierd în cer, cu frumusețea lor.\n\nEi zbură în sus, cu aripile lor frumoase,\nși se bucură de libertatea lor.\nEi zbură peste munte, peste văi și pădure,\nși se pierd în cer, cu frumusețea lor."
+    },
+    {
+      "id": 30,
+      "model": "llama-3.2-3b",
+      "prompt": "Vreau un refren melancolic, 4 versuri, ABAB, 10 silabe, de toamnă, cu ploaie la geam.",
+      "theme": "ploaie de toamnă",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Îi voi scrie un refren melancolic pentru tine:\n\nToamna se sparge, plină de tristețe,\nPloaia cade, geamul se umplă cu vânt.\nCântecele se stinge, liniștea este,\nÎn umbra noaptea, gândurile merg.\n\nSper că te place!"
+    },
+    {
+      "id": 31,
+      "model": "llama-3.2-3b",
+      "prompt": "Poți scrie despre un oraș vechi, 6 versuri, rimă împerecheată, 10 silabe, cu străzi de piatră?",
+      "theme": "oraș vechi",
+      "expected_constraints": {
+        "rhyme_scheme": "AABBCC",
+        "lines": 6,
+        "syllables_per_line": 10
+      },
+      "output": "În orașul vechi, străzile de piatră,\nCălătorii se mișcă cu pasul larg,\nPovestea istoriei se ascunde în ziduri,\nCăldură și frumusețe, o adevărată bani,\nÎn fiecare turn, o istorie așteptată,\nOrașul vechi, un mister așteptat."
+    },
+    {
+      "id": 32,
+      "model": "llama-3.2-3b",
+      "prompt": "Refren de dans, să se simtă ritmul, 7 silabe, 4 versuri, AABB, tempo alert.",
+      "theme": "dans",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "output": "Vreau să împărtășesc cu tine o melodie care îți va face să te simți în ritmul și să te relaxezi. Aici este o melodie care îți va face să te simți alert și energizat:\n\n\"Refren de dans, să se simtă ritmul,\nÎnchiză-ți ochii, să te simți liber.\nÎntr-un luptă, să te simți în vârstă,\nÎntr-un pas, să te simți în libertate.\"\n\nAceastă melodie are 7 silabe în fiecare vers, cu un ritm alert și energizant. Acesta este un refren de dans care îți va face să te simți în ritmul și să te relaxezi."
+    },
+    {
+      "id": 33,
+      "model": "llama-3.2-3b",
+      "prompt": "Îmi place cineva care nu mă vede. Poți scrie 4 versuri, rimă îmbrățișată, 11 silabe, despre o iubire neîmpărtășită?",
+      "theme": "iubire neîmpărtășită",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 11
+      },
+      "output": "Îmi place cineva care nu mă vede,\nÎmi place să îmi imaginez viitorul,\nÎmi place să îmi imaginez tine,\nÎmi place să îmi imaginez neîmpărtășire."
+    },
+    {
+      "id": 34,
+      "model": "llama-3.2-3b",
+      "prompt": "O strofă ABAB, 4 versuri, 8 silabe, optimistă, despre primăvară, când se trezește totul.",
+      "theme": "primăvară",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Primăvara se trezește,\nAvea zăvorât, acum este frumos,\nSărbători de iarnă, acum este,\nCântece de primăvară, totul este."
+    },
+    {
+      "id": 35,
+      "model": "llama-3.2-3b",
+      "prompt": "Tocmai m-am mutat și o iau de la zero. Un refren de 4 versuri despre asta, rimă AABB, 10 silabe.",
+      "theme": "început nou",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Închiză toate porțile,\nÎnchiză toate ușile,\nÎnchiză toate porțile,\nÎnchiză toate ușile,\nÎnchiză toate porțile,\nÎnchiză toate ușile,\nÎnchiză toate porțile,\nÎnchiză toate ușile,\nÎnchiză toate porțile,\nÎnchiză toate ușile."
+    },
+    {
+      "id": 36,
+      "model": "llama-3.2-3b",
+      "prompt": "Aș vrea, în 8 silabe pe vers și 8 versuri, făcute din două catrene cu rimă încrucișată, o strofă cu amintiri de la țară.",
+      "theme": "amintiri de la țară",
+      "expected_constraints": {
+        "rhyme_scheme": "ABABCDCD",
+        "lines": 8,
+        "syllables_per_line": 8
+      },
+      "output": "În țara mea, unde soarele arde\nCu flori de trandafiri, frumoase și bune\nÎn păduri verzi, unde vânzătorii\nCu mătănii și cu smântână, vindecări\n\nÎn orașe strălucite, unde se străjuiește\nCu străzile pline de viață, de frumos și de bine\nÎn casele noastre, unde se găzduiește\nCu familii și prietenii, dragoste și bucurie"
+    },
+    {
+      "id": 37,
+      "model": "llama-3.2-3b",
+      "prompt": "Scrie un refren despre telefonul care nu mai sună de când ne-am despărțit. 4 versuri, ABAB, 10 silabe, ton trist.",
+      "theme": "telefon care nu sună",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Refren:\n\nTelefonul meu, în silență stă\nCând ne-am despărțit, nu mai sună\nCăutând răspuns, dar nici un sunet\nȘi întristarea, în mine se răsune"
+    },
+    {
+      "id": 38,
+      "model": "llama-3.2-3b",
+      "prompt": "Hai să facem 4 versuri, rimă AABB, 8 silabe, despre stele și noapte.",
+      "theme": "stele și noapte",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "În noapte, stelele strălucesc,\nAurorii lor, pe cerul scânteie.\nNoaptea, ocazii de gândire,\nStelele, un mister, ne așteaptă."
+    },
+    {
+      "id": 39,
+      "model": "llama-3.2-3b",
+      "prompt": "Mă ajuți să scriu despre dor? 6 versuri, rimă încrucișată, 8 silabe.",
+      "theme": "dor",
+      "expected_constraints": {
+        "rhyme_scheme": "ABABAB",
+        "lines": 6,
+        "syllables_per_line": 8
+      },
+      "output": "Îmi place să te ajut!\n\nAici este o versiune de 6 versuri cu rimă încrucișată, 8 silabe:\n\n1. Dorul meu este un flacăr\n2. Care arde în inimă\n3. Căutând răspunsuri\n4. În lumea care mă înconjoară\n5. Dar nu găsesc niciodată\n6. Răspunsul la dorul meu"
+    },
+    {
+      "id": 40,
+      "model": "llama-3.2-3b",
+      "prompt": "Track de hip-hop despre cartierul în care am crescut. Flow alert, refren de 4 versuri, rimă împerecheată, 11 silabe.",
+      "theme": "cartier",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 11
+      },
+      "output": "Îmi amintesc de cartierul meu, un loc de dragoste,\n unde am crescut, într-un mediu plin de viață.\nA fost un loc de aventuri, de descoperiri,\n unde am învățat să trăiesc, să iubeșc și să sufer.\n\nPentru mine, cartierul a fost un loc de refugiu,\n unde am putut fi eu însuși, fără pretenții.\nA fost un loc de libertate, de expresie,\n unde am putut să văd lumea sub o perspectivă nouă.\n\nDar, deși a fost un loc de dragoste, a fost și un loc de suferință,\n unde am trebuit să lupt pentru tot ce am avut.\nA fost un cartier de bătălii, de lupte,\n unde am trebuit să mă apăr pentru tot ce am avut.\n\nÎnsă, în fine, a fost un loc de învățare,\n unde am învățat să trăiesc, să iubeșc și să sufer.\nA fost un cartier de viață, de experiențe,\n care m-a ajutat să mă dezvolt și să mă îmbunătățesc."
+    },
+    {
+      "id": 41,
+      "model": "llama-3.2-3b",
+      "prompt": "O seară de iarnă lângă sobă. Strofă de 4 versuri, rimă îmbrățișată, 8 silabe, poți?",
+      "theme": "seară de iarnă",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "O seară de iarnă, lângă sobă,\nCântecele de iarnă, îmi vine să zâmă,\nFocul arde, îmi dă frânghie,\nÎn noaptea de iarnă, eu mă simt bine."
+    },
+    {
+      "id": 42,
+      "model": "llama-3.2-3b",
+      "prompt": "Mi-a promis că rămâne și a plecat. Un refren despre promisiuni încălcate, ABAB, 7 silabe, 4 versuri.",
+      "theme": "promisiune încălcată",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "output": "Promisiunea pierdută\n\nÎntr-un râs, promisiunea\nÎntr-un râs, promisiunea\nPierdută, fără să aibă\nÎntr-un râs, promisiunea"
+    },
+    {
+      "id": 43,
+      "model": "llama-3.2-3b",
+      "prompt": "Scrie-mi o strofă de dragoste, 4 versuri, rimă ABAB. Cu silabele te las pe tine.",
+      "theme": "dragoste",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4
+      },
+      "output": "În noapte, când steau stele,\nTine mâinile, frumoasă și caldă,\nÎmi dădă un gând, un vis, un soar,\nÎn tine, dragostea mea se râde."
+    },
+    {
+      "id": 44,
+      "model": "llama-3.2-3b",
+      "prompt": "8 silabe pe vers: un refren despre vară, restul îți las ție.",
+      "theme": "vară",
+      "expected_constraints": {
+        "syllables_per_line": 8
+      },
+      "output": "În vară, soarele arde,\nPământul se încălzește,\nPlantele floresc,\nIeșim din casă,\nPentru a ne bucura,\nDe frumusețea naturii,\nCăldură și lumea,\nSunt toate frumoase."
+    },
+    {
+      "id": 45,
+      "model": "llama-3.2-3b",
+      "prompt": "Poți scrie ceva despre ploaie? Să aibă rimă împerecheată, atât.",
+      "theme": "ploaie",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB"
+      },
+      "output": "Ploaia, o plină de mireasă,\nÎnchide lumea, cu un zâmbet amăgâtă.\nEa vine, ca un vis, cu un sunet de scânci,\nȘi îi umple, oamenilor, gândul și tristețea.\n\nCu ghețari, care se desfășoară, ca un râs,\nȘi unor pietre, care se desprind, ca un plâns.\nEa se scurge, ca un lac, care se usucă,\nȘi lăsa, în urmă, o lume, plină de tristețe.\n\nDar, și în ploaie, există o frumusețe,\nO frumusețe, care se ascunde, sub apă.\nEa este, o plină de mireasă, care se deschide,\nȘi o lume, plină de viață, care se revigorează.\n\nAșadar, ploaia, nu este doar o plină de tristețe,\nCi și o plină de frumusețe, care se deschide.\nȘi, dacă o să aștept, ploaia, să se umple,\nȘi să"
+    },
+    {
+      "id": 46,
+      "model": "llama-3.2-3b",
+      "prompt": "Dă-mi 6 versuri despre libertate.",
+      "theme": "libertate",
+      "expected_constraints": {
+        "lines": 6
+      },
+      "output": "În libertate, sufletul se desfășoară\nFără limite, el se poate răsări\nÎn libertate, inimă se deschide\nPentru tot ceea ce este posibil\n\nÎn libertate, minte se desface\nFără frică, ea se poate exprima\nÎn libertate, suflet se împărtășește\nCu toți ceilalți, într-un univers comun"
+    },
+    {
+      "id": 47,
+      "model": "llama-3.2-3b",
+      "prompt": "Un refren pop despre prietenie, ceva cu ritm alert.",
+      "theme": "prietenie",
+      "expected_constraints": {},
+      "output": "Îmi vine în minte un refren pop despre prietenie cu ritm alert:\n\n\"Cu tine, totul este posibil\nÎnchizăm ochii, ne uităm la tine\nÎn momentul în care ne simțim\nSă ne încredem, să ne încredem în tine\"\n\nAcest refren are un ritm alert și o melodie ușor de amintit, care se potrivește perfect cu un cântec despre prietenie."
+    },
+    {
+      "id": 48,
+      "model": "llama-3.2-3b",
+      "prompt": "scrie ceva despre mare",
+      "theme": "mare",
+      "expected_constraints": {},
+      "output": "Marea este un termen care se referă la o vastă zonă a oceanului, care se caracterizează prin o adâncime considerabilă și o suprafață mare. În general, marea este definită ca fiind o zonă a oceanului care are o adâncime de peste 200 de metri și o suprafață de peste 1.000 de kilometri pătrat.\n\nMarea are o importanță ecologică și economică semnificativă, deoarece este un habitat important pentru o varietate de specii de animale marine, precum și un sursă de resurse naturale, cum ar fi pește, crustacee și hidrocarburi.\n\nÎn ceea ce privește geografia, marea se caracterizează prin o suprafață irregulară, cu insule, muni și baraje. În ceea ce privește climatul, marea are o influență semnificativă asupra temperaturilor și a precipitațiilor în zonele înconjurătoare.\n\nÎn istorie, marea a jucat un rol important în navigația maritimă și în comerțul internațional, fiind un pasaj important pentru navele comerciale și militare"
+    },
+    {
+      "id": 49,
+      "model": "llama-3.2-3b",
+      "prompt": "Vreau ceva trist, 4 versuri, 10 silabe, fără rimă anume.",
+      "theme": "tristețe",
+      "expected_constraints": {
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Poemul tău trist:\n\nSunt singur în noaptea\nFără nimeni să-mi spună\nCărora îi am nevoie\nÎn această lume friguroasă"
+    },
+    {
+      "id": 50,
+      "model": "llama-3.2-3b",
+      "prompt": "La apus, pe faleză. Un refren despre o plimbare de-a lungul mării, 4 versuri, ABBA, 7 silabe.",
+      "theme": "plimbare pe faleză",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "output": "Într-un cadru de frumusețe,\nMării, plin de mări,\nPeste apă, pe faleza,\nPământul, plin de mări."
+    },
+    {
+      "id": 1,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "4 versuri, rimă încrucișată, 8 silabe: un refren trist despre o dragoste care s-a terminat. Mă ajuți?",
+      "theme": "dragoste tristă",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Și-ntr-o clipă, ca să mă scutur\nDe-a mea tristă și nebună gândire,\nM-am uitat într-un pahar de port, —\nȘi-am văzut cum se stinge-n nori."
+    },
+    {
+      "id": 2,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Fac o piesă pop pentru vară și am nevoie de o strofă, 4 versuri cu rimă AABB și 10 silabe pe vers, despre cum se termină vacanța. Să aibă ritm alert.",
+      "theme": "sfârșit de vară",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Și când se-ntoarce luna, când se-ntoarce\nVremea, când se-ntoarce viața-n roate,\nSă-mi fie gândul la tine, dragă fete,\nȘi să-mi fie inima-nfricoșată."
+    },
+    {
+      "id": 3,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Rimă îmbrățișată, 4 versuri, 8 silabe. Tema: ploaia.",
+      "theme": "ploaie",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Și-ntr-o clipă, ca să mă scutur\nDe-o gură de vânt, mă uit\nLa cer, și-n cer, ca să văd ce-aștept\nO lume întreagă, o lume moartă."
+    },
+    {
+      "id": 4,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Sunt plecat de acasă de 2 ani. Aș vrea un refren de 4 versuri despre dorul de casă, cu rimă încrucișată, și să fie în jur de 10 silabe fiecare vers.",
+      "theme": "dor de casă",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Și-ntr-o clipă, când mă uit la fereastră,\nVăd casă, văd soție, văd copile,\nVăd toate, și-ntr-o clipă mă-nfioară\nDorul de casă, dorul de soție."
+    },
+    {
+      "id": 5,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Vreau o strofă din copilărie, cu bicicleta, vara la bunici, genul ăsta. 6 versuri, rimă AABBCC, 8 silabe.",
+      "theme": "copilărie",
+      "expected_constraints": {
+        "rhyme_scheme": "AABBCC",
+        "lines": 6,
+        "syllables_per_line": 8
+      },
+      "output": "Și-ntr-o zi, când mă duc la pădure,\nMă întorc și văd că mă părură\nDe-o mândră fată cu părul lung,\nȘi mă simt cum mă pune-n drum.\nȘi mă duc la pădure, și mă duc\nȘi mă duc, și mă duc, și mă duc"
+    },
+    {
+      "id": 6,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Pentru trupa mea am nevoie de un refren cu energie, 4 versuri și 8 silabe, rimă împerecheată, despre libertate.",
+      "theme": "libertate",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Și-ntr-o zi, când ne-am întâlnit,\nAm văzut că ne-am ales bine,\nȘi ne-am dat seama că ne-am înțeles\nȘi că ne-am ales bine."
+    },
+    {
+      "id": 7,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Mi-a plecat iubita. Dă-mi te rog o strofă despre despărțire, ABAB, 4 versuri, 11 silabe, să doară puțin.",
+      "theme": "despărțire",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 11
+      },
+      "output": "Și-ntr-o clipă, ca să-și facă un semn,\nAzi, când mă uit la fereastră, văd\nCă-i o noapte, și-n noaptea asta, frățioară,\nÎn noaptea asta, ne-am despărțit de vecie."
+    },
+    {
+      "id": 8,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Scrie-mi 4 versuri cu rimă îmbrățișată, 10 silabe, ceva despre orașul noaptea, cu luminile și străzile goale. Ton nostalgic.",
+      "theme": "oraș noaptea",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Și-n noaptea asta, când orașul dorm,\nEu simt cum se desface liniștea-n grăbire,\nȘi-ntr-o clipă, ca să-mi deschid ușa, dorm\nÎntr-o lume nouă, într-o lume străină."
+    },
+    {
+      "id": 9,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Cânt la o petrecere sâmbătă și caut un refren vesel despre iubire. Ritm cât mai alert, 4 versuri, rimă AABB, 8 silabe.",
+      "theme": "dragoste fericită",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Și când te văd, te simt în mine,\nȘi te iubesc, și te iubesc din tine,\nȘi te iubesc, și te iubesc din tine,\nȘi te iubesc, și te iubesc din tine."
+    },
+    {
+      "id": 10,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Mă ajuți cu o strofă despre toamnă? 8 versuri, 8 silabe la fiecare, făcută din două catrene cu rimă încrucișată.",
+      "theme": "toamnă",
+      "expected_constraints": {
+        "rhyme_scheme": "ABABCDCD",
+        "lines": 8,
+        "syllables_per_line": 8
+      },
+      "output": "Și-ntr-o clipă, ca să mă scutur,\nM-am dus la geamul din fereastră."
+    },
+    {
+      "id": 11,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Un refren despre prietenie, pentru cel mai bun prieten al meu, 7 silabe pe vers, 4 versuri, ABAB. E cadou.",
+      "theme": "prietenie",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "output": "Și-ntr-o zi, când te-așteptam\nSă mă-ntrebi cum te numesc,\nTe-așteptam cu ochii-nscumsec\nȘi-ntr-o zi te-așteptam,"
+    },
+    {
+      "id": 12,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Mă simt cam singur în ultima vreme. Poți să-mi scrii despre asta, cu rimă împerecheată, 4 versuri de 10 silabe?",
+      "theme": "singurătate",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Și-ntr-o clipă, ca să mă scutur\nDe-o gândire ce mă pătrunde,\nMă uit la tine, și te simt cum plutur\nÎntr-o lume de visuri și de soare."
+    },
+    {
+      "id": 13,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Hai cu o strofă despre iarnă, ceva liniștit, cu rimă îmbrățișată, 4 versuri și 8 silabe.",
+      "theme": "iarnă",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Și-ntr-o zi, când se-ntunecă,\nSă-ți pară că-i otravă,\nȘi-ntr-o altă zi, când se-ntunecă,\nSă-ți pară că-i dulce."
+    },
+    {
+      "id": 14,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Track de dance, ritm foarte alert. Refren despre o noapte în club: AABB, 8 silabe, 4 versuri.",
+      "theme": "noapte în club",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Și-ntr-o noapte, la un club,\nEa s-a dus, și-a fost cu el,\nȘi-a fost cu el, și-a fost, —\nȘi-a fost, și-a fost, și-a fost."
+    },
+    {
+      "id": 15,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Cum ai scrie despre cât de repede trece timpul? 6 versuri cu rimă încrucișată, 10 silabe.",
+      "theme": "trecerea timpului",
+      "expected_constraints": {
+        "rhyme_scheme": "ABABAB",
+        "lines": 6,
+        "syllables_per_line": 10
+      },
+      "output": "Și-ntr-o clipă, ca să nu mai poți crede,\nTimpul s-a oprit, și-n locul unde\nÎn zadar te-ai dus cu sufletul tău,\nÎn zadar te-ai dus cu sufletul tău,\nÎn zadar te-ai dus cu sufletul tău,\nÎn zadar te-ai dus cu sufletul tău,"
+    },
+    {
+      "id": 16,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Caut un refren care să dea speranță cuiva care trece printr-o perioadă grea. ABAB, 4 versuri, 8 silabe.",
+      "theme": "speranță",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Și-ntr-o zi, când te-ai dus\nPe lângă mormântul lui,\nTe-ai oprit să te-ntrebi\nDacă-i așa cum te crezi."
+    },
+    {
+      "id": 17,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Ador marea. Scrie-mi o strofă ABBA de 4 versuri despre ea, cu 11 silabe.",
+      "theme": "mare",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 11
+      },
+      "output": "Și când se-ntinde-n valuri pe-o parte\nA ei mărețe mărgăritaj,\nEa se-ntinde-n valuri pe-o parte\nȘi se-ntinde-n valuri pe-o parte,"
+    },
+    {
+      "id": 18,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "E ziua mamei săptămâna viitoare, 4 versuri, rimă încrucișată, 10 silabe, ceva emoționant pentru ea.",
+      "theme": "mama",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Și-ntr-o clipă, când mă uit la tine,\nMă simt cum se-ntunecă în tine\nO umbră ce se-ntinde până-n zare,\nO umbră ce se-ntinde până-n mare."
+    },
+    {
+      "id": 19,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Pentru un rock: refren despre un drum lung făcut cu mașina. Rimă împerecheată, 8 silabe, 4 versuri.",
+      "theme": "drum lung",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Și-ntr-o clipă, dintr-o parte,\nS-a oprit mașina-ntr-o carte\nȘi-a rămas, ca o statuie,\nÎntr-o parte, fără de mișcare."
+    },
+    {
+      "id": 20,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Poți să-mi dai despre o dimineață frumoasă 4 versuri, ton luminos, rimă ABAB, 7 silabe?",
+      "theme": "dimineață",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "output": "Și-ntr-o clipă, ca să mă-ntorc,\nMă uit în jurul meu,\nVăd că toți sunt într-o corvorc\nȘi-ntr-o corvorc sunt toți eu."
+    },
+    {
+      "id": 21,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Mi-e dor de satul bunicilor. 6 versuri, rimă împerecheată, câte 8 silabe, te rog, despre locul ăla.",
+      "theme": "bunici și sat",
+      "expected_constraints": {
+        "rhyme_scheme": "AABBCC",
+        "lines": 6,
+        "syllables_per_line": 8
+      },
+      "output": "Și-ntr-o zi, când se-ntâlneau\nÎntr-o căsuță de pe mal,\nSă-și șteie-n veci amintirea\nȘi să-și șteie-n veci amintirea\nȘi să-și șteie-n veci amintirea\nȘi să-și șteie-n veci amintirea"
+    },
+    {
+      "id": 22,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Am un vis pe care nu l-am împlinit. Refren, 4 versuri, rimă îmbrățișată, 10 silabe, despre asta.",
+      "theme": "vis neîmplinit",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Și-ntr-o clipă, ca să mă scutur\nDe-o mustrare, mă uit în jos,\nȘi văd cum se-ntunecă jos\nȘi cum se-ntunecă tot cerul."
+    },
+    {
+      "id": 23,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Strofă despre luna de pe cer, ceva romantic. ABAB, 8 silabe, 4 versuri.",
+      "theme": "lună",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Și-n ceruri, pe-un cer de foc,\nLuna, ca o fată de vioară,\nSe-ntinde, se-ntinde, se-ntinde,\nȘi-n ceruri, pe-un cer de foc,"
+    },
+    {
+      "id": 24,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "4 versuri, rimă AABB, 10 silabe, ritm alert: un refren pop despre o iubire de vacanță, ca într-o melodie de radio.",
+      "theme": "iubire de vacanță",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Și-ntr-o zi, când se-ntâlneau pe cale,\nÎntr-o zi, când se-ntâlneau pe cale,\nEa spunea: „Să ne dăm de-acum frică,\nSă ne dăm de-acum frică, să ne dăm de-acum.”"
+    },
+    {
+      "id": 25,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Mi-ai putea scrie, cu 11 silabe pe vers, 4 versuri cu rimă încrucișată, despre un tren care pleacă din gară și cineva rămâne pe peron?",
+      "theme": "tren care pleacă",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 11
+      },
+      "output": "Și-ntr-o clipă, ca să-și facă un semn,\nEl se întoarce, și-ntr-o clipă, și-ntr-o clipă,\nEl se întoarce, și-ntr-o clipă, și-ntr-o clipă,\nEl se întoarce, și-ntr-o clipă, și-ntr-o clipă"
+    },
+    {
+      "id": 26,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Aș vrea o strofă mai amplă despre regret: 8 versuri, două catrene cu rimă încrucișată, 10 silabe.",
+      "theme": "regret",
+      "expected_constraints": {
+        "rhyme_scheme": "ABABCDCD",
+        "lines": 8,
+        "syllables_per_line": 10
+      },
+      "output": "Și-ntr-o clipă, când mă uit la tine,\nMă simt cum se-ntunecă viața mea,\nȘi-ntr-o clipă, când mă uit la tine,\nMă simt cum se-ntunecă viața mea.\nȘi-ntr-o clipă, când mă uit la tine,\nMă simt cum se-ntunecă viața mea,\nȘi-ntr-o clipă, când mă uit la tine,\nMă simt cum se-ntunecă viața mea."
+    },
+    {
+      "id": 27,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Ceva amuzant despre cafeaua de dimineață, fără de care nu funcționez, AABB, 8 silabe, un refren de 4 versuri.",
+      "theme": "cafea de dimineață",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Și când mă-ntorc la masă,\nVăd pe toți cu ochii-n casă,\nȘi-n casă, ca să nu-i zic,\nSunt toți cu ochii-n casă."
+    },
+    {
+      "id": 28,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Mă întâlnesc cu un prieten după 10 ani. Scrie-mi o strofă despre revedere, 4 versuri, ABBA, 8 silabe.",
+      "theme": "revedere",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Și-ntr-o clipă, ca să mă uit,\nMă uit în ochii tăi, și simt\nCă-ntr-o clipă, într-o clipă,\nAm să mă simt ca-n trecut."
+    },
+    {
+      "id": 29,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "7 silabe pe vers, rimă încrucișată, 4 versuri despre păsări și zbor.",
+      "theme": "zbor",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "output": "Și când se-ntorc în zbor, când\nS-au desprins de-a valma păgâni,\nÎn zborul lor de-ascuns\nS-au pierdut în ceruri,"
+    },
+    {
+      "id": 30,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Vreau un refren melancolic, 4 versuri, ABAB, 10 silabe, de toamnă, cu ploaie la geam.",
+      "theme": "ploaie de toamnă",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Și-ntr-o clipă, când mă uit la geam,\nMă simt cum se desface toată viața,\nȘi-ntr-o clipă, când mă uit la geam,\nMă simt cum se desface toată viața."
+    },
+    {
+      "id": 31,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Poți scrie despre un oraș vechi, 6 versuri, rimă împerecheată, 10 silabe, cu străzi de piatră?",
+      "theme": "oraș vechi",
+      "expected_constraints": {
+        "rhyme_scheme": "AABBCC",
+        "lines": 6,
+        "syllables_per_line": 10
+      },
+      "output": "Și-ntr-o zi, când se-ntâlneau pe drum,\nÎntr-o clipă, deodată, s-au întâlnit.\nȘi-au privit în ochi, și-au ținut pe plac\nCălătorii de la țară la țară,\nȘi-au vorbit, și-au dat mâna, și-au dus\nCălătorii de la țară la țară."
+    },
+    {
+      "id": 32,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Refren de dans, să se simtă ritmul, 7 silabe, 4 versuri, AABB, tempo alert.",
+      "theme": "dans",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "output": "Și-ntr-o clipă, ca să-și facă\nCălăuzia, se-ntoarce-n loc,\nȘi-ntr-o clipă, ca să-și facă\nCălăuzia, se-ntoarce-n loc."
+    },
+    {
+      "id": 33,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Îmi place cineva care nu mă vede. Poți scrie 4 versuri, rimă îmbrățișată, 11 silabe, despre o iubire neîmpărtășită?",
+      "theme": "iubire neîmpărtășită",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 11
+      },
+      "output": "Și-ntr-o zi, când mă duc la pădure,\nMă întâlnesc cu tine, și te simt frică,\nȘi-ntr-o clipă, cu ochii mari, te văd,\nȘi-n sufletul meu, o durere plică."
+    },
+    {
+      "id": 34,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "O strofă ABAB, 4 versuri, 8 silabe, optimistă, despre primăvară, când se trezește totul.",
+      "theme": "primăvară",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Și când se trezește totul\nDin adâncul somnului,\nEl se-ntreabă: „Ce s-a făcut?\nCe s-a făcut, de când am dormit?"
+    },
+    {
+      "id": 35,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Tocmai m-am mutat și o iau de la zero. Un refren de 4 versuri despre asta, rimă AABB, 10 silabe.",
+      "theme": "început nou",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Și-ntr-o clipă, ca să mă scutur\nDe-o mustrare, mă uit la tine,\nȘi te văd cum te-ai dus într-o parte,\nȘi cum te-ai dus, te-ai dus departe."
+    },
+    {
+      "id": 36,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Aș vrea, în 8 silabe pe vers și 8 versuri, făcute din două catrene cu rimă încrucișată, o strofă cu amintiri de la țară.",
+      "theme": "amintiri de la țară",
+      "expected_constraints": {
+        "rhyme_scheme": "ABABCDCD",
+        "lines": 8,
+        "syllables_per_line": 8
+      },
+      "output": "Și când mă uit la cer, mă uit\nLa cerul de-albastrul cer,\nȘi când mă uit la pământ,\nMă uit la pământul pant.\nȘi când mă uit la cer,\nMă uit la cerul de-albastrul cer,\nȘi când mă uit la pământ,\nMă uit la pământul pant."
+    },
+    {
+      "id": 37,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Scrie un refren despre telefonul care nu mai sună de când ne-am despărțit. 4 versuri, ABAB, 10 silabe, ton trist.",
+      "theme": "telefon care nu sună",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Și când mă uit la tine, mă simt cum plânge\nUn suflet ce-a fost într-o lume, și-a fost\nÎntr-o lume, și-a fost, și-a fost, și-a fost,\nȘi-a fost, și-a fost, și-a fost, și-a fost."
+    },
+    {
+      "id": 38,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Hai să facem 4 versuri, rimă AABB, 8 silabe, despre stele și noapte.",
+      "theme": "stele și noapte",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Și-n noaptea cea adâncă\nStelele-n cer s-au oprit,\nȘi-n cer s-au oprit toate,\nȘi-n cer s-au oprit toate."
+    },
+    {
+      "id": 39,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Mă ajuți să scriu despre dor? 6 versuri, rimă încrucișată, 8 silabe.",
+      "theme": "dor",
+      "expected_constraints": {
+        "rhyme_scheme": "ABABAB",
+        "lines": 6,
+        "syllables_per_line": 8
+      },
+      "output": "Și-ntr-o clipă, ca să mă scutur,\nM-am uitat într-un păgân vânt,\nȘi-am văzut cum se-ntunecur\nPe-o lume ce se-ntunecură.\nȘi-am văzut cum se-ntunecur\nPe-o lume ce se-ntunecură,\nȘi-am văzut cum se-ntunecur\nPe-o lume ce se-ntunecură."
+    },
+    {
+      "id": 40,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Track de hip-hop despre cartierul în care am crescut. Flow alert, refren de 4 versuri, rimă împerecheată, 11 silabe.",
+      "theme": "cartier",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 11
+      },
+      "output": "Și-ntr-o zi, când mă duc la băută,\nM-am oprit să văd ce s-a făcut în sat.\nȘi-am văzut că-n sat s-a făcut o fiertă\nȘi-n sat s-a făcut o fiertă, și-n sat."
+    },
+    {
+      "id": 41,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "O seară de iarnă lângă sobă. Strofă de 4 versuri, rimă îmbrățișată, 8 silabe, poți?",
+      "theme": "seară de iarnă",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "output": "Și-ntr-o clipă, ca să mă scutur,\nM-am uitat într-o fereastră,\nȘi-am văzut cum se-ntreabur\nUn vânt de iarnă pe-un măgur."
+    },
+    {
+      "id": 42,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Mi-a promis că rămâne și a plecat. Un refren despre promisiuni încălcate, ABAB, 7 silabe, 4 versuri.",
+      "theme": "promisiune încălcată",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "output": "Și-ntr-o clipă, ca să mă culc,\nM-am dus la geamul din sală,\nȘi-am văzut cum se-ncremuc\nÎntr-o clipă, ca să mă culc."
+    },
+    {
+      "id": 43,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Scrie-mi o strofă de dragoste, 4 versuri, rimă ABAB. Cu silabele te las pe tine.",
+      "theme": "dragoste",
+      "expected_constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4
+      },
+      "output": "Și-ntr-o clipă, ca să mă scutur,\nM-am uitat în ochii tăi mari,\nȘi-am văzut că-n tine sunt fur,\nȘi-am văzut că-n mine ești tu."
+    },
+    {
+      "id": 44,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "8 silabe pe vers: un refren despre vară, restul îți las ție.",
+      "theme": "vară",
+      "expected_constraints": {
+        "syllables_per_line": 8
+      },
+      "output": "Și când se-ntunecă și se-ntunecă\nȘi se-ntunecă tot mai mult,\nȘi când se-ntunecă, când se-ntunecă,\nÎntr-o clipă, tot s-a stins."
+    },
+    {
+      "id": 45,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Poți scrie ceva despre ploaie? Să aibă rimă împerecheată, atât.",
+      "theme": "ploaie",
+      "expected_constraints": {
+        "rhyme_scheme": "AABB"
+      },
+      "output": "Și când ploaia cade pe pământ,\nE ca o mână ce-l cupă-n gând,\nȘi când ploaia cade pe flori,\nE ca o mână ce le cupă-n cozi."
+    },
+    {
+      "id": 46,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Dă-mi 6 versuri despre libertate.",
+      "theme": "libertate",
+      "expected_constraints": {
+        "lines": 6
+      },
+      "output": "Și-ntr-o zi, când ne-am întâlnit\nPe drumul nostru de viață,\nAm văzut că ne-am desprins\nDe-o lume ce ne-a părăsit,\nȘi ne-am întrebat: Ce e lume?\nCe e lume?... și n-am știut."
+    },
+    {
+      "id": 47,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Un refren pop despre prietenie, ceva cu ritm alert.",
+      "theme": "prietenie",
+      "expected_constraints": {},
+      "output": "Și-ntr-o zi, când ne-am întâlnit\nÎntr-o clipă, și ne-am uitat,\nNe-am dat de mână, și ne-am spus:\n„Să fim prieteni, să fim de-acum!\""
+    },
+    {
+      "id": 48,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "scrie ceva despre mare",
+      "theme": "mare",
+      "expected_constraints": {},
+      "output": "Și-ntr-o clipă, ca să-ți facă\nOri un vis, ori un furtun,\nMă-ndeamnă să mă duc\nPe-o cărare, pe-o cărare,\nȘi-ntr-o clipă, ca să-ți fac\nOri un vis, ori un furtun,\nMă-ndeamnă să mă duc\nPe-o cărare, pe-o cărare..."
+    },
+    {
+      "id": 49,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "Vreau ceva trist, 4 versuri, 10 silabe, fără rimă anume.",
+      "theme": "tristețe",
+      "expected_constraints": {
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "output": "Și-ntr-o clipă, ca să-ți facă un semn,\nSă-ți deschid calea spre lumea mea,\nȘi să-ți spun ce nu pot să-ți spun în lumea\nȘi ce nu pot să-ți spun în lumea mea."
+    },
+    {
+      "id": 50,
+      "model": "llama-3.2-3b-qlora",
+      "prompt": "La apus, pe faleză. Un refren despre o plimbare de-a lungul mării, 4 versuri, ABBA, 7 silabe.",
+      "theme": "plimbare pe faleză",
+      "expected_constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "output": "Și-ntr-o clipă, dintr-o parte,\nUn vânt de marea rece\nA-ntors să-l apase pe carte,\nȘi-a-nchis cu putere."
+    }
+  ]
+}

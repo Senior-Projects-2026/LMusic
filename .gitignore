@@ -8,6 +8,9 @@ models/
 *.gguf
 *.safetensors
 .DS_Store
+offline/
+data/qdrant
+adapters/
 
 # IDEs and Editors
 .idea/

@@ -1,0 +1,401 @@
+{
+  "scope": "matched_full_corpus",
+  "golden_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+  ],
+  "capture_metadata_sha256": "6231dbdaa21519a01fb389b2639b9cc1ed3d83f9b9b1a69e0f7b8d4d25d707dd",
+  "scoring_metadata_sha256": "3288f4f51a990f60dc70f43fa7d015de53318a3a4e89da984dc7facf3b0e1bc8",
+  "corpus_counts": {
+    "2": {
+      "chunks": 64761,
+      "poems": 2430,
+      "excluded_poems": 143
+    },
+    "4": {
+      "chunks": 32225,
+      "poems": 2430,
+      "excluded_poems": 130
+    },
+    "8": {
+      "chunks": 15504,
+      "poems": 2430,
+      "excluded_poems": 0
+    }
+  },
+  "configurations": [
+    {
+      "strategy": "standard",
+      "chunk_size": 2,
+      "expected": 50,
+      "captured": 50,
+      "retrieval_errors": 0,
+      "no_contexts": 0,
+      "fallbacks": 0,
+      "unscored": 0,
+      "missing": 0,
+      "successful": 50,
+      "no_context_rate": 0.0,
+      "latency_p50_ms": 4269.5,
+      "latency_p95_ms": 8213,
+      "mean_llm_calls": 0,
+      "context_precision": 0.45999999999999996,
+      "context_precision_n": 50,
+      "context_recall": 0.14000805240511122,
+      "context_recall_n": 50,
+      "context_relevancy": 0.69,
+      "context_relevancy_n": 50,
+      "relevance_utility": 0.69,
+      "metric_status": {
+        "context_precision": {
+          "ok": 50
+        },
+        "context_recall": {
+          "ok": 50
+        },
+        "context_relevancy": {
+          "ok": 50
+        }
+      }
+    },
+    {
+      "strategy": "standard",
+      "chunk_size": 4,
+      "expected": 50,
+      "captured": 50,
+      "retrieval_errors": 0,
+      "no_contexts": 0,
+      "fallbacks": 0,
+      "unscored": 0,
+      "missing": 0,
+      "successful": 50,
+      "no_context_rate": 0.0,
+      "latency_p50_ms": 1284.0,
+      "latency_p95_ms": 2983,
+      "mean_llm_calls": 0,
+      "context_precision": 0.6,
+      "context_precision_n": 50,
+      "context_recall": 0.19122809869868693,
+      "context_recall_n": 50,
+      "context_relevancy": 0.645,
+      "context_relevancy_n": 50,
+      "relevance_utility": 0.645,
+      "metric_status": {
+        "context_precision": {
+          "ok": 50
+        },
+        "context_recall": {
+          "ok": 50
+        },
+        "context_relevancy": {
+          "ok": 50
+        }
+      }
+    },
+    {
+      "strategy": "standard",
+      "chunk_size": 8,
+      "expected": 50,
+      "captured": 50,
+      "retrieval_errors": 0,
+      "no_contexts": 0,
+      "fallbacks": 0,
+      "unscored": 0,
+      "missing": 0,
+      "successful": 50,
+      "no_context_rate": 0.0,
+      "latency_p50_ms": 1504.0,
+      "latency_p95_ms": 2405,
+      "mean_llm_calls": 0,
+      "context_precision": 0.5533333333333333,
+      "context_precision_n": 50,
+      "context_recall": 0.17769340300222652,
+      "context_recall_n": 50,
+      "context_relevancy": 0.72,
+      "context_relevancy_n": 50,
+      "relevance_utility": 0.72,
+      "metric_status": {
+        "context_precision": {
+          "ok": 50
+        },
+        "context_recall": {
+          "ok": 50
+        },
+        "context_relevancy": {
+          "ok": 50
+        }
+      }
+    },
+    {
+      "strategy": "hyde",
+      "chunk_size": 2,
+      "expected": 50,
+      "captured": 50,
+      "retrieval_errors": 0,
+      "no_contexts": 0,
+      "fallbacks": 0,
+      "unscored": 0,
+      "missing": 0,
+      "successful": 50,
+      "no_context_rate": 0.0,
+      "latency_p50_ms": 12840.0,
+      "latency_p95_ms": 15177,
+      "mean_llm_calls": 1,
+      "context_precision": 0.5466666666666666,
+      "context_precision_n": 50,
+      "context_recall": 0.1844048663754546,
+      "context_recall_n": 50,
+      "context_relevancy": 0.685,
+      "context_relevancy_n": 50,
+      "relevance_utility": 0.685,
+      "metric_status": {
+        "context_precision": {
+          "ok": 50
+        },
+        "context_recall": {
+          "ok": 50
+        },
+        "context_relevancy": {
+          "ok": 50
+        }
+      }
+    },
+    {
+      "strategy": "hyde",
+      "chunk_size": 4,
+      "expected": 50,
+      "captured": 50,
+      "retrieval_errors": 0,
+      "no_contexts": 0,
+      "fallbacks": 0,
+      "unscored": 0,
+      "missing": 0,
+      "successful": 50,
+      "no_context_rate": 0.0,
+      "latency_p50_ms": 4007.0,
+      "latency_p95_ms": 10531,
+      "mean_llm_calls": 1,
+      "context_precision": 0.5333333333333333,
+      "context_precision_n": 50,
+      "context_recall": 0.16237961385020208,
+      "context_recall_n": 50,
+      "context_relevancy": 0.57,
+      "context_relevancy_n": 50,
+      "relevance_utility": 0.57,
+      "metric_status": {
+        "context_precision": {
+          "ok": 50
+        },
+        "context_recall": {
+          "ok": 50
+        },
+        "context_relevancy": {
+          "ok": 50
+        }
+      }
+    },
+    {
+      "strategy": "hyde",
+      "chunk_size": 8,
+      "expected": 50,
+      "captured": 50,
+      "retrieval_errors": 0,
+      "no_contexts": 0,
+      "fallbacks": 1,
+      "unscored": 0,
+      "missing": 0,
+      "successful": 50,
+      "no_context_rate": 0.0,
+      "latency_p50_ms": 3675.0,
+      "latency_p95_ms": 8463,
+      "mean_llm_calls": 1,
+      "context_precision": 0.54,
+      "context_precision_n": 50,
+      "context_recall": 0.16381359653418476,
+      "context_recall_n": 50,
+      "context_relevancy": 0.685,
+      "context_relevancy_n": 50,
+      "relevance_utility": 0.685,
+      "metric_status": {
+        "context_precision": {
+          "ok": 50
+        },
+        "context_recall": {
+          "ok": 50
+        },
+        "context_relevancy": {
+          "ok": 50
+        }
+      }
+    },
+    {
+      "strategy": "evaluator",
+      "chunk_size": 2,
+      "expected": 50,
+      "captured": 50,
+      "retrieval_errors": 0,
+      "no_contexts": 0,
+      "fallbacks": 0,
+      "unscored": 0,
+      "missing": 0,
+      "successful": 50,
+      "no_context_rate": 0.0,
+      "latency_p50_ms": 12529.0,
+      "latency_p95_ms": 13542,
+      "mean_llm_calls": 1.04,
+      "context_precision": 0.64,
+      "context_precision_n": 50,
+      "context_recall": 0.18918424549306903,
+      "context_recall_n": 50,
+      "context_relevancy": 0.795,
+      "context_relevancy_n": 50,
+      "relevance_utility": 0.795,
+      "metric_status": {
+        "context_precision": {
+          "ok": 50
+        },
+        "context_recall": {
+          "ok": 50
+        },
+        "context_relevancy": {
+          "ok": 50
+        }
+      }
+    },
+    {
+      "strategy": "evaluator",
+      "chunk_size": 4,
+      "expected": 50,
+      "captured": 50,
+      "retrieval_errors": 0,
+      "no_contexts": 0,
+      "fallbacks": 0,
+      "unscored": 0,
+      "missing": 0,
+      "successful": 50,
+      "no_context_rate": 0.0,
+      "latency_p50_ms": 4179.0,
+      "latency_p95_ms": 8512,
+      "mean_llm_calls": 1.12,
+      "context_precision": 0.6633333333333333,
+      "context_precision_n": 50,
+      "context_recall": 0.19936468433527257,
+      "context_recall_n": 50,
+      "context_relevancy": 0.655,
+      "context_relevancy_n": 50,
+      "relevance_utility": 0.655,
+      "metric_status": {
+        "context_precision": {
+          "ok": 50
+        },
+        "context_recall": {
+          "ok": 50
+        },
+        "context_relevancy": {
+          "ok": 50
+        }
+      }
+    },
+    {
+      "strategy": "evaluator",
+      "chunk_size": 8,
+      "expected": 50,
+      "captured": 50,
+      "retrieval_errors": 0,
+      "no_contexts": 0,
+      "fallbacks": 0,
+      "unscored": 0,
+      "missing": 0,
+      "successful": 50,
+      "no_context_rate": 0.0,
+      "latency_p50_ms": 4452.0,
+      "latency_p95_ms": 9412,
+      "mean_llm_calls": 1.16,
+      "context_precision": 0.71,
+      "context_precision_n": 50,
+      "context_recall": 0.21233365980424804,
+      "context_recall_n": 50,
+      "context_relevancy": 0.81,
+      "context_relevancy_n": 50,
+      "relevance_utility": 0.81,
+      "metric_status": {
+        "context_precision": {
+          "ok": 50
+        },
+        "context_recall": {
+          "ok": 50
+        },
+        "context_relevancy": {
+          "ok": 50
+        }
+      }
+    }
+  ],
+  "recommendation": null,
+  "observed_relevancy_leader": {
+    "strategy": "evaluator",
+    "chunk_size": 8,
+    "relevance_utility": 0.81,
+    "basis": "Context Relevancy only; not a validated production winner",
+    "context_precision": 0.71,
+    "context_recall": 0.21233365980424804
+  },
+  "recommendation_status": "not_ready",
+  "limitations": [
+    "Precision/recall use AI-labeled pooled excerpts at poem level, not human-validated gold.",
+    "Metric means exclude nulls; see counts and statuses for coverage.",
+    "Relevance utility separately accounts for empty returns.",
+    "One run/shared model cannot establish a final production winner.",
+    "AI labeling and relevancy judging use the same local model; their errors may be correlated.",
+    "1 retrieval(s) used a fallback strategy. The strict recommendation gate requires none; observed scores remain available."
+  ],
+  "reference_kind": "ai_labeled"
+}
