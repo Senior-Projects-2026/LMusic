@@ -1,0 +1,4117 @@
+{
+  "config": {
+    "strategy": "evaluator",
+    "chunk_size": 8,
+    "top_k": 3,
+    "form_filters": true,
+    "embed_model": "text-embedding-bge-m3",
+    "chat_model": "qwen/qwen3.5-9b",
+    "dataset": "data/golden_dataset.json",
+    "created_at": "2026-12-18T12:41:08+00:00"
+  },
+  "items": [
+    {
+      "id": 1,
+      "prompt": "4 versuri, rimă încrucișată, 8 silabe: un refren trist despre o dragoste care s-a terminat. Mă ajuți?",
+      "theme": "dragoste tristă",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "Și acest soare trist a lucit,\nRazele sale palide sunt,\nDe ce pământul s'a înegrit\nȘi este rece ca un mormânt?\nDe ce eu sufăr duere grea?\nDe ce sunt singur așa mâhnit?\nO spune-mi dragă, iubita mea,\nDe ce pe mine m'ai părăsit?",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Pentru ce rosa...",
+          "source_url": "https://ro.wikisource.org/wiki/Pentru_ce_rosa...",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACDADA",
+          "syllables": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Pe-albastrul răzvrătit al altor mări\nUn cântec trist, adus de marinarii\nSosiți din Boston,\nNorfolk\nȘi New York,\nUn cântec trist, ce-l cântă-ades pescarii\nCând pleacă-n larg și nu se mai întorc.\nȘi-a fost refrenul unor triolete",
+          "author": "Ion Minulescu",
+          "title": "Celei care pleacă",
+          "source_url": "https://ro.wikisource.org/wiki/Celei_care_pleac%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDEBFG",
+          "syllables": [
+            10,
+            11,
+            5,
+            2,
+            4,
+            12,
+            10,
+            10
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Să fim străini pentru vecie;\nDe-acum să nu ne mai zâmbim.\nD-a dragostei zădărnicie\nCa printr-un vis să ne-amintim!\nPe tot trecutul de iubire\nLințoliu negru să așternem;\nȘi raze reci de nesimțire\nP-a noastre inime să cernem!",
+          "author": "Mihai Eminescu",
+          "title": "Adio (Pavelescu)",
+          "source_url": "https://ro.wikisource.org/wiki/Adio_%28Pavelescu%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEDE",
+          "syllables": [
+            8,
+            8,
+            9,
+            8,
+            9,
+            9,
+            9,
+            9
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "un refren trist despre o dragoste care s-a terminat. Mă ajuți?",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 27592,
+        "timings_ms": {
+          "embed": 235,
+          "search": 1968,
+          "llm": 25386
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 2,
+      "prompt": "Fac o piesă pop pentru vară și am nevoie de o strofă, 4 versuri cu rimă AABB și 10 silabe pe vers, despre cum se termină vacanța. Să aibă ritm alert.",
+      "theme": "sfârșit de vară",
+      "constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "examples": [
+        {
+          "text": "Am să mă călătoresc --\nSunt furat ca de ispite,\nS-o voiesc, să n-o voiesc,\nSpre ținuturi negândite.\nVara este pe sfârșite.\nFlori în suflet veștejesc.\nAm să mă călătoresc.\nSunt furat ca de ispite.",
+          "author": "Alexandru Macedonski",
+          "title": "Rondelul plecării",
+          "source_url": "https://ro.wikisource.org/wiki/Rondelul_plec%C4%83rii",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABBAAB",
+          "syllables": [
+            7,
+            8,
+            7,
+            8,
+            8,
+            7,
+            7,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Îi schimbă poate-n taină prescrisele destinuri?\nAi tu vro țintă-n lume ­ amara ta suflare\nAu face-l-va pe dânsul ­ de nu ferice ­ mare?\nO, eu nu cer norocul, dar cer să mă înveți\nCa viața-mi preț să aibă și moartea-mi s-aibă preț.\nSă nu zic despre nime ce despre om s-a zis:\nCă-i visul unei umbre și umbra unui vis!...\nBolnav în al meu suflet, cu inima bolnavă,",
+          "author": "Mihai Eminescu",
+          "title": "Mureșanu",
+          "source_url": "https://ro.wikisource.org/wiki/Mure%C8%99anu",
+          "n_lines": 8,
+          "rhyme_scheme": "ABBCDEEF",
+          "syllables": [
+            14,
+            14,
+            14,
+            13,
+            13,
+            13,
+            13,
+            14
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Tu de sus și ea din pietrele fierbinți,\nAmândouă serioase și cuminți.\nMai încolo o crenguță de mălin\nOri un ghimpe să te-ntârzie puțin\nȘi — purtând de-a lungul văilor prin țară\nVestea nouă a sfârșitului de vară,\nFlutur mic, într-o lucire de-asfințit,\nSă ne-ntâmpine din țarină grăbit,",
+          "author": "George Topârceanu",
+          "title": "Sfârșit de vară",
+          "source_url": "https://ro.wikisource.org/wiki/Sf%C3%A2r%C8%99it_de_var%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBCCDD",
+          "syllables": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            12,
+            11,
+            11
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Fac o piesă pop pentru vară și am nevoie de o strofă, despre cum se termină vacanța. Să aibă ritm alert",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 28775,
+        "timings_ms": {
+          "embed": 119,
+          "search": 1964,
+          "llm": 26691
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 3,
+      "prompt": "Rimă îmbrățișată, 4 versuri, 8 silabe. Tema: ploaia.",
+      "theme": "ploaie",
+      "constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "pictorului Jean Al. Steriadi\nPloaie...\nPloaie...\nPloaie...\nPloaie multă,\nPloaie deasă\nCa beteala de mireasă...\nPlopii mei, scuipați de ploaie,",
+          "author": "Ion Minulescu",
+          "title": "Rânduri pentru plopii în ploaie",
+          "source_url": "https://ro.wikisource.org/wiki/R%C3%A2nduri_pentru_plopii_%C3%AEn_ploaie",
+          "n_lines": 8,
+          "rhyme_scheme": "ABBBCDDB",
+          "syllables": [
+            8,
+            2,
+            2,
+            2,
+            4,
+            4,
+            8,
+            8
+          ],
+          "score": 0.8333
+        },
+        {
+          "text": "Vine ploaia! Las' să vie!\nDa, ce-i bună ploaia știe,\nIarba arsă din câmpie\nLas' să vie! Las' să vie!\nVine ploaia bine-mi pare\nÎn gradina am o floare\nPloaia mi-o va crește mare\nVine ploaia! Bine-mi pare!",
+          "author": "George Coșbuc",
+          "title": "Vine ploaia",
+          "source_url": "https://ro.wikisource.org/wiki/Vine_ploaia",
+          "n_lines": 8,
+          "rhyme_scheme": "AABACCCC",
+          "syllables": [
+            7,
+            7,
+            8,
+            6,
+            8,
+            8,
+            8,
+            8
+          ],
+          "score": 0.5833
+        },
+        {
+          "text": "De ce te temi? au nu ești tu cu mine?\nLas- ploaia doar să bată în ferești ­\nLas- vântul trist prin arbori să suspine,\nFii liniștită tu! Cu mine ești.\nCe te-ai sculat și te uiți în podele?\nUimită pari și pari a aștepta.\nNu poți vedea cu ochii printre ele ­\nVrei să-ți aduci aminte de ceva?",
+          "author": "Mihai Eminescu",
+          "title": "Dormi!",
+          "source_url": "https://ro.wikisource.org/wiki/Dormi%21",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCE",
+          "syllables": [
+            11,
+            10,
+            11,
+            10,
+            11,
+            10,
+            11,
+            10
+          ],
+          "score": 0.5
+        }
+      ],
+      "trace": {
+        "query": "Tema: ploaia",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 24384,
+        "timings_ms": {
+          "embed": 78,
+          "search": 1578,
+          "llm": 22727
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 4,
+      "prompt": "Sunt plecat de acasă de 2 ani. Aș vrea un refren de 4 versuri despre dorul de casă, cu rimă încrucișată, și să fie în jur de 10 silabe fiecare vers.",
+      "theme": "dor de casă",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "examples": [
+        {
+          "text": "Ani întregi am fost departe\nDe a țării dulce sân,\nNumai ca să ai tu parte\nDe un traiu plăcut și lin.\nAni întregi, ascuns în mine,\nPlâns-a gingașul meu dor,\nFar-a cere de la tine\nNici o jertfă de amor.",
+          "author": "Mihai Eminescu",
+          "title": "Adio (Alecsandri, 2)",
+          "source_url": "https://ro.wikisource.org/wiki/Adio_%28Alecsandri%2C_2%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACDEDE",
+          "syllables": [
+            8,
+            7,
+            8,
+            8,
+            8,
+            7,
+            8,
+            7
+          ],
+          "score": 0.5222
+        },
+        {
+          "text": "Eu când mă uit în mine-arare,\nSărmanul suflet mă-nspăimântă,\nO casă goală mi se pare,\nO casă care nu cuvântă...\nÎn jur ograda stă pustie,\nPerdeaua la ferești e trasă,\nIar într-un colț pare-că scrie:\nStăpânul a plecat de-acasă!",
+          "author": "Octavian Goga",
+          "title": "Pustiu (Octavian Goga)",
+          "source_url": "https://ro.wikisource.org/wiki/Pustiu_%28Octavian_Goga%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDED",
+          "syllables": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            8,
+            9
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "De plânsul măicuței mele,\nEu m-aș duce, m-aș tot duce,\nDor să nu mă mai apuce.\nȘi m-aș duce-n cale lungă,\nDor să nu mă mai ajungă.\nÎn zadar în vânt mă cheamă\nDor de casă, glas de mamă,\nÎn zadar răsună-n vânt,",
+          "author": "Mihai Eminescu",
+          "title": "Mușatin și codrul",
+          "source_url": "https://ro.wikisource.org/wiki/Mu%C8%99atin_%C8%99i_codrul",
+          "n_lines": 8,
+          "rhyme_scheme": "ABBCCDDE",
+          "syllables": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            7
+          ],
+          "score": 0.3566
+        }
+      ],
+      "trace": {
+        "query": "Sunt plecat de acasă de 2 ani. Aș vrea un refren despre dorul de casă, și să fie în jur fiecare vers",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 27753,
+        "timings_ms": {
+          "embed": 103,
+          "search": 1879,
+          "llm": 25769
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 5,
+      "prompt": "Vreau o strofă din copilărie, cu bicicleta, vara la bunici, genul ăsta. 6 versuri, rimă AABBCC, 8 silabe.",
+      "theme": "copilărie",
+      "constraints": {
+        "rhyme_scheme": "AABBCC",
+        "lines": 6,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "Aș vrea să fiu un biet bunic,\nAdus din spate și pitic,\nSă-mi mîngîi barba albă;\nSă stau la foc, de somn să pic,\nVisînd la vremea dalbă...\nÎn jurul meu să am nepoți,\nȘi pe genunchi să-i joc pe toți\nȘi să le-nșir alene",
+          "author": "Ștefan Octavian Iosif",
+          "title": "De ziua mea",
+          "source_url": "https://ro.wikisource.org/wiki/De_ziua_mea",
+          "n_lines": 8,
+          "rhyme_scheme": "AABABCCD",
+          "syllables": [
+            8,
+            8,
+            7,
+            8,
+            7,
+            8,
+            8,
+            7
+          ],
+          "score": 0.5526
+        },
+        {
+          "text": "Ca o strofă de... cristal!...\nNu-l lăsa, Sfinte, să moară,\nCă-i păcat de-așa comoară!...\nNu-l lăsa să moară-n ploaie\nCa pe biată cucuvaie...\nIar de-o fi să fie-așa\nCum socoți Sfinția ta,\nVreau să zic",
+          "author": "Ion Minulescu",
+          "title": "Ploaia Sfântului Ilie",
+          "source_url": "https://ro.wikisource.org/wiki/Ploaia_Sf%C3%A2ntului_Ilie",
+          "n_lines": 8,
+          "rhyme_scheme": "ABBCDEFG",
+          "syllables": [
+            7,
+            8,
+            8,
+            8,
+            8,
+            8,
+            7,
+            3
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Prilej de gînduri vechi, urzite iară,\nO, drăgălașă muză populară !\nÎn ochii tăi e cer senin de vară,\nȘi fermecata mea copilărie\nMi-o readuci, de tine-ademenită...\nFii dar la vatra mea binevenită !\nCa-n alte vremi și-acum fă să coboare\nAsupră-mi iarăși liniștea dorită,",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Cînd seara în ceasuri de singurătate...",
+          "source_url": "https://ro.wikisource.org/wiki/C%C3%AEnd_seara_%C3%AEn_ceasuri_de_singur%C4%83tate...",
+          "n_lines": 8,
+          "rhyme_scheme": "AAABCCDC",
+          "syllables": [
+            11,
+            11,
+            11,
+            11,
+            10,
+            11,
+            11,
+            11
+          ],
+          "score": 0.4444
+        }
+      ],
+      "trace": {
+        "query": "Vreau o strofă din copilărie, cu bicicleta, vara la bunici, genul ăsta",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 26756,
+        "timings_ms": {
+          "embed": 99,
+          "search": 1946,
+          "llm": 24709
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 6,
+      "prompt": "Pentru trupa mea am nevoie de un refren cu energie, 4 versuri și 8 silabe, rimă împerecheată, despre libertate.",
+      "theme": "libertate",
+      "constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "Declarând că-n cariera lor\nNu mai au nevoie de un alt dresor!...\nȘi din coliviile de sfoară\nAu zburat cu toții, să cânte-n stradă-afară...\nȘi-au jurat solemn pe viitor,\nO completă libertate\nPentru cântecele toate...\nȘi sticleții toți ―",
+          "author": "Ion Minulescu",
+          "title": "Moartea dresorului de sticleți",
+          "source_url": "https://ro.wikisource.org/wiki/Moartea_dresorului_de_sticle%C8%9Bi",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBACCD",
+          "syllables": [
+            8,
+            11,
+            9,
+            14,
+            8,
+            8,
+            8,
+            5
+          ],
+          "score": 0.75
+        },
+        {
+          "text": "Pe flamura pecetluind cuvântul:\nLibertate,\nȘi vor străbate\nDin răsărit spre apus răzbunătorii,\nȘi-n calea lor vor sta asupritorii,\nAcolo să cad eu,\nPe câmp de bătaie,\nSă-mi curgă din vine",
+          "author": "Octavian Goga",
+          "title": "În suflet simt o teamă cum s-așterne",
+          "source_url": "https://ro.wikisource.org/wiki/%C3%8En_suflet_simt_o_team%C4%83_cum_s-a%C8%99terne",
+          "n_lines": 8,
+          "rhyme_scheme": "ABBCCDEF",
+          "syllables": [
+            10,
+            4,
+            5,
+            12,
+            11,
+            6,
+            6,
+            6
+          ],
+          "score": 0.5303
+        },
+        {
+          "text": "Reia-mi al nemuririi nimb\nȘi focul din privire,\nȘi pentru toate dă-mi în schimb\nO oră de iubire...\nDin chaos, Doamne-am apărut\nȘi m-aș întoarce-n chaos...\nȘi din repaos m-am născut.\nMi-e sete de repaos.”",
+          "author": "Mihai Eminescu",
+          "title": "Luceafărul (Eminescu)",
+          "source_url": "https://ro.wikisource.org/wiki/Luceaf%C4%83rul_%28Eminescu%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            8,
+            7,
+            8,
+            7,
+            8,
+            7,
+            8,
+            7
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Pentru trupa mea am nevoie de un refren cu energie, despre libertate",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 27194,
+        "timings_ms": {
+          "embed": 292,
+          "search": 1780,
+          "llm": 25120
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 7,
+      "prompt": "Mi-a plecat iubita. Dă-mi te rog o strofă despre despărțire, ABAB, 4 versuri, 11 silabe, să doară puțin.",
+      "theme": "despărțire",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 11
+      },
+      "examples": [
+        {
+          "text": "Ea la gură-și duce floarea,\nȘi-nchizând din ochi, suspină:\nDoar o clipă de lumină –\nS-a plecat Ispititoarea.\nCa un cântec îmi răsună\nDin departe amintirea ...\nȘi atât ne-a fost iubirea.\nPoate-i partea cea mai bună.",
+          "author": "Alexandru Vlahuță",
+          "title": "Partea cea mai bună...",
+          "source_url": "https://ro.wikisource.org/wiki/Partea_cea_mai_bun%C4%83...",
+          "n_lines": 8,
+          "rhyme_scheme": "ABBACDDC",
+          "syllables": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "score": 0.5238
+        },
+        {
+          "text": "Otrav-au strofele mele,\nȘi cum n-ar fi așa?\nTu mi-ai turnat otravă\nÎn piept iubita mea!\nOtrav-au strofele mele,\nȘi cum n-ar fi așa,\nCând mii de șerpi stau în pieptu-mi,\nȘi tu, iubita mea?",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Traduceri din Heine (Hildebrand Frollo, III)",
+          "source_url": "https://ro.wikisource.org/wiki/Traduceri_din_Heine_%28Hildebrand_Frollo%2C_III%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDABED",
+          "syllables": [
+            8,
+            6,
+            7,
+            6,
+            8,
+            6,
+            8,
+            6
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Să plec? Ah, mult e dureros\nSă plec de lîngă ea.\nDin sufletu-mi pustiu, noptos,\nSă sting drăguța-i stea.\nCăci o iubesc cum n-am iubit\nFiință-n viața mea.\nA, traiul meu va fi cernit\nDeparte dus de ea.",
+          "author": "Alexandru Vlahuță",
+          "title": "Să plec?",
+          "source_url": "https://ro.wikisource.org/wiki/S%C4%83_plec%3F",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCBCB",
+          "syllables": [
+            8,
+            6,
+            8,
+            6,
+            8,
+            5,
+            8,
+            6
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Mi-a plecat iubita. Dă-mi te rog o strofă despre despărțire, să doară puțin",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 27171,
+        "timings_ms": {
+          "embed": 135,
+          "search": 1991,
+          "llm": 25043
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 8,
+      "prompt": "Scrie-mi 4 versuri cu rimă îmbrățișată, 10 silabe, ceva despre orașul noaptea, cu luminile și străzile goale. Ton nostalgic.",
+      "theme": "oraș noaptea",
+      "constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "examples": [
+        {
+          "text": "Orașul doarme-n miezul zilei,\nMocnit, subt arșița de vară;\nPustii sunt străzile și mute —\nUn cimitir într-o Sahară.\nIar noi, pîndind mișcarea vremii\nPe călendarul din părete,\nCătăm la zilele de vară\nCum trec de goale și încete,",
+          "author": "Alexandru Vlahuță",
+          "title": "În iuliu",
+          "source_url": "https://ro.wikisource.org/wiki/%C3%8En_iuliu",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEBE",
+          "syllables": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "score": 1.0
+        },
+        {
+          "text": "În orașul de provincie banal\nunde niciodată nu se văzuse vrun papagal,\nla colțul străzii pe maidan\na apărut un cort.\n(Nu se mai văzuse așa ceva de-un an.)\nLa intrare sta-n picioare un om mort\nși o flașnetă țipa indiscretă melancolii\nde amurguri pustii,",
+          "author": "George Topârceanu",
+          "title": "Adrian Maniu: Menajerie",
+          "source_url": "https://ro.wikisource.org/wiki/Adrian_Maniu%3A_Menajerie",
+          "n_lines": 8,
+          "rhyme_scheme": "AABCBCDE",
+          "syllables": [
+            11,
+            15,
+            8,
+            6,
+            12,
+            11,
+            15,
+            6
+          ],
+          "score": 0.359
+        },
+        {
+          "text": "S-a-nnoptat încet cu-ncetul,\nLuna vraja și-o îmbie,\nSingur-singurel poetul\nBate ulița pustie.\nLa perdelele închise\nMai aruncă o privire,\nUnde dorm atîtea vise,\nFermecate, de iubire.",
+          "author": "Ștefan Octavian Iosif",
+          "title": "S-a-nnoptat",
+          "source_url": "https://ro.wikisource.org/wiki/S-a-nnoptat",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACDEDE",
+          "syllables": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Scrie-mi, ceva despre orașul noaptea, cu luminile și străzile goale. Ton nostalgic",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 24934,
+        "timings_ms": {
+          "embed": 97,
+          "search": 1785,
+          "llm": 23051
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 9,
+      "prompt": "Cânt la o petrecere sâmbătă și caut un refren vesel despre iubire. Ritm cât mai alert, 4 versuri, rimă AABB, 8 silabe.",
+      "theme": "dragoste fericită",
+      "constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "O, cântece, veniți napoi!\nAcum din nou sunt fericit.\nIubita iarăși mi-a zâmbit\nȘi iar întreabă după voi.\nO, cântece, vă mulțumesc,\nVoi sunteți iarăși lângă mine,\nCa și în zilele senine,\nCând îi spuneam că o iubesc.",
+          "author": "Alexandru Macedonski",
+          "title": "Cântec vesel",
+          "source_url": "https://ro.wikisource.org/wiki/C%C3%A2ntec_vesel",
+          "n_lines": 8,
+          "rhyme_scheme": "ABBCDEED",
+          "syllables": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            9,
+            9,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Novicii râd... — Cârmaciul oftează,\nMatrozii melancolic cântă.\nOrașul întreg scânteiază\nCu felinarele aprinse...\nMuzicile vesel vibrează,\nCurse priveghează-ntinse.\nNovicii în port se coboară,\nSpre râs și petrecere zboară;",
+          "author": "Alexandru Macedonski",
+          "title": "Corabia",
+          "source_url": "https://ro.wikisource.org/wiki/Corabia",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACACDD",
+          "syllables": [
+            10,
+            9,
+            9,
+            9,
+            9,
+            8,
+            9,
+            9
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "E murmurul plin de șoapte al pârâului duios...\nE o voce ce șoptește, ca să-și uite de durere,\nUn refren din câte-un cântec simplu și copilăros.\nÎnsă, fiecare notă, e o perlă care scapă\nDe sub degetele albe ce alunecă pe clapă\nCa să meargă să se spargă cu un sunet cristalin...\nE o melodie sfântă de pe-o harpă inspirată,\nEste dulcea sărutare de pe buza adorată,",
+          "author": "Alexandru Macedonski",
+          "title": "Noaptea de februarie",
+          "source_url": "https://ro.wikisource.org/wiki/Noaptea_de_februarie",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACCDEE",
+          "syllables": [
+            14,
+            16,
+            15,
+            15,
+            16,
+            15,
+            17,
+            16
+          ],
+          "score": 0.3768
+        }
+      ],
+      "trace": {
+        "query": "Cânt la o petrecere sâmbătă și caut un refren vesel despre iubire. Ritm cât mai alert",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 28387,
+        "timings_ms": {
+          "embed": 333,
+          "search": 1735,
+          "llm": 26318
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 10,
+      "prompt": "Mă ajuți cu o strofă despre toamnă? 8 versuri, 8 silabe la fiecare, făcută din două catrene cu rimă încrucișată.",
+      "theme": "toamnă",
+      "constraints": {
+        "rhyme_scheme": "ABABCDCD",
+        "lines": 8,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "Atât de tristă-i dimineața\nAcum când plânge-o toamnă nouă,\nCând cade din copaci viața\nȘi frunze galbene mă plouă.\nO lume-ntreagă simți cum moare\nÎntr-o tulpină ce se-ndoaie,\nÎn orice zvon o așteptare\nȘi-un vis în fiecare foaie.",
+          "author": "Octavian Goga",
+          "title": "Toamnă nouă",
+          "source_url": "https://ro.wikisource.org/wiki/Toamn%C4%83_nou%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            9,
+            9,
+            8,
+            9,
+            9,
+            9,
+            10,
+            8
+          ],
+          "score": 0.8333
+        },
+        {
+          "text": "Aideți, cântece de toamnă,\nFlori de vis și vreme rea,\nAideți, dulcea voastră doamnă\nSă v-asculte nu mai vrea.\nE copil, vrea să petreacă\nȘi râzând să fure minți,\nVouă glasul vi-l îneacă\nPlânsul mutei suferinți.",
+          "author": "Alexandru Macedonski",
+          "title": "Lied (Pavelescu, 3)",
+          "source_url": "https://ro.wikisource.org/wiki/Lied_%28Pavelescu%2C_3%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            8,
+            7,
+            8,
+            7,
+            8,
+            7,
+            8,
+            7
+          ],
+          "score": 0.5769
+        },
+        {
+          "text": "Gâze, flori întârziate!\nMuza mea satirică\nV-a-nchinat de drag la toate\nCâte-o strofă lirică.\nDar când știu c-o să vă-nghețe\nIarna mizerabilă,\nMă cuprinde o tristețe\nIremediabilă...",
+          "author": "George Topârceanu",
+          "title": "Rapsodii de toamnă",
+          "source_url": "https://ro.wikisource.org/wiki/Rapsodii_de_toamn%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            7,
+            7,
+            8,
+            8,
+            8,
+            7,
+            8,
+            6
+          ],
+          "score": 0.5333
+        }
+      ],
+      "trace": {
+        "query": "Mă ajuți cu o strofă despre toamnă?, la fiecare, făcută din două catrene",
+        "filter_level": "lines+rhyme+syllables",
+        "llm_calls": 1,
+        "latency_ms": 25540,
+        "timings_ms": {
+          "embed": 95,
+          "search": 933,
+          "llm": 24509
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 11,
+      "prompt": "Un refren despre prietenie, pentru cel mai bun prieten al meu, 7 silabe pe vers, 4 versuri, ABAB. E cadou.",
+      "theme": "prietenie",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "examples": [
+        {
+          "text": "De-aș trăi cât lumea-ntreagă,\nGândul meu la tine, dragă,\nVecinic, vecinic va zbura,\nȘ-orice e mai sfânt în mine,\nDulce înger! pentru tine,\nPentru tine-l voi păstra.\nCea mai blândă-a mea gândire,\nCea mai gingașă simțire,",
+          "author": "Mihai Eminescu",
+          "title": "Adio (Alecsandri)",
+          "source_url": "https://ro.wikisource.org/wiki/Adio_%28Alecsandri%29",
+          "n_lines": 8,
+          "rhyme_scheme": "AABCCDEE",
+          "syllables": [
+            7,
+            8,
+            9,
+            9,
+            8,
+            7,
+            9,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Casele voastre au făcut din mine\nOspăț de viermi, am încasat-o bine,\nVai, și pe veci, casele voastre!...\nVai, tânărul acesta care este\nCu ducele de-aproape înrudit,\nPrieten bun al meu, primește moartea\nDin vina mea; și numele meu bun\nE pângărit de-ocările lui Tybalt,",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Romeo și Julieta",
+          "source_url": "https://ro.wikisource.org/wiki/Romeo_%C8%99i_Julieta",
+          "n_lines": 8,
+          "rhyme_scheme": "AABCDEFG",
+          "syllables": [
+            11,
+            11,
+            9,
+            11,
+            10,
+            10,
+            10,
+            12
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "El singur,\nEl,\nȘi numai trenul,\nCreează-n urma lui distanța\nMonotonia\nȘi refrenul\nDin care ne-adăpăm speranța\nToți călătorii spre mai bine...",
+          "author": "Ion Minulescu",
+          "title": "Prin gările cu firme-albastre",
+          "source_url": "https://ro.wikisource.org/wiki/Prin_g%C4%83rile_cu_firme-albastre",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDECDF",
+          "syllables": [
+            3,
+            1,
+            5,
+            9,
+            5,
+            4,
+            9,
+            9
+          ],
+          "score": 0.3929
+        }
+      ],
+      "trace": {
+        "query": "Un refren despre prietenie, pentru cel mai bun prieten al meu,. E cadou",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 32032,
+        "timings_ms": {
+          "embed": 123,
+          "search": 1777,
+          "llm": 30130
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 12,
+      "prompt": "Mă simt cam singur în ultima vreme. Poți să-mi scrii despre asta, cu rimă împerecheată, 4 versuri de 10 silabe?",
+      "theme": "singurătate",
+      "constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "examples": [
+        {
+          "text": "Te simți mai singur astă-sară,\nMai mohorîtă-i azi odaia...\nAuzi cum șiruie afară,\nDe-a lungul streșinilor, ploaia !\nTrist, ca o plîngere-necată,\nRăsună-n noaptea cea pustie,\nÎn noaptea asta-ntunecată\nCe-ți pare-un veac de insomnie...",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Singur (Iosif, 2)",
+          "source_url": "https://ro.wikisource.org/wiki/Singur_%28Iosif%2C_2%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACDEDF",
+          "syllables": [
+            9,
+            9,
+            8,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Ațintește-a ta privire peste-întreaga veșnicie\nȘi din spiritul ce-o umple fă a ta filosofie...\nVei simți atunci în tine năvăliri de forțe noi\nȘi vei fi atunci cu zeii sau vei fi dintre eroi.\nNu cerca să poți enigma s-o dezlegi prin cele scrise.\n(Arătând pe carte)\nDespre-aceste vagi simboluri, ci aruncă-te-n abise.\n(Pază)",
+          "author": "Alexandru Macedonski",
+          "title": "Din Faust",
+          "source_url": "https://ro.wikisource.org/wiki/Din_Faust",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDEFEG",
+          "syllables": [
+            17,
+            16,
+            14,
+            15,
+            16,
+            6,
+            16,
+            2
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Azi nu se mai aude decât grozavul urlet\nAl celor ce se-neacă în descărcări de tunet\nDeparte,-n cine știe ce profunzimi de mări!...\nMă simt așa de singur, c-aproape-mi este frică\nSă mai vorbesc cu mine,\nȘi-mi zic:\n― Ascultă, frate,\nAscunde-ți rana,",
+          "author": "Ion Minulescu",
+          "title": "De vorbă cu mine însumi",
+          "source_url": "https://ro.wikisource.org/wiki/De_vorb%C4%83_cu_mine_%C3%AEnsumi",
+          "n_lines": 8,
+          "rhyme_scheme": "AABCDEFG",
+          "syllables": [
+            13,
+            14,
+            12,
+            14,
+            7,
+            2,
+            5,
+            5
+          ],
+          "score": 0.3542
+        }
+      ],
+      "trace": {
+        "query": "Mă simt cam singur în ultima vreme. Poți să-mi scrii despre asta,?",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 35861,
+        "timings_ms": {
+          "embed": 151,
+          "search": 3237,
+          "llm": 32470
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 13,
+      "prompt": "Hai cu o strofă despre iarnă, ceva liniștit, cu rimă îmbrățișată, 4 versuri și 8 silabe.",
+      "theme": "iarnă",
+      "constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "Gâze, flori întârziate!\nMuza mea satirică\nV-a-nchinat de drag la toate\nCâte-o strofă lirică.\nDar când știu c-o să vă-nghețe\nIarna mizerabilă,\nMă cuprinde o tristețe\nIremediabilă...",
+          "author": "George Topârceanu",
+          "title": "Rapsodii de toamnă",
+          "source_url": "https://ro.wikisource.org/wiki/Rapsodii_de_toamn%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            7,
+            7,
+            8,
+            8,
+            8,
+            7,
+            8,
+            6
+          ],
+          "score": 0.8333
+        },
+        {
+          "text": "Stai și-asculți sub ramuri albe\nCum departe geme vîntul\nȘi privești la cer prin ceața\nCare-nvăluie pămîntul.\nVezi și crînguri, vezi și cîmpuri\nTriste și pustii, departe:\nIarnă-n suflet, iarnă-n fire,\nIarnă afli-n orice parte...",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Stai și-asculți sub ramuri...",
+          "source_url": "https://ro.wikisource.org/wiki/Stai_%C8%99i-ascul%C8%9Bi_sub_ramuri...",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEFE",
+          "syllables": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            9
+          ],
+          "score": 0.5667
+        },
+        {
+          "text": "Iarna, când e lungă noaptea, s-adun finii și cumetrii\nȘi-apoi povestesc de-a dragul, stând pe lavițele vetrii,\nDespre crai cu stemă-n frunte, despre lei și paralei...\nOh, că mult îmi place mie să mă pun la sfat cu ei\nȘi s-ascult ale lor vorbe, s-admir faptă glorioasă,\nSă-mi încurc în minte firul din povestea cea frumoasă,\nSă văd ce destăinuiește frazul cel îndătinat:\nCică-a fost, ce-a fost odată, cică-a fost un împărat.",
+          "author": "George Coșbuc",
+          "title": "Atque nos!",
+          "source_url": "https://ro.wikisource.org/wiki/Atque_nos%21",
+          "n_lines": 8,
+          "rhyme_scheme": "AABCDDEE",
+          "syllables": [
+            16,
+            16,
+            15,
+            14,
+            16,
+            16,
+            15,
+            17
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Hai cu o strofă despre iarnă, ceva liniștit",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 28538,
+        "timings_ms": {
+          "embed": 103,
+          "search": 1969,
+          "llm": 26463
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 14,
+      "prompt": "Track de dance, ritm foarte alert. Refren despre o noapte în club: AABB, 8 silabe, 4 versuri.",
+      "theme": "noapte în club",
+      "constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "Vin apoi la geamul meu,\nȘi cu note pline\nBat, pîn'în tîrziu mereu,\nSă le-aud de bine.\nSă le-aud, să socotesc\nCînd bat noaptea-ntreagă,\nCîtă vreme prăpădesc\nDe cînd îmi ești dragă !",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Ceasurile",
+          "source_url": "https://ro.wikisource.org/wiki/Ceasurile",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEDE",
+          "syllables": [
+            7,
+            6,
+            7,
+            5,
+            6,
+            6,
+            7,
+            6
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Și-n cârciuma din Șchei, plină de lume,\nÎnveselește și-astăzi la fel ca-ntotdeauna\nPerechile de tineri ― drumeți îndrăgostiți ―\nClienți care se-mbată cu bere și cu glume,\nÎn timp ce lăutarii le miorlăie-n urechi\nRefrenul nou al unei romanțe de sezon,\nCe nu-i decât refrenul romanței foarte vechi,\nPe care-o știți cu toții ―",
+          "author": "Ion Minulescu",
+          "title": "Specific românesc",
+          "source_url": "https://ro.wikisource.org/wiki/Specific_rom%C3%A2nesc",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCADEDF",
+          "syllables": [
+            11,
+            13,
+            13,
+            13,
+            12,
+            13,
+            13,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Am avut o pasă bună,\nCîștigam destul de mult,\nLăcomie, lăcomie,\nCine m-a pus să te-ascult !...\nȘi-am rămas la toată lumea,\nPîn' și la garçoni dator\nNici aicea nu-mi priește...\nHaide, ia-o la picior !\"",
+          "author": "Alexandru Vlahuță",
+          "title": "No. 2",
+          "source_url": "https://ro.wikisource.org/wiki/No._2",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEFE",
+          "syllables": [
+            8,
+            7,
+            8,
+            7,
+            8,
+            7,
+            6,
+            7
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Track de dance, ritm foarte alert. Refren despre o noapte în club",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 23991,
+        "timings_ms": {
+          "embed": 111,
+          "search": 1978,
+          "llm": 21898
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 15,
+      "prompt": "Cum ai scrie despre cât de repede trece timpul? 6 versuri cu rimă încrucișată, 10 silabe.",
+      "theme": "trecerea timpului",
+      "constraints": {
+        "rhyme_scheme": "ABABAB",
+        "lines": 6,
+        "syllables_per_line": 10
+      },
+      "examples": [
+        {
+          "text": "Dar prea e scumpă vremea s-o pierdem în cuvinte\nAș vrea să zbori la luptă c-un ceas mai înainte.\nÎnvinge dar, să vadă monarhul în sfîrșit\nCă ce-a pierdut în conte în tine-a dobîndit!\nXIMENA, ELVIRA\nNu este un zvon numai? Știi bine tu, Elviră?\nNici nu-ți închipui lumea ce călduros l-admiră\nȘi-nalță pîn’ la ceruri în repetat ecou",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Cidul",
+          "source_url": "https://ro.wikisource.org/wiki/Cidul",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBCDDE",
+          "syllables": [
+            14,
+            13,
+            13,
+            13,
+            6,
+            14,
+            14,
+            13
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "prin el schimbare-avea-va multă ginte,\nmutându-și starea marii ca și micii.\nTu-ți scrie-acestea despre el în minte\ndar nu le-obști. . . „și multe-a spus de toate,\nde necrezut chiar cui va fi prezinte.“\nși-apoi: „Acestea-s glosele, nepoate,\nla câte ți s-au spus. Vezi ce insidii\nascund în ele-așa puține roate.",
+          "author": "George Coșbuc",
+          "title": "Divina Comedie/Paradisul/Cântul XVII",
+          "source_url": "https://ro.wikisource.org/wiki/Divina_Comedie/Paradisul/C%C3%A2ntul_XVII",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACACDC",
+          "syllables": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Numărând ceasurile.\nDouăsprezece! Adio, o, an! Și ai trecut!\nTu nu mai vii, întocmai ca umbra ce eu plâng!\nAdio! întru tine nădejdea m-a vândut.\nPomeniri scumpe multe eu întru tine strâng.\nAm plâns, am aflat pace, m-am bucurat, gemut,\nUră, dragoste-n tine, prieteșug, dușmani...\nAh! îngerul meu în tine ca tine l-am pierdut!",
+          "author": "Mihai Eminescu",
+          "title": "Adio la anul 1832",
+          "source_url": "https://ro.wikisource.org/wiki/Adio_la_anul_1832",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBCBDB",
+          "syllables": [
+            7,
+            13,
+            13,
+            12,
+            13,
+            13,
+            12,
+            14
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Cum ai scrie despre cât de repede trece timpul?",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 41810,
+        "timings_ms": {
+          "embed": 91,
+          "search": 1603,
+          "llm": 40113
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 16,
+      "prompt": "Caut un refren care să dea speranță cuiva care trece printr-o perioadă grea. ABAB, 4 versuri, 8 silabe.",
+      "theme": "speranță",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "Drumeț înfrânt, cobori și tu la mine,\nPovara grea abia mi te mai ține.\nDin praful sur al zilei chinuite,\nCules în prada zborului sălbatic,\nDin al durerii chiot furtunatic,\nDin zâmbete de buze ofilite,\nDin tulburări de patimi și ispite:\nÎn truda grea, când tâmpla-nfierbântată",
+          "author": "Octavian Goga",
+          "title": "Poezie (Goga)",
+          "source_url": "https://ro.wikisource.org/wiki/Poezie_%28Goga%29",
+          "n_lines": 8,
+          "rhyme_scheme": "AABCCBBD",
+          "syllables": [
+            11,
+            12,
+            10,
+            11,
+            10,
+            11,
+            11,
+            11
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "El singur,\nEl,\nȘi numai trenul,\nCreează-n urma lui distanța\nMonotonia\nȘi refrenul\nDin care ne-adăpăm speranța\nToți călătorii spre mai bine...",
+          "author": "Ion Minulescu",
+          "title": "Prin gările cu firme-albastre",
+          "source_url": "https://ro.wikisource.org/wiki/Prin_g%C4%83rile_cu_firme-albastre",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDECDF",
+          "syllables": [
+            3,
+            1,
+            5,
+            9,
+            5,
+            4,
+            9,
+            9
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Dați-mi, dați-mi aripioare,\nSă zbor iute pe sub soare.\nDați-mi aripi de pe dor,\nPe sub noapte iar să zbor.\nDuce-m-aș și m-aș tot duce,\nDor să nu mă mai apuce!\nCine-n cale m-a vedea\nSă plângă de jalea mea!",
+          "author": "Vasile Alecsandri",
+          "title": "Cântece de lume",
+          "source_url": "https://ro.wikisource.org/wiki/C%C3%A2ntece_de_lume",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBCCDD",
+          "syllables": [
+            9,
+            8,
+            7,
+            7,
+            8,
+            8,
+            7,
+            7
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Caut un refren care să dea speranță cuiva care trece printr-o perioadă grea",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 29498,
+        "timings_ms": {
+          "embed": 158,
+          "search": 2201,
+          "llm": 27137
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 17,
+      "prompt": "Ador marea. Scrie-mi o strofă ABBA de 4 versuri despre ea, cu 11 silabe.",
+      "theme": "mare",
+      "constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 11
+      },
+      "examples": [
+        {
+          "text": "Mare, poartă pe undele tale corăbii,\nUnele grele ni-aducă aur din Ofir,\nAltele înfoiate de roze d-Egipet,\nVinuri și smirnă.\nAh, trimiteți popoare vulturii voștri\nCei de lemn să zboare pe marea măreață,\nCăci a Romei eterne picioare marmorei\nDaruri așteaptă.",
+          "author": "Mihai Eminescu",
+          "title": "Murmură glasul mării",
+          "source_url": "https://ro.wikisource.org/wiki/Murmur%C4%83_glasul_m%C4%83rii",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDEFGH",
+          "syllables": [
+            13,
+            12,
+            13,
+            5,
+            11,
+            12,
+            13,
+            5
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "prin el schimbare-avea-va multă ginte,\nmutându-și starea marii ca și micii.\nTu-ți scrie-acestea despre el în minte\ndar nu le-obști. . . „și multe-a spus de toate,\nde necrezut chiar cui va fi prezinte.“\nși-apoi: „Acestea-s glosele, nepoate,\nla câte ți s-au spus. Vezi ce insidii\nascund în ele-așa puține roate.",
+          "author": "George Coșbuc",
+          "title": "Divina Comedie/Paradisul/Cântul XVII",
+          "source_url": "https://ro.wikisource.org/wiki/Divina_Comedie/Paradisul/C%C3%A2ntul_XVII",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACACDC",
+          "syllables": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Cu inima plină\nDe dulce amor.\nDeci fie pe mare\nFurtună, turbare.\nȘi-n viață amar,\nNoi, veseli pe maluri,\nSă râdem de valuri\nCa bietul pescar!",
+          "author": "Vasile Alecsandri",
+          "title": "Canțonetă napolitană",
+          "source_url": "https://ro.wikisource.org/wiki/Can%C8%9Bonet%C4%83_napolitan%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCCDEED",
+          "syllables": [
+            6,
+            5,
+            5,
+            6,
+            5,
+            6,
+            6,
+            5
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Ador marea. Scrie-mi o strofă despre ea",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 27205,
+        "timings_ms": {
+          "embed": 124,
+          "search": 1893,
+          "llm": 25187
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 18,
+      "prompt": "E ziua mamei săptămâna viitoare, 4 versuri, rimă încrucișată, 10 silabe, ceva emoționant pentru ea.",
+      "theme": "mama",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "examples": [
+        {
+          "text": "Pentru coroana-ți de suverană,\nPentru-al tău nume și al tău drept\nEu înfrunta-voi hidra dușmană\nȘ-un scut ți-oi face din al meu piept!\nVoi zice ție: Mamă-ntristată!\nPrinde la suflet învietor,\nCăci tu scăpa-vei de munci odată\nȘi-i avea parte de viitor!",
+          "author": "Vasile Alecsandri",
+          "title": "Moldova în 1857",
+          "source_url": "https://ro.wikisource.org/wiki/Moldova_%C3%AEn_1857",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            10,
+            9,
+            10,
+            10,
+            9,
+            8,
+            10,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "N-am plecat nici eu, nici ea ―\nA plecat altcineva!...\nDar cine-a fost nu știm nici noi!...\nȘtim doar c-am găzduit-o amândoi\nȘi-am găzduit-o fiindcă ne-a plăcut.\nPesemne Dumnezeu așa a vrut!...\nCă șase săptămâni în șir,\nDin ziua când ne-am întâlnit,",
+          "author": "Ion Minulescu",
+          "title": "În cinstea celei care a plecat",
+          "source_url": "https://ro.wikisource.org/wiki/%C3%8En_cinstea_celei_care_a_plecat",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCCDDEF",
+          "syllables": [
+            7,
+            7,
+            8,
+            9,
+            9,
+            10,
+            8,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "De-ar vrea bunul Dumnezeu\nSă-mi asculte dorul meu!\nDe-aș avea un copilaș,\nDragul mamei îngeraș!\nCât e ziuă, cât e noapte,\nI-aș șopti cu blânde șoapte.\nCât e noapte, cât e zi,\nTot la sânu-mi l-aș păzi!",
+          "author": "Vasile Alecsandri",
+          "title": "Dorul româncei",
+          "source_url": "https://ro.wikisource.org/wiki/Dorul_rom%C3%A2ncei",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCCDDEF",
+          "syllables": [
+            7,
+            7,
+            7,
+            7,
+            8,
+            7,
+            7,
+            6
+          ],
+          "score": 0.4167
+        }
+      ],
+      "trace": {
+        "query": "E ziua mamei săptămâna viitoare, ceva emoționant pentru ea",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 26150,
+        "timings_ms": {
+          "embed": 126,
+          "search": 1907,
+          "llm": 24115
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 19,
+      "prompt": "Pentru un rock: refren despre un drum lung făcut cu mașina. Rimă împerecheată, 8 silabe, 4 versuri.",
+      "theme": "drum lung",
+      "constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "El singur,\nEl,\nȘi numai trenul,\nCreează-n urma lui distanța\nMonotonia\nȘi refrenul\nDin care ne-adăpăm speranța\nToți călătorii spre mai bine...",
+          "author": "Ion Minulescu",
+          "title": "Prin gările cu firme-albastre",
+          "source_url": "https://ro.wikisource.org/wiki/Prin_g%C4%83rile_cu_firme-albastre",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDECDF",
+          "syllables": [
+            3,
+            1,
+            5,
+            9,
+            5,
+            4,
+            9,
+            9
+          ],
+          "score": 0.6667
+        },
+        {
+          "text": "Și-n cârciuma din Șchei, plină de lume,\nÎnveselește și-astăzi la fel ca-ntotdeauna\nPerechile de tineri ― drumeți îndrăgostiți ―\nClienți care se-mbată cu bere și cu glume,\nÎn timp ce lăutarii le miorlăie-n urechi\nRefrenul nou al unei romanțe de sezon,\nCe nu-i decât refrenul romanței foarte vechi,\nPe care-o știți cu toții ―",
+          "author": "Ion Minulescu",
+          "title": "Specific românesc",
+          "source_url": "https://ro.wikisource.org/wiki/Specific_rom%C3%A2nesc",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCADEDF",
+          "syllables": [
+            11,
+            13,
+            13,
+            13,
+            12,
+            13,
+            13,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "O roată sare de pe linie... și, gata!\nS-a isprăvit cu el.\nTe uiți la altul cum adună bani,\nParc-am trăi un milion de ani.\nDar într-o bună zi, te miri ce-l doare,\nȘi când să zică bodaproste, — moare.\nCe n-a făcut mașina, face boala\nȘi tot acolo iese socoteala...",
+          "author": "George Topârceanu",
+          "title": "Proză",
+          "source_url": "https://ro.wikisource.org/wiki/Proz%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCCDDEE",
+          "syllables": [
+            13,
+            6,
+            10,
+            8,
+            11,
+            11,
+            11,
+            11
+          ],
+          "score": 0.375
+        }
+      ],
+      "trace": {
+        "query": "Pentru un rock: refren despre un drum lung făcut cu mașina",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 29079,
+        "timings_ms": {
+          "embed": 113,
+          "search": 2259,
+          "llm": 26706
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 20,
+      "prompt": "Poți să-mi dai despre o dimineață frumoasă 4 versuri, ton luminos, rimă ABAB, 7 silabe?",
+      "theme": "dimineață",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "examples": [
+        {
+          "text": "Frumoasă este vara!\nE cerul cu lumină\nȘi pomii cu verdeață;\nNatura este plină;\nRoșatică e seara,\nGălbuie dimineața.\nCîmpii prea colorate\nExal miros din flori,",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Vara (Bolliac)",
+          "source_url": "https://ro.wikisource.org/wiki/Vara_%28Bolliac%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBADEF",
+          "syllables": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            6
+          ],
+          "score": 0.75
+        },
+        {
+          "text": "Veniți la sânul meu cu toții,\nCopii cu frunțile senine,\nVeniți să primeniți izvorul\nNădejdii mele de mai bine!\nVoi sunteți roua dimineții\nCe scânteie neștiutoare\nCă poartă-n ea întreg argintul\nCurat al razelor de soare.",
+          "author": "Octavian Goga",
+          "title": "Copiilor",
+          "source_url": "https://ro.wikisource.org/wiki/Copiilor",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEFE",
+          "syllables": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            8,
+            9,
+            9
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "(11 și 10 silabe)\nFrumoase flori, rochițe delicate,\nVoi vă urcați - urcați-vă mereu...\nZâmbiți voios de soare colorate,\nCă vă privesc cu drag prin geamul meu.\nÎn zori de zi, spre apele albastre,\nCând mă deștept ca să mă uit pe lac,\nVăd cum se sting licăritoare astre",
+          "author": "Alexandru Macedonski",
+          "title": "Pe lacul de gardă",
+          "source_url": "https://ro.wikisource.org/wiki/Pe_lacul_de_gard%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEFE",
+          "syllables": [
+            4,
+            11,
+            10,
+            11,
+            10,
+            11,
+            10,
+            11
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Poți să-mi dai despre o dimineață frumoasă, ton luminos,?",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 28664,
+        "timings_ms": {
+          "embed": 110,
+          "search": 1864,
+          "llm": 26688
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 21,
+      "prompt": "Mi-e dor de satul bunicilor. 6 versuri, rimă împerecheată, câte 8 silabe, te rog, despre locul ăla.",
+      "theme": "bunici și sat",
+      "constraints": {
+        "rhyme_scheme": "AABBCC",
+        "lines": 6,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "Aș vrea s-adorm, să dorm mereu,\nȘi n-aflu loc în nici o parte.\nȘi dor mi-e, dor de satul meu,\nȘi satul e-așa departe.\nȘ-aș vrea să merg, să merg mereu,\nȘi dor mi-e, dor mi-e de-o grădină,\nGrădină mîndră-n satul meu,\nAcolo aș găsi hodină.",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Daine din Litvania",
+          "source_url": "https://ro.wikisource.org/wiki/Daine_din_Litvania",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBADCD",
+          "syllables": [
+            8,
+            9,
+            8,
+            8,
+            8,
+            10,
+            8,
+            8
+          ],
+          "score": 0.8333
+        },
+        {
+          "text": "Creoza\nEu?\nNiciodată... Acest nume vreau să-l uit... Te rog urmează:\nCa să spui nenorocirea care fruntea ți-o brăzdează.\nMedea\nMă supun: Ascultă-atuncea: Oare nu ți s-a-ntâmplat\nSe auzi despre minunea fără seamăn, ne-ncetat\nSe vorbește în tot locul despre lâna cea de aur...",
+          "author": "Alexandru Macedonski",
+          "title": "Fragment din Medea",
+          "source_url": "https://ro.wikisource.org/wiki/Fragment_din_Medea",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCCDEEF",
+          "syllables": [
+            3,
+            1,
+            16,
+            16,
+            2,
+            16,
+            14,
+            15
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Eu stau și plîng de dor în casă,\nCînd poate dînsul m-a lăsat...\nVa fi găsit pe alta-n sat\nȘi azi de mine nu-i mai pasă.\nDe-aș ști că pe alta dezmiardă\nȘi m-a lăsat fără noroc,\nMai bine satul tot să ardă,\nSă ard cu satul la un loc !",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Cîntec din Caucaz",
+          "source_url": "https://ro.wikisource.org/wiki/C%C3%AEntec_din_Caucaz",
+          "n_lines": 8,
+          "rhyme_scheme": "ABBACDCD",
+          "syllables": [
+            9,
+            8,
+            8,
+            9,
+            9,
+            8,
+            9,
+            8
+          ],
+          "score": 0.45
+        }
+      ],
+      "trace": {
+        "query": "Mi-e dor de satul bunicilor., câte, te rog, despre locul ăla",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 37863,
+        "timings_ms": {
+          "embed": 109,
+          "search": 1914,
+          "llm": 35838
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 22,
+      "prompt": "Am un vis pe care nu l-am împlinit. Refren, 4 versuri, rimă îmbrățișată, 10 silabe, despre asta.",
+      "theme": "vis neîmplinit",
+      "constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "examples": [
+        {
+          "text": "Și pentru ce n-ar fi permis\nAl vieții mele tainic vis\nSă-l împlinești,\nIubindu-te, să mă iubești?\nSă mă iubești!\nFăgăduind, — ziceai că ții,\nPrin cuget dacă-mi aparții\nDe ce, — de ce",
+          "author": "Alexandru Macedonski",
+          "title": "Cântec (Macedonski)",
+          "source_url": "https://ro.wikisource.org/wiki/C%C3%A2ntec_%28Macedonski%29",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBBCCD",
+          "syllables": [
+            8,
+            8,
+            4,
+            8,
+            4,
+            7,
+            8,
+            4
+          ],
+          "score": 0.5244
+        },
+        {
+          "text": "Avem un vis neîmplinit,\nCopil al suferinții,\nDe jalea lui ne-am răposat\nȘi moșii, și părinții...\nDin vremi uitate, de demult,\nGemând de grele patimi,\nDeșertăciunea unui vis\nNoi o stropim cu lacrimi...",
+          "author": "Octavian Goga",
+          "title": "Noi",
+          "source_url": "https://ro.wikisource.org/wiki/Noi",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEFE",
+          "syllables": [
+            8,
+            7,
+            8,
+            7,
+            8,
+            7,
+            8,
+            7
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Dorurile mele\nN-au întruchipare,\nDorurile mele-s\nFrunze pe cărare...\nSpulberate și strivite frunze pe cărare.\nÎn zadar le caut\nVisurile mele,\nStrălucită salbă,",
+          "author": "Octavian Goga",
+          "title": "Cântece (Octavian Goga, 1)",
+          "source_url": "https://ro.wikisource.org/wiki/C%C3%A2ntece_%28Octavian_Goga%2C_1%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBBDAE",
+          "syllables": [
+            6,
+            6,
+            6,
+            6,
+            14,
+            5,
+            6,
+            6
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Am un vis pe care nu l-am împlinit. Refren, despre asta",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 40266,
+        "timings_ms": {
+          "embed": 180,
+          "search": 2046,
+          "llm": 38034
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 23,
+      "prompt": "Strofă despre luna de pe cer, ceva romantic. ABAB, 8 silabe, 4 versuri.",
+      "theme": "lună",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "Cu spicul care cade!\nCu noaptea înstelată,\nCu cerul cel senin,\nCu luna cea curată,\nCu aerul cel lin,\nCu pasări cîntătoare,\nCu fluturi peste floare,\nCu stupi cu fagul plin.",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Vara (Bolliac)",
+          "source_url": "https://ro.wikisource.org/wiki/Vara_%28Bolliac%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBCDDC",
+          "syllables": [
+            7,
+            7,
+            6,
+            7,
+            6,
+            7,
+            7,
+            6
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Otrav-au strofele mele,\nȘi cum n-ar fi așa?\nTu mi-ai turnat otravă\nÎn piept iubita mea!\nOtrav-au strofele mele,\nȘi cum n-ar fi așa,\nCând mii de șerpi stau în pieptu-mi,\nȘi tu, iubita mea?",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Traduceri din Heine (Hildebrand Frollo, III)",
+          "source_url": "https://ro.wikisource.org/wiki/Traduceri_din_Heine_%28Hildebrand_Frollo%2C_III%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDABED",
+          "syllables": [
+            8,
+            6,
+            7,
+            6,
+            8,
+            6,
+            8,
+            6
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Ce noapte blândă se coboară\nPeste pământul obosit!\nȘi-i cald, țăranii dorm afară,\nȘ-ai noștri toți au adormit\nEu singur stau ca un lunatic;\nDe-ați ști voi gândurile mele!...\nE-o lună parcă-i ziuă. Cerul\nI-albastru tot, spuzit de stele.",
+          "author": "Alexandru Vlahuță",
+          "title": "Iubire",
+          "source_url": "https://ro.wikisource.org/wiki/Iubire",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDED",
+          "syllables": [
+            9,
+            8,
+            9,
+            7,
+            9,
+            9,
+            10,
+            9
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Strofă despre luna de pe cer, ceva romantic",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 29321,
+        "timings_ms": {
+          "embed": 172,
+          "search": 2130,
+          "llm": 27015
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 24,
+      "prompt": "4 versuri, rimă AABB, 10 silabe, ritm alert: un refren pop despre o iubire de vacanță, ca într-o melodie de radio.",
+      "theme": "iubire de vacanță",
+      "constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "examples": [
+        {
+          "text": "Și te iubesc, copilă, cum repedea junie\nIubește-n ochi de flacări al zilelor noroc,\nIubesc precum iubește pe-o albă vijelie\nUn ocean de foc.\nDin ochi de-ar soarbe geniu slăbita mea privire,\nDe-ar tremura la sînu-mi gingașul tău mijloc,\nAi pune pe-a mea frunte în vise de mărire\nUn diadem de foc.",
+          "author": "Mihai Eminescu",
+          "title": "Amorul unei marmure",
+          "source_url": "https://ro.wikisource.org/wiki/Amorul_unei_marmure",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDBDB",
+          "syllables": [
+            14,
+            13,
+            15,
+            5,
+            14,
+            13,
+            14,
+            5
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Proconsulul îi judeca\nÎn largul tribunal din piață .\nAvea doi popi creștini în față .\nUn scriitor din ceata sa\nS-a ridicat ca să citească\nDovezi și vorbe ce s-au spus\nDe cei ce cred într-un Isus\nȘi despre legea creștinească .",
+          "author": "George Coșbuc",
+          "title": "Minciuna creștinilor",
+          "source_url": "https://ro.wikisource.org/wiki/Minciuna_cre%C8%99tinilor",
+          "n_lines": 8,
+          "rhyme_scheme": "ABBACDDC",
+          "syllables": [
+            8,
+            9,
+            9,
+            7,
+            9,
+            8,
+            8,
+            9
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Și-n cârciuma din Șchei, plină de lume,\nÎnveselește și-astăzi la fel ca-ntotdeauna\nPerechile de tineri ― drumeți îndrăgostiți ―\nClienți care se-mbată cu bere și cu glume,\nÎn timp ce lăutarii le miorlăie-n urechi\nRefrenul nou al unei romanțe de sezon,\nCe nu-i decât refrenul romanței foarte vechi,\nPe care-o știți cu toții ―",
+          "author": "Ion Minulescu",
+          "title": "Specific românesc",
+          "source_url": "https://ro.wikisource.org/wiki/Specific_rom%C3%A2nesc",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCADEDF",
+          "syllables": [
+            11,
+            13,
+            13,
+            13,
+            12,
+            13,
+            13,
+            8
+          ],
+          "score": 0.45
+        }
+      ],
+      "trace": {
+        "query": "ritm alert: un refren pop despre o iubire de vacanță, ca într-o melodie de radio",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 27435,
+        "timings_ms": {
+          "embed": 120,
+          "search": 1897,
+          "llm": 25416
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 25,
+      "prompt": "Mi-ai putea scrie, cu 11 silabe pe vers, 4 versuri cu rimă încrucișată, despre un tren care pleacă din gară și cineva rămâne pe peron?",
+      "theme": "tren care pleacă",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 11
+      },
+      "examples": [
+        {
+          "text": "Cu geamul mat, pietrificat de ger,\nȘi canapeaua roșie de pluș,\nSub care fredona-n calorifer,\nSensibil ca o coardă sub arcuș,\nUn vag susur de samovar rusesc...\nȘi-am coborât în gară, pe peron,\nSă schimb cu Iarna câteva cuvinte...\nVenea din Nord,",
+          "author": "Ion Minulescu",
+          "title": "De vorbă cu Iarna",
+          "source_url": "https://ro.wikisource.org/wiki/De_vorb%C4%83_cu_Iarna",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDEF",
+          "syllables": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            11,
+            4
+          ],
+          "score": 0.8333
+        },
+        {
+          "text": "lui Emil Gârleanu\nTristețea trenului ce pleacă\nNoi n-am trăit-o niciodată,\nCăci ― călători ades cu trenul\nÎn clipa când plecăm din gară,\nNoi stăm pe loc ―\nDoar trenul pleacă!...\nDoar trenul pleacă,",
+          "author": "Ion Minulescu",
+          "title": "Prin gările cu firme-albastre",
+          "source_url": "https://ro.wikisource.org/wiki/Prin_g%C4%83rile_cu_firme-albastre",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDEFBB",
+          "syllables": [
+            6,
+            9,
+            8,
+            9,
+            9,
+            4,
+            5,
+            5
+          ],
+          "score": 0.8333
+        },
+        {
+          "text": "În colțul vechi de înnegrită gară\nSe uită-n gol un moș cu barba sură,\nSe uită-n gol din zori și până-n seară,\nCum trenuri vin și trenuri pleacă iară,\nȚipând prelung dintr-o spurcată gură.\nSunt trenuri mute, care mortuare,\nSunt ciocli tainici negrele vagoane,\nÎn ele poartă lacrimi și mustrare",
+          "author": "Octavian Goga",
+          "title": "Trenurile",
+          "source_url": "https://ro.wikisource.org/wiki/Trenurile",
+          "n_lines": 8,
+          "rhyme_scheme": "ABAABCDC",
+          "syllables": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            10,
+            10,
+            11
+          ],
+          "score": 0.3611
+        }
+      ],
+      "trace": {
+        "query": "Mi-ai putea scrie, despre un tren care pleacă din gară și cineva rămâne pe peron?",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 28317,
+        "timings_ms": {
+          "embed": 122,
+          "search": 1933,
+          "llm": 26260
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 26,
+      "prompt": "Aș vrea o strofă mai amplă despre regret: 8 versuri, două catrene cu rimă încrucișată, 10 silabe.",
+      "theme": "regret",
+      "constraints": {
+        "rhyme_scheme": "ABABCDCD",
+        "lines": 8,
+        "syllables_per_line": 10
+      },
+      "examples": [
+        {
+          "text": "Dă-mi paradoxul frumuseții tale,\nDă-mi prorocirea viselor rebele,\nDă-mi resemnarea strofelor banale\nȘi controversa versurilor mele.\nDă-mi A.B.C. al vieții subterane,\nDă-mi simfonia flautelor mute,\nDă-mi tălmăcirea buzelor profane\nȘi rebusul icoanelor tăcute.",
+          "author": "Ion Minulescu",
+          "title": "Romanța policromă",
+          "source_url": "https://ro.wikisource.org/wiki/Roman%C8%9Ba_policrom%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            11,
+            11,
+            11,
+            11,
+            9,
+            10,
+            11,
+            11
+          ],
+          "score": 0.5233
+        },
+        {
+          "text": "Din ramura plăpândă a tinerimei tale,\nO, țara mea duioasă!\nA mai căzut o floare, te-a părăsit în jale,\nÎn jale dureroasă.\nSărmană, tristă mumă, copii-ți de iubire\nTe lasă fără vreme!\nEi cad, secerați grabnic de-a morței grea lovire,\nPe sânul tău ce geme.",
+          "author": "Vasile Alecsandri",
+          "title": "La moartea lui P. Cazimir",
+          "source_url": "https://ro.wikisource.org/wiki/La_moartea_lui_P._Cazimir",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            14,
+            7,
+            14,
+            7,
+            13,
+            7,
+            14,
+            7
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Nimic în lume nu me încântă,\nNu varsă-n peptu-mi dulce fior.\nFrunza șoptește, pasărea cântă,\nInima-mi plânge la glasul lor.\nStau ca o piatră în nemișcare\nPerdut pe gânduri adeseori.\nPrivesc la ceruri, privesc la mare...\nPe mare valuri! în ceruri nori!",
+          "author": "Vasile Alecsandri",
+          "title": "Așteptarea (Alecsandri)",
+          "source_url": "https://ro.wikisource.org/wiki/A%C8%99teptarea_%28Alecsandri%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            10,
+            8,
+            10,
+            9,
+            10,
+            9,
+            10,
+            9
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Aș vrea o strofă mai amplă despre regret: două catrene",
+        "filter_level": "lines+rhyme+syllables",
+        "llm_calls": 1,
+        "latency_ms": 25862,
+        "timings_ms": {
+          "embed": 106,
+          "search": 841,
+          "llm": 24914
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 27,
+      "prompt": "Ceva amuzant despre cafeaua de dimineață, fără de care nu funcționez, AABB, 8 silabe, un refren de 4 versuri.",
+      "theme": "cafea de dimineață",
+      "constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "N-a fost nimic din ce-a putut să fie,\nȘi ce-a putut să fie s-a sfârșit...\nN-a fost decât o scurtă nebunie\nCe-a-nsângerat o lamă, lucioasă, de cuțit!...\nN-am fost decât doi călători cu trenul,\nCe ne-am urcat în tren fără tichete\nȘi fără nici un alt bagaj decât refrenul\nSemnalului de-alarmă din perete!...",
+          "author": "Ion Minulescu",
+          "title": "Romanță negativă",
+          "source_url": "https://ro.wikisource.org/wiki/Roman%C8%9B%C4%83_negativ%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            10,
+            9,
+            11,
+            13,
+            11,
+            11,
+            13,
+            11
+          ],
+          "score": 0.5435
+        },
+        {
+          "text": "Să cad fără de veste,\nȘi să te iau cu mine, sus,\nȘi să te duc la mine,\nDeparte, unde lacrimi nu-s,\nÎn zări în veci senine.\nEste ceasul cînd truditul\nMuncitor voios aruncă\nLa o parte grija zilei",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Icoane din Carpați",
+          "source_url": "https://ro.wikisource.org/wiki/Icoane_din_Carpa%C8%9Bi",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDCEFG",
+          "syllables": [
+            7,
+            8,
+            7,
+            8,
+            7,
+            8,
+            8,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Până mâine! Noapte bună!\nMâine iar vom fi-mpreună,\nTu să râzi și eu să cânt.\nMâine până-n zori te scoală,\nAdă flori de-argint în poală\nȘi le-așterne pe pământ!\nȘi, murind, întinerește\nSoarele de dragul ei,",
+          "author": "George Coșbuc",
+          "title": "Păstorița",
+          "source_url": "https://ro.wikisource.org/wiki/P%C4%83stori%C8%9Ba",
+          "n_lines": 8,
+          "rhyme_scheme": "AABCCBDE",
+          "syllables": [
+            8,
+            7,
+            7,
+            8,
+            8,
+            7,
+            8,
+            7
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Ceva amuzant despre cafeaua de dimineață, fără de care nu funcționez, un refren",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 28380,
+        "timings_ms": {
+          "embed": 115,
+          "search": 1815,
+          "llm": 26448
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 28,
+      "prompt": "Mă întâlnesc cu un prieten după 10 ani. Scrie-mi o strofă despre revedere, 4 versuri, ABBA, 8 silabe.",
+      "theme": "revedere",
+      "constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "Abia ne-am revăzut o clipă\nȘi iar ne-a despărțit talazul\nPândea din umbră nenorocul\nCând tu-mi încolăceai grumazul.\nDar revederea noastră mută\nA fost de-ajuns ca să-nfiripe\nUn înțeles de-o viață-ntreagă\nÎn fâlfâirea unei clipe.",
+          "author": "Octavian Goga",
+          "title": "O clipă",
+          "source_url": "https://ro.wikisource.org/wiki/O_clip%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABBBCDED",
+          "syllables": [
+            10,
+            9,
+            9,
+            9,
+            9,
+            9,
+            10,
+            8
+          ],
+          "score": 0.5625
+        },
+        {
+          "text": "prin el schimbare-avea-va multă ginte,\nmutându-și starea marii ca și micii.\nTu-ți scrie-acestea despre el în minte\ndar nu le-obști. . . „și multe-a spus de toate,\nde necrezut chiar cui va fi prezinte.“\nși-apoi: „Acestea-s glosele, nepoate,\nla câte ți s-au spus. Vezi ce insidii\nascund în ele-așa puține roate.",
+          "author": "George Coșbuc",
+          "title": "Divina Comedie/Paradisul/Cântul XVII",
+          "source_url": "https://ro.wikisource.org/wiki/Divina_Comedie/Paradisul/C%C3%A2ntul_XVII",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACACDC",
+          "syllables": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Un brad înalt, semeț, voinic,\nPrivind un fir de iarbă mic,\nZicea-ngâmfat: În zece ani cât m-am suit,\nSărmane fir nenorocit,\nȘi tu ești tot cum te-am lăsat\nPe când alături petreceam;\nÎn umbra ta necunoscută,\nAbia c-o palmă te-ntreceam",
+          "author": "Alexandru Macedonski",
+          "title": "Bradul și firul de iarbă",
+          "source_url": "https://ro.wikisource.org/wiki/Bradul_%C8%99i_firul_de_iarb%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBCDED",
+          "syllables": [
+            8,
+            8,
+            11,
+            8,
+            8,
+            8,
+            9,
+            9
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Mă întâlnesc cu un prieten după 10 ani. Scrie-mi o strofă despre revedere",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 26486,
+        "timings_ms": {
+          "embed": 102,
+          "search": 1689,
+          "llm": 24693
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 29,
+      "prompt": "7 silabe pe vers, rimă încrucișată, 4 versuri despre păsări și zbor.",
+      "theme": "zbor",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "examples": [
+        {
+          "text": "Între nouri și-ntre mare\nZboară paseri călătoare ­\nCum nu pot și eu să zbor\nSă mă iau pe urma lor!\nȘi departe de la maluri\nTrec corăbii peste valuri,\nTrec cu pânze lucitoare\nȘi se pierd în depărtare.",
+          "author": "Mihai Eminescu",
+          "title": "Între nouri și-ntre mare",
+          "source_url": "https://ro.wikisource.org/wiki/%C3%8Entre_nouri_%C8%99i-ntre_mare",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBCCAA",
+          "syllables": [
+            7,
+            8,
+            7,
+            7,
+            8,
+            8,
+            8,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Brazii stau în nemișcare,\nPrintre ramuri ploaia pică, -\nNici o creangă nu tresare,\nNici un zbor de păsărică.\nNumai ferigele ude,\nPutregaiul și bureții\nÎși trimit miresme crude\nÎn desimea groasă-a ceții.",
+          "author": "George Topârceanu",
+          "title": "Balada munților",
+          "source_url": "https://ro.wikisource.org/wiki/Balada_mun%C8%9Bilor",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            9
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Zboară, murgule, cu mine,\nCăci zbor alături de tine,\nZboară, murgule, pe cale,\nCăci zbor pe urmele tale!\nȘi murguțul, pui păgân,\nDuce-se cu-al său stăpân,\nÎncât n-a fost bine seară,\nCând ei își descălecară,",
+          "author": "George Coșbuc",
+          "title": "Blăstăm de mamă",
+          "source_url": "https://ro.wikisource.org/wiki/Bl%C4%83st%C4%83m_de_mam%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBCCDD",
+          "syllables": [
+            8,
+            8,
+            8,
+            8,
+            7,
+            7,
+            8,
+            8
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "despre păsări și zbor",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 25765,
+        "timings_ms": {
+          "embed": 90,
+          "search": 1509,
+          "llm": 24165
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 30,
+      "prompt": "Vreau un refren melancolic, 4 versuri, ABAB, 10 silabe, de toamnă, cu ploaie la geam.",
+      "theme": "ploaie de toamnă",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "examples": [
+        {
+          "text": "lui Dion Mardan\nMi-a bătut azi-noapte Toamna-n geam,\nMi-a bătut cu degete de ploaie...\nȘi la fel ca-n fiecare an,\nM-a rugat s-o las să intre în odaie,\nCă-mi aduce o cutie cu Capstan\nȘi țigări de foi din Rotterdam...\nAm privit în jurul meu și-n mine:",
+          "author": "Ion Minulescu",
+          "title": "Cu Toamna în odaie",
+          "source_url": "https://ro.wikisource.org/wiki/Cu_Toamna_%C3%AEn_odaie",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCADABE",
+          "syllables": [
+            4,
+            10,
+            10,
+            8,
+            12,
+            11,
+            9,
+            10
+          ],
+          "score": 0.537
+        },
+        {
+          "text": "Afară-i toamnă, frunză 'mprăștiată,\nIar vântul svârle 'n geamuri grele picuri;\nȘi tu citești scrisori din roase plicuri\nȘi într’un ceas gândești la viața toată.\nPierzându-ți timpul tău cu dulci nimicuri,\nN-ai vrea ca nime 'n ușa ta să bată;\nDar și mai bine-i, când afară-i sloată,\nSă stai visând la foc, de somn să picuri.",
+          "author": "Mihai Eminescu",
+          "title": "Afară-i toamnă",
+          "source_url": "https://ro.wikisource.org/wiki/Afar%C4%83-i_toamn%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABBABAAB",
+          "syllables": [
+            10,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "În nopțile de toamnă, vântul\nS-abate pe la geam ușor, —\nE ca un aiurit de coarde\nSub mâna unui visător...\nȘi-n farmecul de-a sta pe gânduri\nȘi-al asculta trecând sfios,\nRăsună ca un glas în suflet, —\nUn glas străin și dureros...",
+          "author": "Alexandru Vlahuță",
+          "title": "Ca un glas",
+          "source_url": "https://ro.wikisource.org/wiki/Ca_un_glas",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEFE",
+          "syllables": [
+            9,
+            8,
+            9,
+            8,
+            9,
+            7,
+            9,
+            7
+          ],
+          "score": 0.4
+        }
+      ],
+      "trace": {
+        "query": "Vreau un refren melancolic, de toamnă, cu ploaie la geam",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 27145,
+        "timings_ms": {
+          "embed": 111,
+          "search": 1785,
+          "llm": 25248
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 31,
+      "prompt": "Poți scrie despre un oraș vechi, 6 versuri, rimă împerecheată, 10 silabe, cu străzi de piatră?",
+      "theme": "oraș vechi",
+      "constraints": {
+        "rhyme_scheme": "AABBCC",
+        "lines": 6,
+        "syllables_per_line": 10
+      },
+      "examples": [
+        {
+          "text": "Era orașul de-altădată\nSub plopi de-argint, muiați în soare,\nO verde oază fermecată\nCu repezi ape cântătoare.\nPe-oricare străzi cântau izvoare,\nȘi sărutat de flori ce-mbată,\nTrăia orașul de-altădată\nSub plopi de-argint, muiați în soare.",
+          "author": "Alexandru Macedonski",
+          "title": "Rondelul orașului de altădată",
+          "source_url": "https://ro.wikisource.org/wiki/Rondelul_ora%C8%99ului_de_alt%C4%83dat%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABBAAB",
+          "syllables": [
+            9,
+            9,
+            9,
+            9,
+            11,
+            9,
+            9,
+            9
+          ],
+          "score": 0.6429
+        },
+        {
+          "text": "Se urcă pe piscuri a stâncelor oable,\nCe abia cât numai nu se dezbârnase,\nSă se ponorască în adânci prăpăstii,\nȘi pe potici strâmte ajunge-n cetate.\nAcea cetățuie albă fu zidită\nÎn timpuri trecute de-a iadului duhuri,\nȘi bașce și turnuri grămădind pe scale.\nFiora cu moarte pe tot muritorul.",
+          "author": "Vasile Alecsandri",
+          "title": "Dragoș (Stamati)",
+          "source_url": "https://ro.wikisource.org/wiki/Drago%C8%99_%28Stamati%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDEFGH",
+          "syllables": [
+            12,
+            13,
+            12,
+            12,
+            12,
+            12,
+            12,
+            11
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Cetatea-mi veche Sarmisegetuza?\"\n­ „Nicicum, o, Decebal. O văd\nPentru întâia dată acum înălțată\nPrin părul tău ca o coroană mândră,\nLucrată-n pietre scumpe ca-n granit.\"\n­ „Dară urmașii acelor romani?\"\n­ „Ce să vorbesc de ei? Toți oamenii\nPigmei sunt azi pe vechiul glob... dar ei",
+          "author": "Mihai Eminescu",
+          "title": "Odin și poetul",
+          "source_url": "https://ro.wikisource.org/wiki/Odin_%C8%99i_poetul",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDEFGH",
+          "syllables": [
+            11,
+            9,
+            13,
+            11,
+            10,
+            10,
+            10,
+            10
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Poți scrie despre un oraș vechi, cu străzi de piatră?",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 28658,
+        "timings_ms": {
+          "embed": 104,
+          "search": 1890,
+          "llm": 26662
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 32,
+      "prompt": "Refren de dans, să se simtă ritmul, 7 silabe, 4 versuri, AABB, tempo alert.",
+      "theme": "dans",
+      "constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "examples": [
+        {
+          "text": "Țipete !\nChicote !\nUrlete !\nFluieră\nRelele,\nDanțeră\nIelele,\nCapul își",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Ielele (Iancu Văcărescu)",
+          "source_url": "https://ro.wikisource.org/wiki/Ielele_%28Iancu_V%C4%83c%C4%83rescu%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACDCDE",
+          "syllables": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Și-n cârciuma din Șchei, plină de lume,\nÎnveselește și-astăzi la fel ca-ntotdeauna\nPerechile de tineri ― drumeți îndrăgostiți ―\nClienți care se-mbată cu bere și cu glume,\nÎn timp ce lăutarii le miorlăie-n urechi\nRefrenul nou al unei romanțe de sezon,\nCe nu-i decât refrenul romanței foarte vechi,\nPe care-o știți cu toții ―",
+          "author": "Ion Minulescu",
+          "title": "Specific românesc",
+          "source_url": "https://ro.wikisource.org/wiki/Specific_rom%C3%A2nesc",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCADEDF",
+          "syllables": [
+            11,
+            13,
+            13,
+            13,
+            12,
+            13,
+            13,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Jucăm un dans, sau două și plecăm.\nN-am chef să sar. Să mi se dea o torță,\nTot sunt eu sumbru: vreau să fac lumină.\nBa trebuie să joci, Romeo dragă!\nUșor de voi, cu inima ușoară\nȘi cu pantofi ușori; sufletul meu\nCa plumbul mă apasă la pământ,\nDe nu mai pot să mă urnesc.",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Romeo și Julieta",
+          "source_url": "https://ro.wikisource.org/wiki/Romeo_%C8%99i_Julieta",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDEFGH",
+          "syllables": [
+            10,
+            11,
+            11,
+            11,
+            11,
+            10,
+            10,
+            8
+          ],
+          "score": 0.3646
+        }
+      ],
+      "trace": {
+        "query": "Refren de dans, să se simtă ritmul, tempo alert",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 28227,
+        "timings_ms": {
+          "embed": 81,
+          "search": 1827,
+          "llm": 26319
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 33,
+      "prompt": "Îmi place cineva care nu mă vede. Poți scrie 4 versuri, rimă îmbrățișată, 11 silabe, despre o iubire neîmpărtășită?",
+      "theme": "iubire neîmpărtășită",
+      "constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 11
+      },
+      "examples": [
+        {
+          "text": "Dar atunci voi fi departe;\nȘi-n pustiul nepăsării\nVoi opune-n van uitării\nAmintirile deșarte.\nȘi târziu, poate-ntr-o carte,\nVoi închide-n ritmuri vagi\nVisul ochilor ei dragi\nȘi iubirea-mi fără parte!",
+          "author": "Alexandru Macedonski",
+          "title": "Lied (Pavelescu, 3)",
+          "source_url": "https://ro.wikisource.org/wiki/Lied_%28Pavelescu%2C_3%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABBAACDA",
+          "syllables": [
+            8,
+            7,
+            8,
+            8,
+            8,
+            7,
+            7,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "ce-afară plâng, mai sus, nu ‘n foc adică,\ntu poți vedea dece acești mișei\ndeoparte stau, iar Dreapta cea verace\nmai blândă-și are-aici mânia ei.”\n— „Oh, soare tu, ce-oricare nor desface,\niar când explici m’albești, încât, precum\nîmi place-a ști și ‘n dubiu-a fi îmi place,\nla punctu-acela întoarce-mi-te-acum,",
+          "author": "George Coșbuc",
+          "title": "Divina Comedie/Infernul/Cântul XI",
+          "source_url": "https://ro.wikisource.org/wiki/Divina_Comedie/Infernul/C%C3%A2ntul_XI",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDCECE",
+          "syllables": [
+            11,
+            10,
+            12,
+            9,
+            12,
+            10,
+            12,
+            11
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "O stea pin ceruri o văd că trece\nȘi eu un nume i-am pus din zbor,\nNumele unei inime rece,\nFără fior.\nEa nevăzută acum se stinge,\nNimeni în zboru-i n-o-a urmărit;\nNumai un ochi singur umed o plânge\nCăci o-a iubit.",
+          "author": "Mihai Eminescu",
+          "title": "O stea pin ceruri",
+          "source_url": "https://ro.wikisource.org/wiki/O_stea_pin_ceruri",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDED",
+          "syllables": [
+            10,
+            9,
+            10,
+            3,
+            10,
+            9,
+            11,
+            4
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Îmi place cineva care nu mă vede. Poți scrie, despre o iubire neîmpărtășită?",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 26410,
+        "timings_ms": {
+          "embed": 104,
+          "search": 2013,
+          "llm": 24291
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 34,
+      "prompt": "O strofă ABAB, 4 versuri, 8 silabe, optimistă, despre primăvară, când se trezește totul.",
+      "theme": "primăvară",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "Iubesc, și-n clipa asta toate\nCâte răsar în primăvară\nSunt propriile mele visuri,\nAievea întrupate-afară.\nAtins de farmecul vieții,\nMă simt o forță-n univers,\nȘi glasul meu devine cântec,\nGândirea mea devine vers.",
+          "author": "Alexandru Vlahuță",
+          "title": "Iubire",
+          "source_url": "https://ro.wikisource.org/wiki/Iubire",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEFE",
+          "syllables": [
+            9,
+            9,
+            8,
+            9,
+            8,
+            8,
+            9,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Iar în urmă despre zori,\nLa glas viu de cântători,\nMărioara se trezea,\nCa din vis se dezmețea,\nȘi trezindu-se vedea\nPe ursitu-i lângă ea,\nCare-n brațe-i o strîngea\nȘi cu drag o dezmerda,",
+          "author": "Vasile Alecsandri",
+          "title": "Mărioara, Florioara",
+          "source_url": "https://ro.wikisource.org/wiki/M%C4%83rioara%2C_Florioara",
+          "n_lines": 8,
+          "rhyme_scheme": "AABCDEFG",
+          "syllables": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Vezi, copilă, miezul nopții\nÎși înclină neagra-i frunte,\nRâu și brazi în freamăt mare\nAu trezit Bătrânul munte.\nDin adâncul lui răsună\nCânt de voci și de chitară\nȘi răsar nenumărate\nMândre flori de primăvară",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Idilă din munți",
+          "source_url": "https://ro.wikisource.org/wiki/Idil%C4%83_din_mun%C8%9Bi",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEFE",
+          "syllables": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "O strofă, optimistă, despre primăvară, când se trezește totul",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 24610,
+        "timings_ms": {
+          "embed": 112,
+          "search": 1695,
+          "llm": 22803
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 35,
+      "prompt": "Tocmai m-am mutat și o iau de la zero. Un refren de 4 versuri despre asta, rimă AABB, 10 silabe.",
+      "theme": "început nou",
+      "constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "examples": [
+        {
+          "text": "Dar simt că m-apasă pereții, —\nEu sunt chiriaș trecător:\nÎn scurtul popas al vieții\nVreau multe schimbări de decor.\nAm stat la mansardă o lună.\nDe-acolo, de sus, de la geam,\nȘi ziua și noaptea pe lună\nPriveam ca la teatru, madam!",
+          "author": "George Topârceanu",
+          "title": "Balada chiriașului grăbit",
+          "source_url": "https://ro.wikisource.org/wiki/Balada_chiria%C8%99ului_gr%C4%83bit",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            9,
+            7,
+            8,
+            8,
+            9,
+            8,
+            9,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "De-unde vii, iubite?\n— Noi noaptea doar plecăm la drum,\nCând zările-s senine.\nȘi tocmai din Boemia vin,\nCa să te iau cu mine!\n— Ah, Wilhelm, intră-n casă-ntâi,\nVreau să-ți aud cuvântul.\nVreau să te strâng la sânul meu...",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Lenore (Iosif)",
+          "source_url": "https://ro.wikisource.org/wiki/Lenore_%28Iosif%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDCEFG",
+          "syllables": [
+            6,
+            8,
+            7,
+            9,
+            7,
+            8,
+            6,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Dar simt că m-apasă păreții...\nEu sânt chiriaș trecător:\nÎn scurtul popas al vieții\nVreau multe schimbări de decor.\nAm stat la mansardă o lună\nDe-acolo, de sus, de la geam,\nȘi ziua și noaptea pe lună\nPriveam ca la teatru, madame!",
+          "author": "Mihai Eminescu",
+          "title": "Adio (George Topîrceanu)",
+          "source_url": "https://ro.wikisource.org/wiki/Adio_%28George_Top%C3%AErceanu%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCE",
+          "syllables": [
+            9,
+            7,
+            8,
+            8,
+            9,
+            8,
+            9,
+            9
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Tocmai m-am mutat și o iau de la zero. Un refren despre asta",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 24221,
+        "timings_ms": {
+          "embed": 105,
+          "search": 1784,
+          "llm": 22331
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 36,
+      "prompt": "Aș vrea, în 8 silabe pe vers și 8 versuri, făcute din două catrene cu rimă încrucișată, o strofă cu amintiri de la țară.",
+      "theme": "amintiri de la țară",
+      "constraints": {
+        "rhyme_scheme": "ABABCDCD",
+        "lines": 8,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "Ce amintiri, ce griji, ce gânduri\nLe-or fi umbrind acest popas?\nCa s-a făcut tăcere-n rânduri\nȘi nu s-aude niciun glas...\nTârziu un fluier prinde-a zice\nO doină veche de pe Jiu,\nDin ochi dau lacrimi să le pice\nDe-atâta jale și pustiu...",
+          "author": "Octavian Goga",
+          "title": "În bivuac la Akerman",
+          "source_url": "https://ro.wikisource.org/wiki/%C3%8En_bivuac_la_Akerman",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            9,
+            9,
+            9,
+            7,
+            9,
+            8,
+            9,
+            8
+          ],
+          "score": 0.5769
+        },
+        {
+          "text": "Pe sub fereastra casei mele\nÎn largul drumului de țară,\nSub cerul alb, stropit cu stele,\ntrecea un om cântând aseară.\nEra un cântec care spune\nDurerile ce-adună anii,\nTrist ca un plîns de-ngropăciune.\nCum numai ei îl știu, țăranii.",
+          "author": "Octavian Goga",
+          "title": "Trecea un om",
+          "source_url": "https://ro.wikisource.org/wiki/Trecea_un_om",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Să-mi pun cușma pe-o ureche\nȘi să-mi las pletele-n vânt,\nȘi-n potica mea cea veche\nSă mă-ntind iar la pământ.\nSă simt iar durda pe spate\nȘi să-mi văd ici că lucesc\nCinci pistoale ferecate,\nCu hamgerul haiducesc.",
+          "author": "Vasile Alecsandri",
+          "title": "Cântic haiducesc",
+          "source_url": "https://ro.wikisource.org/wiki/C%C3%A2ntic_haiducesc",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            9,
+            7,
+            8,
+            7,
+            8,
+            7,
+            8,
+            7
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Aș vrea, făcute din două catrene, o strofă cu amintiri de la țară",
+        "filter_level": "lines+rhyme+syllables",
+        "llm_calls": 1,
+        "latency_ms": 23087,
+        "timings_ms": {
+          "embed": 101,
+          "search": 676,
+          "llm": 22309
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 37,
+      "prompt": "Scrie un refren despre telefonul care nu mai sună de când ne-am despărțit. 4 versuri, ABAB, 10 silabe, ton trist.",
+      "theme": "telefon care nu sună",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "examples": [
+        {
+          "text": "Pe-albastrul răzvrătit al altor mări\nUn cântec trist, adus de marinarii\nSosiți din Boston,\nNorfolk\nȘi New York,\nUn cântec trist, ce-l cântă-ades pescarii\nCând pleacă-n larg și nu se mai întorc.\nȘi-a fost refrenul unor triolete",
+          "author": "Ion Minulescu",
+          "title": "Celei care pleacă",
+          "source_url": "https://ro.wikisource.org/wiki/Celei_care_pleac%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDEBFG",
+          "syllables": [
+            10,
+            11,
+            5,
+            2,
+            4,
+            12,
+            10,
+            10
+          ],
+          "score": 0.5625
+        },
+        {
+          "text": "Acum sunt singur. Ești departe,\nNeprețuita mea comoară...\nDar vii în ceasul mut al serii\nCând liniștea din cer coboară,\nȘi văd cum genele plecate\nÎn tremur necurmat le miști,\nÎntunecând surâsul gurii\nCu noaptea ochilor tăi triști.",
+          "author": "George Topârceanu",
+          "title": "Icoanei",
+          "source_url": "https://ro.wikisource.org/wiki/Icoanei",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEFE",
+          "syllables": [
+            9,
+            8,
+            9,
+            9,
+            9,
+            8,
+            9,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Azi nu se mai aude decât grozavul urlet\nAl celor ce se-neacă în descărcări de tunet\nDeparte,-n cine știe ce profunzimi de mări!...\nMă simt așa de singur, c-aproape-mi este frică\nSă mai vorbesc cu mine,\nȘi-mi zic:\n― Ascultă, frate,\nAscunde-ți rana,",
+          "author": "Ion Minulescu",
+          "title": "De vorbă cu mine însumi",
+          "source_url": "https://ro.wikisource.org/wiki/De_vorb%C4%83_cu_mine_%C3%AEnsumi",
+          "n_lines": 8,
+          "rhyme_scheme": "AABCDEFG",
+          "syllables": [
+            13,
+            14,
+            12,
+            14,
+            7,
+            2,
+            5,
+            5
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Scrie un refren despre telefonul care nu mai sună de când ne-am despărțit., ton trist",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 25390,
+        "timings_ms": {
+          "embed": 126,
+          "search": 1758,
+          "llm": 23505
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 38,
+      "prompt": "Hai să facem 4 versuri, rimă AABB, 8 silabe, despre stele și noapte.",
+      "theme": "stele și noapte",
+      "constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "De stele să ne bucurăm,\nIar nu să le dorim,\nȘi cu plăcere noaptea-ades\nLa ele să privim.\n„Și cu plăcere zile-ntregi\nPrivesc ades la ea,\nLăsați, ca nopțile să plâng\nCât inima mea vrea!”",
+          "author": "Mihai Eminescu",
+          "title": "Mângâiere în lacrimi",
+          "source_url": "https://ro.wikisource.org/wiki/M%C3%A2ng%C3%A2iere_%C3%AEn_lacrimi",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEFE",
+          "syllables": [
+            8,
+            6,
+            9,
+            6,
+            8,
+            6,
+            8,
+            6
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Și tot șoptind, și tot vrăjind,\nAruncă bobii-n sită.\nSe-ndoaie plopii vîjăind,\nȘi noaptea e sosită.\nȘi tot vrăjind, și tot șoptind,\nEa face-un semn cu mîna —\nDin plopi foi moarte se desprind\nȘi clocote fîntîna.",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Fîntîna vrăjită",
+          "source_url": "https://ro.wikisource.org/wiki/F%C3%AEnt%C3%AEna_vr%C4%83jit%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABACAC",
+          "syllables": [
+            8,
+            7,
+            7,
+            7,
+            8,
+            7,
+            8,
+            7
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "O, vino, noapte; tu, Romeo, vino,\nTu, zi în noapte; pe-aripele nopții\nVei odihni mai alb ca fulgi ușori\nDe nea pe negrul spate al unei ciori!\nO, vino, noapte bună, fermecată,\nDă-mi pe Romeo-al meu, și când vreodată\nEl va muri, tu să faci mii de stele\nDin trupul lui, care ar împodobi",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Romeo și Julieta",
+          "source_url": "https://ro.wikisource.org/wiki/Romeo_%C8%99i_Julieta",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCCDDEF",
+          "syllables": [
+            11,
+            11,
+            9,
+            11,
+            11,
+            11,
+            10,
+            10
+          ],
+          "score": 0.3611
+        }
+      ],
+      "trace": {
+        "query": "Hai să facem, despre stele și noapte",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 24994,
+        "timings_ms": {
+          "embed": 96,
+          "search": 1753,
+          "llm": 23145
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 39,
+      "prompt": "Mă ajuți să scriu despre dor? 6 versuri, rimă încrucișată, 8 silabe.",
+      "theme": "dor",
+      "constraints": {
+        "rhyme_scheme": "ABABAB",
+        "lines": 6,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "Vine dorul despre seară\nDespre zori el vine iară\nȘi-mi grăiește și mă-ntreabă\nDe ce sunt cu fața slabă?\nEu zic dorului cu jale\nC-am iubit fără de cale,\nEu zic dorului plângând\nC-am iubit fără de rând.",
+          "author": "Vasile Alecsandri",
+          "title": "Dorul (Alecsandri, 3)",
+          "source_url": "https://ro.wikisource.org/wiki/Dorul_%28Alecsandri%2C_3%29",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBCCDD",
+          "syllables": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            7,
+            7
+          ],
+          "score": 0.6429
+        },
+        {
+          "text": "Dați-mi, dați-mi aripioare,\nSă zbor iute pe sub soare.\nDați-mi aripi de pe dor,\nPe sub noapte iar să zbor.\nDuce-m-aș și m-aș tot duce,\nDor să nu mă mai apuce!\nCine-n cale m-a vedea\nSă plângă de jalea mea!",
+          "author": "Vasile Alecsandri",
+          "title": "Cântece de lume",
+          "source_url": "https://ro.wikisource.org/wiki/C%C3%A2ntece_de_lume",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBCCDD",
+          "syllables": [
+            9,
+            8,
+            7,
+            7,
+            8,
+            8,
+            7,
+            7
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Ah! Mi-e dor, mi-e dor de tine,\nÎngeraș cu dulci lumine!\nAh! mi-e dor și plâng de jale\nTot privind în a ta cale.\nZi și noapte cu durere\nDuios sufletu-mi te cere\nȘi cu dulci, cu blânde șoapte,\nTe chem veșnic zi și noapte!",
+          "author": "Vasile Alecsandri",
+          "title": "Dorul (Alecsandri)",
+          "source_url": "https://ro.wikisource.org/wiki/Dorul_%28Alecsandri%29",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBCCDD",
+          "syllables": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Mă ajuți să scriu despre dor?",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 23846,
+        "timings_ms": {
+          "embed": 91,
+          "search": 1688,
+          "llm": 22067
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 40,
+      "prompt": "Track de hip-hop despre cartierul în care am crescut. Flow alert, refren de 4 versuri, rimă împerecheată, 11 silabe.",
+      "theme": "cartier",
+      "constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 11
+      },
+      "examples": [
+        {
+          "text": "Din zorii dimineții,\nPrin valurile vieții\nMă urc sau mă cobor,\nPlutesc peste tot locul,\nPământul-l înfășor\nSunt aerul, sunt focul,\nCuprind în mine toate,\nSunt cântec, — sunt avânt —",
+          "author": "Alexandru Macedonski",
+          "title": "Din Faust",
+          "source_url": "https://ro.wikisource.org/wiki/Din_Faust",
+          "n_lines": 8,
+          "rhyme_scheme": "AABCBCDE",
+          "syllables": [
+            7,
+            7,
+            6,
+            7,
+            6,
+            7,
+            7,
+            6
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Și parc-ar râde câteodată...\nCăci spăimântoasele lor rânduri\nSunt ghiana ce o port în gânduri,\nSunt mintea mea întunecată.\nCocoșul ce-nspre ziuă cântă\nCu glasul lui nu le spăimântă...\nHip! Hip! — curg iezmele întruna,\nȘi dacă las perdeaua iute,",
+          "author": "Alexandru Macedonski",
+          "title": "Noaptea neagră",
+          "source_url": "https://ro.wikisource.org/wiki/Noaptea_neagr%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABBACCDE",
+          "syllables": [
+            10,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Țipete !\nChicote !\nUrlete !\nFluieră\nRelele,\nDanțeră\nIelele,\nCapul își",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Ielele (Iancu Văcărescu)",
+          "source_url": "https://ro.wikisource.org/wiki/Ielele_%28Iancu_V%C4%83c%C4%83rescu%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACDCDE",
+          "syllables": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Track de hip-hop despre cartierul în care am crescut. Flow alert, refren",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 23820,
+        "timings_ms": {
+          "embed": 115,
+          "search": 1720,
+          "llm": 21985
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 41,
+      "prompt": "O seară de iarnă lângă sobă. Strofă de 4 versuri, rimă îmbrățișată, 8 silabe, poți?",
+      "theme": "seară de iarnă",
+      "constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "Și pentru patru-cinci amici.\nCând iarna am simțit că soba\nPe versu-mi cald nu pune preț,\nCu grabă m-am drapat în roba\nDe magistrat, ca să nu-ngheț.\nȘi-am colindat întreaga țară\nCinstit c-o leafă de aprod,\nPurtând sub robă o chitară",
+          "author": "Alexandru Macedonski",
+          "title": "Cântecele unui greier",
+          "source_url": "https://ro.wikisource.org/wiki/C%C3%A2ntecele_unui_greier",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBCDED",
+          "syllables": [
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9
+          ],
+          "score": 0.6667
+        },
+        {
+          "text": "Cu perdelele lăsate,\nȘed la masa mea de brad,\nFocul pâlpâie în sobă,\nIară eu pe gânduri cad.\nStoluri, stoluri trec prin minte\nDulci iluzii. Amintiri\nȚârâiesc încet ca greeri\nPintre negre, vechi zidiri,",
+          "author": "Mihai Eminescu",
+          "title": "Singurătate",
+          "source_url": "https://ro.wikisource.org/wiki/Singur%C4%83tate",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEFE",
+          "syllables": [
+            8,
+            7,
+            8,
+            7,
+            8,
+            7,
+            8,
+            7
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Gâze, flori întârziate!\nMuza mea satirică\nV-a-nchinat de drag la toate\nCâte-o strofă lirică.\nDar când știu c-o să vă-nghețe\nIarna mizerabilă,\nMă cuprinde o tristețe\nIremediabilă...",
+          "author": "George Topârceanu",
+          "title": "Rapsodii de toamnă",
+          "source_url": "https://ro.wikisource.org/wiki/Rapsodii_de_toamn%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            7,
+            7,
+            8,
+            8,
+            8,
+            7,
+            8,
+            6
+          ],
+          "score": 0.5
+        }
+      ],
+      "trace": {
+        "query": "O seară de iarnă lângă sobă. Strofă, poți?",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 27736,
+        "timings_ms": {
+          "embed": 103,
+          "search": 1763,
+          "llm": 25869
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 42,
+      "prompt": "Mi-a promis că rămâne și a plecat. Un refren despre promisiuni încălcate, ABAB, 7 silabe, 4 versuri.",
+      "theme": "promisiune încălcată",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "examples": [
+        {
+          "text": "M-am dus — și spune-mi tu ce-am folosit\nPe unde-am fost, cât am umblat prin lume?...\nAzi m-aș întoarce, însă obosit,\nÎnfrânt și trist... Dar vremea ta acum e!\nRămâi tu dar acolo unde ești,\nSă-mbărbătezi și să măngâi poporul...\nTu ai să lupți, tu ai să biruiești\nȘi-n cântecele tale-i viitorul.",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Scrisoare lui Goga",
+          "source_url": "https://ro.wikisource.org/wiki/Scrisoare_lui_Goga",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACDEDE",
+          "syllables": [
+            10,
+            11,
+            10,
+            11,
+            10,
+            11,
+            10,
+            10
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Nu că mi-e drag, dar dacă Rodrig nu biruiește,\nVoi fi a lui don Sancho, cum am promis, firește…\nLa gîndul ăsta numai mi-e sufletul-îngrozit…\nCe văd, amar de mine? Elviro, s-a sfîrșit!\nDON SANCHO, XIMENA, ELVIRA\nSilit această spadă să v-o aduc plecată…\nDe-al lui Rodrig scump sînge, cum? încă-nsîngerată?\nȘi mai cutezi, perfide, în fața-mi să te-areți",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Cidul",
+          "source_url": "https://ro.wikisource.org/wiki/Cidul",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBCDDE",
+          "syllables": [
+            14,
+            14,
+            14,
+            13,
+            9,
+            14,
+            14,
+            13
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "El singur,\nEl,\nȘi numai trenul,\nCreează-n urma lui distanța\nMonotonia\nȘi refrenul\nDin care ne-adăpăm speranța\nToți călătorii spre mai bine...",
+          "author": "Ion Minulescu",
+          "title": "Prin gările cu firme-albastre",
+          "source_url": "https://ro.wikisource.org/wiki/Prin_g%C4%83rile_cu_firme-albastre",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDECDF",
+          "syllables": [
+            3,
+            1,
+            5,
+            9,
+            5,
+            4,
+            9,
+            9
+          ],
+          "score": 0.3611
+        }
+      ],
+      "trace": {
+        "query": "Mi-a promis că rămâne și a plecat. Un refren despre promisiuni încălcate",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 27396,
+        "timings_ms": {
+          "embed": 125,
+          "search": 1826,
+          "llm": 25443
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 43,
+      "prompt": "Scrie-mi o strofă de dragoste, 4 versuri, rimă ABAB. Cu silabele te las pe tine.",
+      "theme": "dragoste",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4
+      },
+      "examples": [
+        {
+          "text": "Numai doru-mi fără glas\nA rămas!\nEl sub geamul tău în zori\nPune flori,\nCa să simți că-n toamna rea,\nCe cădea,\nÎți trimit din depărtări\nSărutări!",
+          "author": "Alexandru Macedonski",
+          "title": "Florile ce ți le-am dat",
+          "source_url": "https://ro.wikisource.org/wiki/Florile_ce_%C8%9Bi_le-am_dat",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBCDEE",
+          "syllables": [
+            7,
+            3,
+            7,
+            3,
+            7,
+            3,
+            7,
+            3
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Cum că fără tine lumea\nI-ar fi chiar ca o pustie.\nVii la spate, vezi ce scrie,\nPeste șiruri tu alergi,\nÎi iei pana chiar din mână,\nSingură vo vorbă ștergi.\nȘi să crezi că ștears-o lasă\nDacă tu vei zice: nu.",
+          "author": "Mihai Eminescu",
+          "title": "Minte și inimă",
+          "source_url": "https://ro.wikisource.org/wiki/Minte_%C8%99i_inim%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDEDFG",
+          "syllables": [
+            8,
+            8,
+            7,
+            7,
+            8,
+            7,
+            8,
+            7
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Te-oi face caldă de-ți va părea\nOrișice crivăț vânt de răcoare.\nVino cu mine! Tânăr sunt eu,\nTu ești frumoasă, floare de nalbă!\nNoaptea voi face-o să-ți fie albă,\nDin stele roșii face-ți-voi salbă,\nBrâu îți voi face din curcubeu\nSă te cunoască îngerii soră!",
+          "author": "George Coșbuc",
+          "title": "Romanță (Coșbuc)",
+          "source_url": "https://ro.wikisource.org/wiki/Roman%C8%9B%C4%83_%28Co%C8%99buc%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDDDEF",
+          "syllables": [
+            10,
+            11,
+            9,
+            10,
+            9,
+            11,
+            9,
+            10
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Scrie-mi o strofă de dragoste,. Cu silabele te las pe tine",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 25087,
+        "timings_ms": {
+          "embed": 130,
+          "search": 1350,
+          "llm": 23606
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 44,
+      "prompt": "8 silabe pe vers: un refren despre vară, restul îți las ție.",
+      "theme": "vară",
+      "constraints": {
+        "syllables_per_line": 8
+      },
+      "examples": [
+        {
+          "text": "Al tău sunt eu, a mea ești tu!\nAm optzeci de regine.\nDar nu-mi sunt dragi ca tine, nu!\nVezi, dragă, vara vine,\nPe câmpuri vițele dau flori\nȘi merele granate\nSe nasc, iubito, noi din zori\nVom merge-n vii la sate.",
+          "author": "George Coșbuc",
+          "title": "Sulamita",
+          "source_url": "https://ro.wikisource.org/wiki/Sulamita",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            8,
+            7,
+            8,
+            7,
+            8,
+            7,
+            8,
+            7
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Voi sălcii triste-n cimitir,\nV-aud șoptind duios în noapte,\nVoi despre ce vorbiți plângând?\nCe taine spuneți voi prin șoapte?\nVorbim de morții, care dorm\nSub noi, vorbim de dusul bine —\nO, las-că nu va trece mult\nȘi vom vorbi și despre tine!",
+          "author": "George Coșbuc",
+          "title": "X",
+          "source_url": "https://ro.wikisource.org/wiki/X",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEFE",
+          "syllables": [
+            8,
+            8,
+            8,
+            9,
+            8,
+            9,
+            8,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Trece vara cea-nflorită,\nTrece vara cea iubită,\nȘi cu dânsa-n altă lume\nSe duc florile din lume,\nSe duc toate-n pribegie...\nRămâne țara pustie!\nNumai două nu se duc,\nNici se duc, nici se usuc.",
+          "author": "Vasile Alecsandri",
+          "title": "Doina iubirii",
+          "source_url": "https://ro.wikisource.org/wiki/Doina_iubirii",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBCDEE",
+          "syllables": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            7,
+            7
+          ],
+          "score": 0.369
+        }
+      ],
+      "trace": {
+        "query": "un refren despre vară, restul îți las ție",
+        "filter_level": "syllables",
+        "llm_calls": 1,
+        "latency_ms": 26589,
+        "timings_ms": {
+          "embed": 123,
+          "search": 669,
+          "llm": 25795
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 45,
+      "prompt": "Poți scrie ceva despre ploaie? Să aibă rimă împerecheată, atât.",
+      "theme": "ploaie",
+      "constraints": {
+        "rhyme_scheme": "AABB"
+      },
+      "examples": [
+        {
+          "text": "Plouă, plouă,\nPlouă cât poate să plouă.\nCu ploaia ce cade, m-apasă\nDurerea cea veche, cea nouă...\nAfară e trist ca și-n casă, —\nPlouă, plouă.\nPlouă, plouă... —\nPlouă cât poate să plouă...",
+          "author": "Alexandru Macedonski",
+          "title": "Cântecul ploaiei",
+          "source_url": "https://ro.wikisource.org/wiki/C%C3%A2ntecul_ploaiei",
+          "n_lines": 8,
+          "rhyme_scheme": "AABABAAA",
+          "syllables": [
+            4,
+            8,
+            9,
+            9,
+            9,
+            4,
+            4,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Pișcată-ți este mâna ta de streche\nDe miști în veci condeiul pe hârtie\nCompune-un șir sau fabrică o mie\nCă ești un cap de prost e veste veche.\nDac-ai avea de spus ceva ai scrie:\nNimic nu poți tu să ne zici, Ureche ­\nCu Pantazi rămâi în veci păreche,\nTu izvodești, cel mult, ce dânsul știe.",
+          "author": "Mihai Eminescu",
+          "title": "Ureche",
+          "source_url": "https://ro.wikisource.org/wiki/Ureche",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCACAAC",
+          "syllables": [
+            11,
+            11,
+            10,
+            11,
+            10,
+            11,
+            10,
+            10
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Plouă perfid.\nȘi-n doză minimă\nPicură-n inimă\nNeant acid.\nPlouă de sus...\nToamna ironică\nÎmi scrie-o cronică\nCât un Larousse.",
+          "author": "George Topârceanu",
+          "title": "Noiembrie",
+          "source_url": "https://ro.wikisource.org/wiki/Noiembrie",
+          "n_lines": 8,
+          "rhyme_scheme": "ABBACDDE",
+          "syllables": [
+            4,
+            6,
+            6,
+            3,
+            4,
+            6,
+            6,
+            5
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Poți scrie ceva despre ploaie? Să aibă, atât",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 39144,
+        "timings_ms": {
+          "embed": 129,
+          "search": 3350,
+          "llm": 35657
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 46,
+      "prompt": "Dă-mi 6 versuri despre libertate.",
+      "theme": "libertate",
+      "constraints": {
+        "lines": 6
+      },
+      "examples": [
+        {
+          "text": "De mii de ori mai mare mi-e durerea!\nLUCIFER\nPrea te-nfierbânți; mulțimea, Faraoane,\nE-un cal de ham bătut de legea firii\nSă tragă-n șir la carul tuturora.\nAlt rost nu are! Dă-i azi libertatea\nCe tu arunci, lui de câștig nu-i este,\nÎși va căuta ca mâine alt stăpân.",
+          "author": "Octavian Goga",
+          "title": "Tragedia Omului/Tabloul IV - În Egipt",
+          "source_url": "https://ro.wikisource.org/wiki/Tragedia_Omului/Tabloul_IV_-_%C3%8En_Egipt",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDEFGH",
+          "syllables": [
+            11,
+            3,
+            11,
+            11,
+            11,
+            11,
+            11,
+            10
+          ],
+          "score": 0.5227
+        },
+        {
+          "text": "și vreau să vadă și poporul pus,\nce-aici se curăță sub sfânta-ți pază.\nAr fi prea lung să-ți spui cum l-am condus\nde-a te vedea și-a te-auzi pe tine;\nputerea asta dată-mi e de sus.\nSă-ți placă deci a te-nvoi că vine.\nEl caută libertatea, scumpul dar,\ncum cel ce-i moare ei o știe bine",
+          "author": "George Coșbuc",
+          "title": "Divina Comedie/Purgatoriul/Cântul I",
+          "source_url": "https://ro.wikisource.org/wiki/Divina_Comedie/Purgatoriul/C%C3%A2ntul_I",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACACDC",
+          "syllables": [
+            10,
+            10,
+            10,
+            9,
+            10,
+            10,
+            10,
+            10
+          ],
+          "score": 0.3667
+        },
+        {
+          "text": "Cercul al optulea: Bolgia a șasea. Ipocriții.\nTăcuți și singuri, fără soți acum\nmergeam, urmând din urmă pe părinte\ncum merg și frații minoriți pe drum.\nDar cearta ce-o văzui mi-aduse-aminte\nde-un șoarece și-o broască despre care\nEsop no dă ‘ntr’o snoavă ‘nvățăminte.\nN’au „nu” cu „ba” mai mult asemănare",
+          "author": "George Coșbuc",
+          "title": "Divina Comedie/Infernul/Cântul XXIII",
+          "source_url": "https://ro.wikisource.org/wiki/Divina_Comedie/Infernul/C%C3%A2ntul_XXIII",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBCDCD",
+          "syllables": [
+            15,
+            10,
+            11,
+            10,
+            11,
+            11,
+            11,
+            11
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Dă-mi despre libertate",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 25389,
+        "timings_ms": {
+          "embed": 116,
+          "search": 1476,
+          "llm": 23796
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 47,
+      "prompt": "Un refren pop despre prietenie, ceva cu ritm alert.",
+      "theme": "prietenie",
+      "constraints": {},
+      "examples": [
+        {
+          "text": "Urmându-ți vecinic siluirea,\nDin timp în timp, din loc — în loc,\nȘi ce-o supui să-ți rabde firea...\nSatan, nenvinsă bărbăție,\nAdolescent în orice timp,\nUrmează-a ta împărăție\nȘi prăvălește-orice Olimp...\nCând ai lipsi, ar fi tăcerea și nemișcarea și robia...",
+          "author": "Alexandru Macedonski",
+          "title": "Imn la Satan",
+          "source_url": "https://ro.wikisource.org/wiki/Imn_la_Satan",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACDCDE",
+          "syllables": [
+            9,
+            8,
+            9,
+            9,
+            9,
+            10,
+            10,
+            17
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Și-n cele două taberi ce zilnic se frământă\nJertfit-am vreodată la glorii de carton?\nFundat-am oare-n țară Republici dintre-acele\nPrin care-ajung, atâția! dinastice proptele;\nFăcut-am oare-n lume ceva — ca să fiu demn\nDe astă-ngropăciune, cu muzici triumfale?...\nSau poate am prieteni la Bănci naționale,\nȘi popii-nfățișează al dragostelor semn?",
+          "author": "Alexandru Macedonski",
+          "title": "Noaptea de noiembrie",
+          "source_url": "https://ro.wikisource.org/wiki/Noaptea_de_noiembrie",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCCDEED",
+          "syllables": [
+            14,
+            13,
+            14,
+            15,
+            13,
+            13,
+            12,
+            13
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Ție-ți trebuie vecinul;\nTeodor e pentru tine:\nLiniștit, cam mizantropic\nȘ-apoi îl iubești, știu bine.\nȚie-ți place poezia,\nEl lucrează versuri bune.\nToate versurile sale\nTu pe muzică le-i pune.",
+          "author": "Mihai Eminescu",
+          "title": "Minte și inimă",
+          "source_url": "https://ro.wikisource.org/wiki/Minte_%C8%99i_inim%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEFE",
+          "syllables": [
+            7,
+            8,
+            8,
+            8,
+            7,
+            8,
+            8,
+            8
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Un refren pop despre prietenie, ceva cu ritm alert",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 25716,
+        "timings_ms": {
+          "embed": 98,
+          "search": 436,
+          "llm": 25181
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 48,
+      "prompt": "scrie ceva despre mare",
+      "theme": "mare",
+      "constraints": {},
+      "examples": [
+        {
+          "text": "Mare, poartă pe undele tale corăbii,\nUnele grele ni-aducă aur din Ofir,\nAltele înfoiate de roze d-Egipet,\nVinuri și smirnă.\nAh, trimiteți popoare vulturii voștri\nCei de lemn să zboare pe marea măreață,\nCăci a Romei eterne picioare marmorei\nDaruri așteaptă.",
+          "author": "Mihai Eminescu",
+          "title": "Murmură glasul mării",
+          "source_url": "https://ro.wikisource.org/wiki/Murmur%C4%83_glasul_m%C4%83rii",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCDEFGH",
+          "syllables": [
+            13,
+            12,
+            13,
+            5,
+            11,
+            12,
+            13,
+            5
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "prin el schimbare-avea-va multă ginte,\nmutându-și starea marii ca și micii.\nTu-ți scrie-acestea despre el în minte\ndar nu le-obști. . . „și multe-a spus de toate,\nde necrezut chiar cui va fi prezinte.“\nși-apoi: „Acestea-s glosele, nepoate,\nla câte ți s-au spus. Vezi ce insidii\nascund în ele-așa puține roate.",
+          "author": "George Coșbuc",
+          "title": "Divina Comedie/Paradisul/Cântul XVII",
+          "source_url": "https://ro.wikisource.org/wiki/Divina_Comedie/Paradisul/C%C3%A2ntul_XVII",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACACDC",
+          "syllables": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "În fiecare seară, de-un timp, stau cu mirare\nȘi-ascult ce straniu cântă tumultuoasa mare.\nAtent îmi plec urechea, și-ascult notele-i grele,\nAscult, cătând pe-ncetul să mă deprind cu ele,\nSă-mi lămuresc ce-o doare când spumegă de ură,\nCe vrea să spuie marea cu-nfricoșata-i gură.\nDar apele-i țin taina, schimbând a ei cântare,\nAcum, parcă se joacă zvârlind mărgăritare,",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Cum cântă marea",
+          "source_url": "https://ro.wikisource.org/wiki/Cum_c%C3%A2nt%C4%83_marea",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBCCAA",
+          "syllables": [
+            13,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "scrie ceva despre mare",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 24181,
+        "timings_ms": {
+          "embed": 86,
+          "search": 460,
+          "llm": 23634
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 49,
+      "prompt": "Vreau ceva trist, 4 versuri, 10 silabe, fără rimă anume.",
+      "theme": "tristețe",
+      "constraints": {
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "examples": [
+        {
+          "text": "S-a întunecat și plouă.\nDus pe gînduri, în tăcere,\nMigălesc o formă nouă\nPentru vechea mea durere.\nTu tiptil vii pe la spate,\nNici te simt, de lin ce-aluneci,\nCu mîni moi și parfumate\nDulce ochii mi-i întuneci.",
+          "author": "Alexandru Vlahuță",
+          "title": "Vis de-o clipă",
+          "source_url": "https://ro.wikisource.org/wiki/Vis_de-o_clip%C4%83",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDCD",
+          "syllables": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "A iscălit ceva: G. I.\nSau altă pană anonimă\nTe-a lăudat cumva la Motru?\nPăcat că n-am aici o rimă\nÎn otru!\n(Vezi, eu... cu toate că n-am dat\nLucrări mai vaste,\nAm scris destule versuri proaste",
+          "author": "George Topârceanu",
+          "title": "Bene merenti",
+          "source_url": "https://ro.wikisource.org/wiki/Bene_merenti",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBCDEE",
+          "syllables": [
+            7,
+            9,
+            8,
+            8,
+            3,
+            8,
+            5,
+            9
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "lui George Oprescu\nMonocromia dezolantă a unei dimineți ploioase\nMângâie agonia tristă, dar gravă-a unui tren de marfă,\nCe-și fluieră impertinența prin trei supape ofticoase\nȘi urcă panta-n resemnarea bemolilor ce mor pe harpă\nÎntr-o capelă funerară.\nCu miros de făclii de ceară\nȘi vagi parfumuri de tămâie,",
+          "author": "Ion Minulescu",
+          "title": "Pastel mecanic",
+          "source_url": "https://ro.wikisource.org/wiki/Pastel_mecanic",
+          "n_lines": 8,
+          "rhyme_scheme": "ABCBDEEF",
+          "syllables": [
+            7,
+            18,
+            19,
+            18,
+            18,
+            9,
+            9,
+            9
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "Vreau ceva trist, fără rimă anume",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 24250,
+        "timings_ms": {
+          "embed": 96,
+          "search": 1202,
+          "llm": 22951
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    },
+    {
+      "id": 50,
+      "prompt": "La apus, pe faleză. Un refren despre o plimbare de-a lungul mării, 4 versuri, ABBA, 7 silabe.",
+      "theme": "plimbare pe faleză",
+      "constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 7
+      },
+      "examples": [
+        {
+          "text": "Supt un mal legata plută,\nSe mai mișc-abia. Duios\nGeme apa-n veci zbătută\nCa prin vis, sub iaz la moară.\nLuna tot mai jos scoboară\nTot mai jos, mai jos.\nA, apus! Și dintr-o dată\nNu mai vezi nici deal, nici drum,",
+          "author": "George Coșbuc",
+          "title": "În zori (George Coșbuc)",
+          "source_url": "https://ro.wikisource.org/wiki/%C3%8En_zori_%28George_Co%C8%99buc%29",
+          "n_lines": 8,
+          "rhyme_scheme": "ABACCBDE",
+          "syllables": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            5,
+            8,
+            7
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Din basme vechi o albă mînă\nTe cheamă fluturînd în zări\nȘi-auzi cîntînd o mîndră zînă\nDe peste nouă mări și țări...\nEa cîntă despre-o-mpărăție\nFantastică din soare-apus:\nFlori mari, necunoscute ție,\nAcolo strălucesc nespus...",
+          "author": "Ștefan Octavian Iosif",
+          "title": "Din basme vechi...",
+          "source_url": "https://ro.wikisource.org/wiki/Din_basme_vechi...",
+          "n_lines": 8,
+          "rhyme_scheme": "ABABCDED",
+          "syllables": [
+            9,
+            8,
+            8,
+            8,
+            10,
+            8,
+            8,
+            8
+          ],
+          "score": 0.5
+        },
+        {
+          "text": "Să mă duc în depărtare\nPeste munți și peste mare.\nSă mă duc în lumea-ntreagă\nCa o pasere pribeagă.\nDuce-m-aș în cale lungă,\nDor să nu mă mai ajungă !\nDuce-m-aș și m-aș tot duce,\nDor să nu mă mai apuce !",
+          "author": "Vasile Alecsandri",
+          "title": "Dor de călătorie",
+          "source_url": "https://ro.wikisource.org/wiki/Dor_de_c%C4%83l%C4%83torie",
+          "n_lines": 8,
+          "rhyme_scheme": "AABBCCDD",
+          "syllables": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "score": 0.3333
+        }
+      ],
+      "trace": {
+        "query": "La apus, pe faleză. Un refren despre o plimbare de-a lungul mării",
+        "filter_level": "none",
+        "llm_calls": 1,
+        "latency_ms": 22476,
+        "timings_ms": {
+          "embed": 111,
+          "search": 1630,
+          "llm": 20735
+        },
+        "no_relevant_examples": false,
+        "fallback": "standard (model spent its tokens thinking and gave no answer; turn thinking off in LM Studio (see docs/rag_pipeline.md))"
+      }
+    }
+  ],
+  "audit": {
+    "prompts": 50,
+    "relaxed_filter_pct": 88.0,
+    "filter_levels": {
+      "lines+rhyme+syllables": 3,
+      "none": 46,
+      "syllables": 1
+    },
+    "mean_abs_syllable_diff": 1.75,
+    "examples_with_requested_lines_pct": 6.5,
+    "examples_with_requested_scheme_pct": 6.7,
+    "no_relevant_examples_pct": 0.0,
+    "avg_llm_calls": 1,
+    "latency_ms_p50": 27145,
+    "latency_ms_p95": 39144,
+    "empty_examples": [],
+    "duplicate_examples": [],
+    "close_to_prompt": []
+  }
+}
