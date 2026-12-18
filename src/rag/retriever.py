@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import atexit
 import json
+import os
 import re
 import time
 from typing import Any
@@ -202,21 +203,40 @@ class Retriever:
         llm: LLM,
         client=None,
         fusion: str = "rrf",
+        hold_open: bool = True,
+        lock_wait_s: float = 15.0,
     ):
         """`client`: one Qdrant client for every chunking (tests). Without
-        it, each chunking's own folder is opened the first time it is used."""
+        it, each chunking's own folder is opened the first time it is used.
+
+        hold_open=False closes the folders after every retrieve(), so other
+        processes (MCP server, cache script, indexer) can use the same index;
+        a folder that is busy is retried for up to `lock_wait_s` seconds.
+        """
         self.settings = settings
         self.embedder = embedder
         self.llm = llm
         self.client = client
         self.fusion = fusion
+        self.hold_open = hold_open
+        self.lock_wait_s = lock_wait_s
         self._clients: dict[int | None, Any] = {}
         self._indexes: dict[int | None, tuple[StanzaStore, BM25Encoder]] = {}
 
     @classmethod
-    def from_settings(cls, settings: Settings | None = None) -> "Retriever":
+    def from_settings(
+        cls, settings: Settings | None = None, hold_open: bool | None = None
+    ) -> "Retriever":
+        """hold_open defaults to the LMUSIC_QDRANT_HOLD env var ("1")."""
         settings = settings or get_settings()
-        return cls(settings, LMStudioEmbedder(settings), LMStudioLLM(settings))
+        if hold_open is None:
+            hold_open = os.environ.get("LMUSIC_QDRANT_HOLD", "1").strip() != "0"
+        return cls(
+            settings,
+            LMStudioEmbedder(settings),
+            LMStudioLLM(settings),
+            hold_open=hold_open,
+        )
 
     def close(self) -> None:
         for client in self._clients.values():
@@ -233,7 +253,8 @@ class Retriever:
                     f"index folder {layout.qdrant_path} not found; run "
                     f"python -m src.rag.indexer --chunks {chunk_size or 'stanza'}"
                 )
-            self._clients[chunk_size] = open_local(layout.qdrant_path)
+            wait = 0.0 if self.hold_open else self.lock_wait_s
+            self._clients[chunk_size] = open_local(layout.qdrant_path, wait)
         return self._clients[chunk_size]
 
     def index(self, chunk_size: int | None) -> tuple[StanzaStore, BM25Encoder]:
@@ -279,7 +300,11 @@ class Retriever:
         }
         started = time.perf_counter()
         method = getattr(self, f"_{strategy}")
-        hits = method(query, chunk_size, top_k, form, trace)
+        try:
+            hits = method(query, chunk_size, top_k, form, trace)
+        finally:
+            if not self.hold_open:
+                self.close()  # release the folder for other processes
         trace["latency_ms"] = round((time.perf_counter() - started) * 1000)
         return RetrievalResult(strategy, hits, trace)
 

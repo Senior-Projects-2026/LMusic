@@ -14,6 +14,7 @@ only while the server is stopped.
 
 from __future__ import annotations
 
+import time
 import warnings
 from pathlib import Path
 from typing import Sequence
@@ -31,19 +32,29 @@ class StoreError(RuntimeError):
     pass
 
 
-def open_local(path: Path) -> QdrantClient:
-    """Open the on-disk index, with a clear message if it is locked."""
+def open_local(path: Path, wait_s: float = 0.0) -> QdrantClient:
+    """Open the on-disk index, with a clear message if it is locked.
+
+    Qdrant local mode lets one process open a folder at a time. With
+    `wait_s` > 0 a locked folder is retried until that many seconds pass
+    (useful when another process opens and closes it per request).
+    """
     path.mkdir(parents=True, exist_ok=True)
     warnings.filterwarnings("ignore", message="Local mode is not recommended")
-    try:
-        return QdrantClient(path=str(path))
-    except RuntimeError as exc:
-        if "already accessed" in str(exc):
-            raise StoreError(
-                f"{path} is open in another process (probably the MCP server). "
-                "Stop it, then run this command again."
-            ) from exc
-        raise
+    deadline = time.monotonic() + wait_s
+    while True:
+        try:
+            return QdrantClient(path=str(path))
+        except RuntimeError as exc:
+            if "already accessed" not in str(exc):
+                raise
+            if time.monotonic() >= deadline:
+                raise StoreError(
+                    f"{path} is open in another process (MCP server, indexer or "
+                    "a retriever). Stop it, or run both with "
+                    "LMUSIC_QDRANT_HOLD=0 so each opens the index only per request."
+                ) from exc
+            time.sleep(0.25)
 
 
 def form_filter(
