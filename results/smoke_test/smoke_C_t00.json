@@ -1,0 +1,867 @@
+{
+  "summary": {
+    "backend": "hf_local",
+    "model_name": "unsloth/Llama-3.2-3B-Instruct",
+    "adapter_path": "adapters/llama-3.2-3b-lyrics-qlora",
+    "load_in_4bit": false,
+    "temperature": 0.0,
+    "max_new_tokens": 1024,
+    "use_system_prompt": true,
+    "rag_enabled": false,
+    "rag_strategy": null,
+    "rag_chunk_size": null,
+    "rag_top_k": null,
+    "rag_cache": null,
+    "max_iterations": 4,
+    "syllable_tolerance": 0,
+    "total_prompts": 3,
+    "first_pass_pct": 33.3,
+    "post_react_pass_pct": 33.3,
+    "avg_iterations": 3.0
+  },
+  "results": [
+    {
+      "id": 1,
+      "theme": "dragoste tristă",
+      "prompt": "4 versuri, rimă încrucișată, 8 silabe: un refren trist despre o dragoste care s-a terminat. Mă ajuți?",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "lines": [
+        "Și-ntr-o clipă, ca să mă facă",
+        "Pe mine să mă simt mai bine,",
+        "M-a cuprins o dorință nouă,",
+        "Și m-a cuprins o dorință nouă."
+      ],
+      "lyrics_text": "Și-ntr-o clipă, ca să mă facă\nPe mine să mă simt mai bine,\nM-a cuprins o dorință nouă,\nȘi m-a cuprins o dorință nouă.",
+      "passed": false,
+      "iterations_used": 4,
+      "retrieved_examples": [],
+      "trace": [
+        {
+          "iteration": 1,
+          "thought": "Iterația 1/4: generez strofa inițială folosind 0 exemple RAG.",
+          "raw_generation": "Și-ntr-o clipă, ca să mă facă\nPe mine să mă simt mai bine,\nM-a cuprins o dorință nouă,\nȘi m-a cuprins o dorință nouă.",
+          "candidate_lines": [
+            "Și-ntr-o clipă, ca să mă facă",
+            "Pe mine să mă simt mai bine,",
+            "M-a cuprins o dorință nouă,",
+            "Și m-a cuprins o dorință nouă."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o clipă, ca să mă facă",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Pe mine să mă simt mai bine,",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "M-a cuprins o dorință nouă,",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Și m-a cuprins o dorință nouă.",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABAB",
+            "endings": [
+              "a k @",
+              "i n e",
+              "o w @",
+              "o w @"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 2,
+                "expected_ending": "a k @",
+                "actual_ending": "o w @"
+              },
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 3,
+                "expected_ending": "i n e",
+                "actual_ending": "o w @"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "melancolic",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 9,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o clipă, ca să mă facă\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 2 (\"Pe mine să mă simt mai bine,\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 3 (\"M-a cuprins o dorință nouă,\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 4 (\"Și m-a cuprins o dorință nouă.\") are 10 silabe în loc de 8 (cu 2 silabe în plus).\n- Schema de rimă ABAB (eticheta 'A') este încălcată: versul 3 (\"M-a cuprins o dorință nouă,\", terminație fonetică [o w @]) nu rimează cu versul 1 (\"Și-ntr-o clipă, ca să mă facă\", terminație [a k @]).\n- Schema de rimă ABAB (eticheta 'B') este încălcată: versul 4 (\"Și m-a cuprins o dorință nouă.\", terminație fonetică [o w @]) nu rimează cu versul 2 (\"Pe mine să mă simt mai bine,\", terminație [i n e]).",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 2,
+          "thought": "Iterația 2/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și-ntr-o clipă, ca să mă facă\nPe mine să mă simt mai bine,\nM-a cuprins o dorință nouă\nȘi m-a cuprins o dorință nouă.",
+          "candidate_lines": [
+            "Și-ntr-o clipă, ca să mă facă",
+            "Pe mine să mă simt mai bine,",
+            "M-a cuprins o dorință nouă",
+            "Și m-a cuprins o dorință nouă."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o clipă, ca să mă facă",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Pe mine să mă simt mai bine,",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "M-a cuprins o dorință nouă",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Și m-a cuprins o dorință nouă.",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABAB",
+            "endings": [
+              "a k @",
+              "i n e",
+              "o w @",
+              "o w @"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 2,
+                "expected_ending": "a k @",
+                "actual_ending": "o w @"
+              },
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 3,
+                "expected_ending": "i n e",
+                "actual_ending": "o w @"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "melancolic",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 9,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o clipă, ca să mă facă\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 2 (\"Pe mine să mă simt mai bine,\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 3 (\"M-a cuprins o dorință nouă\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 4 (\"Și m-a cuprins o dorință nouă.\") are 10 silabe în loc de 8 (cu 2 silabe în plus).\n- Schema de rimă ABAB (eticheta 'A') este încălcată: versul 3 (\"M-a cuprins o dorință nouă\", terminație fonetică [o w @]) nu rimează cu versul 1 (\"Și-ntr-o clipă, ca să mă facă\", terminație [a k @]).\n- Schema de rimă ABAB (eticheta 'B') este încălcată: versul 4 (\"Și m-a cuprins o dorință nouă.\", terminație fonetică [o w @]) nu rimează cu versul 2 (\"Pe mine să mă simt mai bine,\", terminație [i n e]).",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 3,
+          "thought": "Iterația 3/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și-ntr-o clipă, ca să mă facă,\nPe mine să mă simt mai bine,\nM-a cuprins o dorință nouă\nȘi m-a cuprins o dorință nouă.",
+          "candidate_lines": [
+            "Și-ntr-o clipă, ca să mă facă,",
+            "Pe mine să mă simt mai bine,",
+            "M-a cuprins o dorință nouă",
+            "Și m-a cuprins o dorință nouă."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o clipă, ca să mă facă,",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Pe mine să mă simt mai bine,",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "M-a cuprins o dorință nouă",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Și m-a cuprins o dorință nouă.",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABAB",
+            "endings": [
+              "a k @",
+              "i n e",
+              "o w @",
+              "o w @"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 2,
+                "expected_ending": "a k @",
+                "actual_ending": "o w @"
+              },
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 3,
+                "expected_ending": "i n e",
+                "actual_ending": "o w @"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "melancolic",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 9,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o clipă, ca să mă facă,\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 2 (\"Pe mine să mă simt mai bine,\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 3 (\"M-a cuprins o dorință nouă\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 4 (\"Și m-a cuprins o dorință nouă.\") are 10 silabe în loc de 8 (cu 2 silabe în plus).\n- Schema de rimă ABAB (eticheta 'A') este încălcată: versul 3 (\"M-a cuprins o dorință nouă\", terminație fonetică [o w @]) nu rimează cu versul 1 (\"Și-ntr-o clipă, ca să mă facă,\", terminație [a k @]).\n- Schema de rimă ABAB (eticheta 'B') este încălcată: versul 4 (\"Și m-a cuprins o dorință nouă.\", terminație fonetică [o w @]) nu rimează cu versul 2 (\"Pe mine să mă simt mai bine,\", terminație [i n e]).",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 4,
+          "thought": "Iterația 4/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și-ntr-o clipă, ca să mă facă,\nPe mine să mă simt mai bine,\nM-a cuprins o dorință nouă\nȘi m-a cuprins o dorință nouă.",
+          "candidate_lines": [
+            "Și-ntr-o clipă, ca să mă facă,",
+            "Pe mine să mă simt mai bine,",
+            "M-a cuprins o dorință nouă",
+            "Și m-a cuprins o dorință nouă."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o clipă, ca să mă facă,",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Pe mine să mă simt mai bine,",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "M-a cuprins o dorință nouă",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Și m-a cuprins o dorință nouă.",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABAB",
+            "endings": [
+              "a k @",
+              "i n e",
+              "o w @",
+              "o w @"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 2,
+                "expected_ending": "a k @",
+                "actual_ending": "o w @"
+              },
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 3,
+                "expected_ending": "i n e",
+                "actual_ending": "o w @"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "melancolic",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 9,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o clipă, ca să mă facă,\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 2 (\"Pe mine să mă simt mai bine,\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 3 (\"M-a cuprins o dorință nouă\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 4 (\"Și m-a cuprins o dorință nouă.\") are 10 silabe în loc de 8 (cu 2 silabe în plus).\n- Schema de rimă ABAB (eticheta 'A') este încălcată: versul 3 (\"M-a cuprins o dorință nouă\", terminație fonetică [o w @]) nu rimează cu versul 1 (\"Și-ntr-o clipă, ca să mă facă,\", terminație [a k @]).\n- Schema de rimă ABAB (eticheta 'B') este încălcată: versul 4 (\"Și m-a cuprins o dorință nouă.\", terminație fonetică [o w @]) nu rimează cu versul 2 (\"Pe mine să mă simt mai bine,\", terminație [i n e]).",
+          "repeated_previous": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "theme": "sfârșit de vară",
+      "prompt": "Fac o piesă pop pentru vară și am nevoie de o strofă, 4 versuri cu rimă AABB și 10 silabe pe vers, despre cum se termină vacanța. Să aibă ritm alert.",
+      "constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "lines": [
+        "Și-ntr-o clipă, ca să-și facă apel,",
+        "Într-o clipă, ca să-și facă apel,",
+        "Într-o clipă, ca să-și facă apel,",
+        "Într-o clipă, ca să-și facă apel,"
+      ],
+      "lyrics_text": "Și-ntr-o clipă, ca să-și facă apel,\nÎntr-o clipă, ca să-și facă apel,\nÎntr-o clipă, ca să-și facă apel,\nÎntr-o clipă, ca să-și facă apel,",
+      "passed": true,
+      "iterations_used": 1,
+      "retrieved_examples": [],
+      "trace": [
+        {
+          "iteration": 1,
+          "thought": "Iterația 1/4: generez strofa inițială folosind 0 exemple RAG.",
+          "raw_generation": "Și-ntr-o clipă, ca să-și facă apel,\nÎntr-o clipă, ca să-și facă apel,\nÎntr-o clipă, ca să-și facă apel,\nÎntr-o clipă, ca să-și facă apel,",
+          "candidate_lines": [
+            "Și-ntr-o clipă, ca să-și facă apel,",
+            "Într-o clipă, ca să-și facă apel,",
+            "Într-o clipă, ca să-și facă apel,",
+            "Într-o clipă, ca să-și facă apel,"
+          ],
+          "syllable_report": {
+            "passed": true,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o clipă, ca să-și facă apel,",
+                "actual_syllables": 10,
+                "target_syllables": 10,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 1,
+                "text": "Într-o clipă, ca să-și facă apel,",
+                "actual_syllables": 10,
+                "target_syllables": 10,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 2,
+                "text": "Într-o clipă, ca să-și facă apel,",
+                "actual_syllables": 10,
+                "target_syllables": 10,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 3,
+                "text": "Într-o clipă, ca să-și facă apel,",
+                "actual_syllables": 10,
+                "target_syllables": 10,
+                "difference": 0,
+                "matched": true
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": true,
+            "scheme": "AABB",
+            "endings": [
+              "e l",
+              "e l",
+              "e l",
+              "e l"
+            ],
+            "failed_pairs": []
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": true,
+          "rhyme_ok": true,
+          "passed": true,
+          "violation_score": 0,
+          "observation": "Toate constrângerile deterministe (număr versuri, silabe și rimă) au fost validate cu succes.",
+          "repeated_previous": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "theme": "ploaie",
+      "prompt": "Rimă îmbrățișată, 4 versuri, 8 silabe. Tema: ploaia.",
+      "constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "lines": [
+        "Și-ntr-o clipă, ca o umbră,",
+        "Ploaia se-ntinde pe pământ,",
+        "Și-ntr-o clipă, ca o umbră,",
+        "Ploaia se-ntinde pe pământ."
+      ],
+      "lyrics_text": "Și-ntr-o clipă, ca o umbră,\nPloaia se-ntinde pe pământ,\nȘi-ntr-o clipă, ca o umbră,\nPloaia se-ntinde pe pământ.",
+      "passed": false,
+      "iterations_used": 4,
+      "retrieved_examples": [],
+      "trace": [
+        {
+          "iteration": 1,
+          "thought": "Iterația 1/4: generez strofa inițială folosind 0 exemple RAG.",
+          "raw_generation": "Și-ntr-o clipă, ca o umbră,\nPloaia se-ntinde pe pământ,\nȘi-ntr-o clipă, ca o umbră,\nPloaia se-ntinde pe pământ.",
+          "candidate_lines": [
+            "Și-ntr-o clipă, ca o umbră,",
+            "Ploaia se-ntinde pe pământ,",
+            "Și-ntr-o clipă, ca o umbră,",
+            "Ploaia se-ntinde pe pământ."
+          ],
+          "syllable_report": {
+            "passed": true,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o clipă, ca o umbră,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 1,
+                "text": "Ploaia se-ntinde pe pământ,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 2,
+                "text": "Și-ntr-o clipă, ca o umbră,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 3,
+                "text": "Ploaia se-ntinde pe pământ.",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABBA",
+            "endings": [
+              "u m b r @",
+              "1 n t",
+              "u m b r @",
+              "1 n t"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 3,
+                "expected_ending": "u m b r @",
+                "actual_ending": "1 n t"
+              },
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 2,
+                "expected_ending": "1 n t",
+                "actual_ending": "u m b r @"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": true,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 4,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Schema de rimă ABBA (eticheta 'A') este încălcată: versul 4 (\"Ploaia se-ntinde pe pământ.\", terminație fonetică [1 n t]) nu rimează cu versul 1 (\"Și-ntr-o clipă, ca o umbră,\", terminație [u m b r @]).\n- Schema de rimă ABBA (eticheta 'B') este încălcată: versul 3 (\"Și-ntr-o clipă, ca o umbră,\", terminație fonetică [u m b r @]) nu rimează cu versul 2 (\"Ploaia se-ntinde pe pământ,\", terminație [1 n t]).",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 2,
+          "thought": "Iterația 2/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și-ntr-o clipă, ca o umbră,\nPloaia se-ntinde pe pământ,\nȘi-ntr-o clipă, ca o umbră,\nPloaia se-ntinde pe pământ.",
+          "candidate_lines": [
+            "Și-ntr-o clipă, ca o umbră,",
+            "Ploaia se-ntinde pe pământ,",
+            "Și-ntr-o clipă, ca o umbră,",
+            "Ploaia se-ntinde pe pământ."
+          ],
+          "syllable_report": {
+            "passed": true,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o clipă, ca o umbră,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 1,
+                "text": "Ploaia se-ntinde pe pământ,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 2,
+                "text": "Și-ntr-o clipă, ca o umbră,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 3,
+                "text": "Ploaia se-ntinde pe pământ.",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABBA",
+            "endings": [
+              "u m b r @",
+              "1 n t",
+              "u m b r @",
+              "1 n t"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 3,
+                "expected_ending": "u m b r @",
+                "actual_ending": "1 n t"
+              },
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 2,
+                "expected_ending": "1 n t",
+                "actual_ending": "u m b r @"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": true,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 4,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Schema de rimă ABBA (eticheta 'A') este încălcată: versul 4 (\"Ploaia se-ntinde pe pământ.\", terminație fonetică [1 n t]) nu rimează cu versul 1 (\"Și-ntr-o clipă, ca o umbră,\", terminație [u m b r @]).\n- Schema de rimă ABBA (eticheta 'B') este încălcată: versul 3 (\"Și-ntr-o clipă, ca o umbră,\", terminație fonetică [u m b r @]) nu rimează cu versul 2 (\"Ploaia se-ntinde pe pământ,\", terminație [1 n t]).",
+          "repeated_previous": true
+        },
+        {
+          "iteration": 3,
+          "thought": "Iterația 3/4: reîncerc rescrierea cu variație crescută după repetiția anterioară.",
+          "raw_generation": "Și-ntr-o clipă, ca o umbră,\nPloaia se-ntinde pe pământ,\nȘi-ntr-o clipă, ca o umbră,\nPloaia se-ntinde pe pământ.",
+          "candidate_lines": [
+            "Și-ntr-o clipă, ca o umbră,",
+            "Ploaia se-ntinde pe pământ,",
+            "Și-ntr-o clipă, ca o umbră,",
+            "Ploaia se-ntinde pe pământ."
+          ],
+          "syllable_report": {
+            "passed": true,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o clipă, ca o umbră,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 1,
+                "text": "Ploaia se-ntinde pe pământ,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 2,
+                "text": "Și-ntr-o clipă, ca o umbră,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 3,
+                "text": "Ploaia se-ntinde pe pământ.",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABBA",
+            "endings": [
+              "u m b r @",
+              "1 n t",
+              "u m b r @",
+              "1 n t"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 3,
+                "expected_ending": "u m b r @",
+                "actual_ending": "1 n t"
+              },
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 2,
+                "expected_ending": "1 n t",
+                "actual_ending": "u m b r @"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": true,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 4,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Schema de rimă ABBA (eticheta 'A') este încălcată: versul 4 (\"Ploaia se-ntinde pe pământ.\", terminație fonetică [1 n t]) nu rimează cu versul 1 (\"Și-ntr-o clipă, ca o umbră,\", terminație [u m b r @]).\n- Schema de rimă ABBA (eticheta 'B') este încălcată: versul 3 (\"Și-ntr-o clipă, ca o umbră,\", terminație fonetică [u m b r @]) nu rimează cu versul 2 (\"Ploaia se-ntinde pe pământ,\", terminație [1 n t]).",
+          "repeated_previous": true
+        },
+        {
+          "iteration": 4,
+          "thought": "Iterația 4/4: reîncerc rescrierea cu variație crescută după repetiția anterioară.",
+          "raw_generation": "Și-ntr-o clipă, ca o umbră,\nPloaia se-ntinde pe pământ,\nȘi-ntr-o clipă, ca o umbră,\nPloaia se-ntinde pe mal.",
+          "candidate_lines": [
+            "Și-ntr-o clipă, ca o umbră,",
+            "Ploaia se-ntinde pe pământ,",
+            "Și-ntr-o clipă, ca o umbră,",
+            "Ploaia se-ntinde pe mal."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o clipă, ca o umbră,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 1,
+                "text": "Ploaia se-ntinde pe pământ,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 2,
+                "text": "Și-ntr-o clipă, ca o umbră,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 3,
+                "text": "Ploaia se-ntinde pe mal.",
+                "actual_syllables": 7,
+                "target_syllables": 8,
+                "difference": -1,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABBA",
+            "endings": [
+              "u m b r @",
+              "1 n t",
+              "u m b r @",
+              "a l"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 3,
+                "expected_ending": "u m b r @",
+                "actual_ending": "a l"
+              },
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 2,
+                "expected_ending": "1 n t",
+                "actual_ending": "u m b r @"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 5,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 4 (\"Ploaia se-ntinde pe mal.\") are 7 silabe în loc de 8 (cu 1 silabe în minus).\n- Schema de rimă ABBA (eticheta 'A') este încălcată: versul 4 (\"Ploaia se-ntinde pe mal.\", terminație fonetică [a l]) nu rimează cu versul 1 (\"Și-ntr-o clipă, ca o umbră,\", terminație [u m b r @]).\n- Schema de rimă ABBA (eticheta 'B') este încălcată: versul 3 (\"Și-ntr-o clipă, ca o umbră,\", terminație fonetică [u m b r @]) nu rimează cu versul 2 (\"Ploaia se-ntinde pe pământ,\", terminație [1 n t]).",
+          "repeated_previous": false
+        }
+      ]
+    }
+  ]
+}
