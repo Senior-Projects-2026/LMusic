@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts.experiment3_errors import error_rows, example_blocks, print_errors  # noqa: E402
 from scripts.experiment3_metrics import (  # noqa: E402
     percent,
     score_stanza,
@@ -341,6 +342,11 @@ def main():
         action="store_true",
         help="Check inputs without scoring or loading RoLEX.",
     )
+    parser.add_argument(
+        "--examples",
+        action="store_true",
+        help="Also show the selected before/after and failure cases.",
+    )
     args = parser.parse_args()
     try:
         runs = load_experiment(allow_partial=args.allow_partial)
@@ -361,6 +367,10 @@ def main():
             rows = list(metric_rows(runs))
             print_metrics(rows)
             print_loop_metrics(list(loop_rows(runs, rows)))
+            print_errors(list(error_rows(runs)))
+            if args.examples:
+                for block in example_blocks(runs):
+                    print("\n" + block)
         except ValueError as exc:
             parser.error(str(exc))
 

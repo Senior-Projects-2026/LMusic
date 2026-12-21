@@ -76,17 +76,20 @@ class Stanza:
         return False not in (self.line_ok, self.syllables_ok(tolerance), self.rhyme_ok)
 
 
+def extract_lines(raw: str, constraints: dict, step: dict | None):
+    if step is not None:
+        return step["candidate_lines"]
+    from src.agent.react_agent import clean_lyric_lines
+
+    n = constraints.get("lines") or len(constraints.get("rhyme_scheme", "")) or None
+    return clean_lyric_lines(raw, max_lines=n)
+
+
 def score_stanza(raw: str, constraints: dict, step: dict | None = None) -> Stanza:
     scheme = constraints.get("rhyme_scheme", "")
     target = constraints.get("syllables_per_line")
     n = constraints.get("lines") or len(scheme) or None
-    if step is None:
-        # Use the same extraction and length cap as ReAct for zero-shot outputs.
-        from src.agent.react_agent import clean_lyric_lines
-
-        lines = clean_lyric_lines(raw, max_lines=n)
-    else:
-        lines = step["candidate_lines"]
+    lines = extract_lines(raw, constraints, step)
 
     errors = None
     if target is not None:
