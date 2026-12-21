@@ -1,12 +1,18 @@
-"""Load and validate the six Experiment 3 runs without invoking a model."""
+"""Validate and score Experiment 3 runs without invoking a model."""
 
 import argparse
 import json
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.experiment3_metrics import score_stanza, summarize  # noqa: E402
+
 MODEL = "unsloth/Llama-3.2-3B-Instruct"
 ADAPTER = "llama-3.2-3b-lyrics-qlora"
 FILES = {
@@ -204,12 +210,58 @@ def load_experiment(root: Path = ROOT, *, allow_partial: bool = False):
     return runs
 
 
+def metric_rows(runs: dict[str, list[Sample]]):
+    """Zero-shot runs have one result shared by both comparison points."""
+    for config, samples in runs.items():
+        stages = ("first", "final") if samples[0].trace else ("single",)
+        for stage in stages:
+            scores = []
+            for sample in samples:
+                first = stage == "first"
+                scores.append(
+                    score_stanza(
+                        sample.first_raw if first else sample.final_raw,
+                        sample.golden["expected_constraints"],
+                        sample.trace[0] if first else sample.final_step,
+                    )
+                )
+            for tolerance in (0, 1):
+                yield {
+                    "config": config,
+                    "stage": stage,
+                    "tolerance": tolerance,
+                    **summarize(scores, tolerance),
+                }
+
+
+def print_metrics(rows):
+    print("\nPercentages except MAE (syllables). Single = first and final.")
+    print(
+        "Run Stage  Tol    Full   Constr  Lines   Syl/L   Syl/S     MAE"
+        "   Rhy/P   Rhy/S   Clean"
+    )
+    for row in rows:
+        values = [v for k, v in row.items() if k.endswith(("_pct", "_mae"))]
+        cells = "".join(f"{v:8.2f}" if v is not None else "     N/A" for v in values)
+        print(f"{row['config']:<4}{row['stage']:<7}{row['tolerance']:>3}{cells}")
+    print(
+        "Constr = Full on constrained prompts only. L = line, S = stanza,"
+        " P = evaluated pair."
+    )
+    print("Line count uses extracted lines capped at the target. Clean uses raw text.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--allow-partial",
         action="store_true",
         help="Skip missing run files, keeping all other checks.",
+    )
+    parser.add_argument(
+        "--validate-only",
+        action="store_true",
+        help="Check inputs without scoring or loading RoLEX.",
     )
     args = parser.parse_args()
     try:
@@ -226,6 +278,11 @@ def main():
             f"{sum(len(s.trace) for s in samples)} agent iterations"
         )
     print(f"Validated {sum(map(len, runs.values()))} responses.")
+    if not args.validate_only:
+        try:
+            print_metrics(list(metric_rows(runs)))
+        except ValueError as exc:
+            parser.error(str(exc))
 
 
 if __name__ == "__main__":
