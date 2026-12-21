@@ -122,6 +122,30 @@ def percent(values):
     return 100 * sum(applicable) / len(applicable) if applicable else None
 
 
+def violation_score(step: dict, tolerance: int) -> int:
+    """Re-score a saved tol=0 step without changing the agent's selection."""
+    report = step.get("syllable_report") or {}
+    # The agent adds the full absolute error only for out-of-tolerance lines.
+    waived = sum(
+        abs(line["difference"])
+        for line in report.get("lines", [])
+        if abs(line["difference"]) <= tolerance
+    )
+    return step["violation_score"] - waived
+
+
+def sentiment_alignment(steps):
+    """Without a target, the tool's default aligned=True is uninformative."""
+    labels = []
+    for step in steps:
+        report = step.get("sentiment_report") or {}
+        if (report.get("target_mood") or "").strip() and isinstance(
+            report.get("aligned"), bool
+        ):
+            labels.append(report["aligned"])
+    return percent(labels), len(labels)
+
+
 def summarize(stanzas: list[Stanza], tolerance: int) -> dict:
     """Pool lines/pairs across prompts. Skip missing targets, not failures."""
     errors = [e for s in stanzas for e in (s.errors or [])]

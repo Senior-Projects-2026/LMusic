@@ -5,13 +5,20 @@ import json
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+from statistics import mean
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.experiment3_metrics import score_stanza, summarize  # noqa: E402
+from scripts.experiment3_metrics import (  # noqa: E402
+    percent,
+    score_stanza,
+    sentiment_alignment,
+    summarize,
+    violation_score,
+)
 
 MODEL = "unsloth/Llama-3.2-3B-Instruct"
 ADAPTER = "llama-3.2-3b-lyrics-qlora"
@@ -234,6 +241,77 @@ def metric_rows(runs: dict[str, list[Sample]]):
                 }
 
 
+def loop_rows(runs: dict[str, list[Sample]], rows: list[Record]):
+    """Compare the first attempt to the returned stanza, not the last retry."""
+    rates = {
+        (r["config"], r["stage"], r["tolerance"]): r["full_pass_pct"] for r in rows
+    }
+    for config, samples in runs.items():
+        if not samples[0].trace:
+            continue
+        first = [s.trace[0] for s in samples]
+        final = [s.final_step for s in samples]
+        # Repetition describes the recorded trajectory, fixed at tol=0.
+        repeated = percent(
+            any(t["repeated_previous"] for t in s.trace[1:]) for s in samples
+        )
+        stuck = percent(
+            len(s.trace) > 1
+            and s.trace[-1]["repeated_previous"]
+            and not s.trace[-1]["passed"]
+            for s in samples
+        )
+        initial_mood, initial_n = sentiment_alignment(first)
+        final_mood, final_n = sentiment_alignment(final)
+        for tol in (0, 1):
+            before = [violation_score(t, tol) for t in first]
+            after = [violation_score(t, tol) for t in final]
+            initial_rate = rates[config, "first", tol]
+            final_rate = rates[config, "final", tol]
+            yield {
+                "config": config,
+                "tolerance": tol,
+                "avg_iterations": mean(len(s.trace) for s in samples),
+                "first_pass_pct": initial_rate,
+                "post_react_pass_pct": final_rate,
+                "pass_gain_pp": final_rate - initial_rate,
+                "first_violation_score": mean(before),
+                "final_violation_score": mean(after),
+                "improved_pct": percent(b < a for a, b in zip(before, after)),
+                "repeat_pct": repeated,
+                "stuck_pct": stuck,
+                "first_sentiment_pct": initial_mood,
+                "first_sentiment_n": initial_n,
+                "final_sentiment_pct": final_mood,
+                "final_sentiment_n": final_n,
+            }
+
+
+def print_loop_metrics(rows):
+    if not rows:
+        return
+    print("\nReAct/MCP on saved runs. Tol=1 re-scores the same outputs.")
+    print("Run Tol  Iters  Gain(pp)  Score1  Final  Improved%  Repeat%  Stuck%")
+    for r in rows:
+        print(
+            f"{r['config']:<4}{r['tolerance']:>3}{r['avg_iterations']:7.2f}"
+            f"{r['pass_gain_pp']:+10.2f}{r['first_violation_score']:8.2f}"
+            f"{r['final_violation_score']:7.2f}{r['improved_pct']:11.2f}"
+            f"{r['repeat_pct']:9.2f}{r['stuck_pct']:8.2f}"
+        )
+    print("Improved = lower violation score. Repeat = any consecutive repeat.")
+    print("Stuck = last attempt repeated the previous stanza and failed at tol=0.")
+    print("\nAdvisory sentiment alignment (first -> final, n = targeted prompts)")
+    for row in rows:
+        if row["tolerance"] == 0:
+            values = []
+            for stage in ("first", "final"):
+                pct = row[f"{stage}_sentiment_pct"]
+                label = "N/A" if pct is None else f"{pct:.2f}%"
+                values.append(f"{label} (n={row[f'{stage}_sentiment_n']})")
+            print(row["config"], " -> ".join(values))
+
+
 def print_metrics(rows):
     print("\nPercentages except MAE (syllables). Single = first and final.")
     print(
@@ -280,7 +358,9 @@ def main():
     print(f"Validated {sum(map(len, runs.values()))} responses.")
     if not args.validate_only:
         try:
-            print_metrics(list(metric_rows(runs)))
+            rows = list(metric_rows(runs))
+            print_metrics(rows)
+            print_loop_metrics(list(loop_rows(runs, rows)))
         except ValueError as exc:
             parser.error(str(exc))
 
