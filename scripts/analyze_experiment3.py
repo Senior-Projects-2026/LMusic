@@ -347,7 +347,14 @@ def main():
         action="store_true",
         help="Also show the selected before/after and failure cases.",
     )
+    parser.add_argument(
+        "--report",
+        action="store_true",
+        help="Write the complete CSV, Markdown and PNG reports.",
+    )
     args = parser.parse_args()
+    if args.report and (args.validate_only or args.allow_partial):
+        parser.error("--report requires a full scoring run")
     try:
         runs = load_experiment(allow_partial=args.allow_partial)
     except (ValueError, OSError) as exc:
@@ -366,12 +373,19 @@ def main():
         try:
             rows = list(metric_rows(runs))
             print_metrics(rows)
-            print_loop_metrics(list(loop_rows(runs, rows)))
-            print_errors(list(error_rows(runs)))
+            loops = list(loop_rows(runs, rows))
+            errors = list(error_rows(runs))
+            print_loop_metrics(loops)
+            print_errors(errors)
+            if args.report:
+                from scripts.experiment3_report import write_report
+
+                write_report(ROOT / "results", runs, rows, loops, errors)
+                print("Report written to results/experiment3_summary.md")
             if args.examples:
                 for block in example_blocks(runs):
                     print("\n" + block)
-        except ValueError as exc:
+        except (ValueError, OSError, ImportError) as exc:
             parser.error(str(exc))
 
 

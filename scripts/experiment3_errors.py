@@ -75,6 +75,9 @@ def error_rows(runs):
                     step["rhyme_report"] if step else rhymes.check_rhyme(lines, scheme)
                 )
                 counts.update(classify_report(lines, report, lexicon))
+                counts["matched"] += (
+                    len(scheme) - len(set(scheme)) - len(report["failed_pairs"])
+                )
             yield config, stage, counts
 
 
@@ -179,8 +182,6 @@ def example_blocks(runs):
                 f"{label} (iteration {step['iteration']}, "
                 f"penalty {step['violation_score']})"
             )
-            parts.append(
-                "\n".join("> " + line + "  " for line in step["candidate_lines"])
-            )
+            parts.append("> " + "<br>\n> ".join(step["candidate_lines"]))
         parts.append(note)
         yield "\n\n".join(parts)
