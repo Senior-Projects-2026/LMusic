@@ -1,0 +1,1034 @@
+{
+  "summary": {
+    "backend": "hf_local",
+    "model_name": "unsloth/Llama-3.2-3B-Instruct",
+    "adapter_path": "adapters/llama-3.2-3b-lyrics-qlora",
+    "load_in_4bit": true,
+    "temperature": 0.0,
+    "max_new_tokens": 300,
+    "use_system_prompt": false,
+    "rag_enabled": false,
+    "rag_strategy": null,
+    "rag_chunk_size": null,
+    "rag_top_k": null,
+    "rag_cache": null,
+    "max_iterations": 4,
+    "syllable_tolerance": 0,
+    "total_prompts": 3,
+    "first_pass_pct": 0.0,
+    "post_react_pass_pct": 0.0,
+    "avg_iterations": 4.0
+  },
+  "results": [
+    {
+      "id": 1,
+      "theme": "dragoste tristă",
+      "prompt": "4 versuri, rimă încrucișată, 8 silabe: un refren trist despre o dragoste care s-a terminat. Mă ajuți?",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "lines": [
+        "Și-ntr-o zi, când mă duc la munte,",
+        "Mă-ntorc și văd cum te-ai dus",
+        "Pe-o cărare, pe-un loc de punte,",
+        "Unde-ntr-o clipă am fost dus."
+      ],
+      "lyrics_text": "Și-ntr-o zi, când mă duc la munte,\nMă-ntorc și văd cum te-ai dus\nPe-o cărare, pe-un loc de punte,\nUnde-ntr-o clipă am fost dus.",
+      "passed": false,
+      "iterations_used": 4,
+      "retrieved_examples": [],
+      "trace": [
+        {
+          "iteration": 1,
+          "thought": "Iterația 1/4: generez strofa inițială folosind 0 exemple RAG.",
+          "raw_generation": "Și-ntr-o zi, când mă duc la munte,\nMă-ntorc și văd cum te-ai dus\nPe-o cărare, pe-un loc de punte,\nUnde-ntr-o clipă am fost dus.",
+          "candidate_lines": [
+            "Și-ntr-o zi, când mă duc la munte,",
+            "Mă-ntorc și văd cum te-ai dus",
+            "Pe-o cărare, pe-un loc de punte,",
+            "Unde-ntr-o clipă am fost dus."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o zi, când mă duc la munte,",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Mă-ntorc și văd cum te-ai dus",
+                "actual_syllables": 7,
+                "target_syllables": 8,
+                "difference": -1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Pe-o cărare, pe-un loc de punte,",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Unde-ntr-o clipă am fost dus.",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": true,
+            "scheme": "ABAB",
+            "endings": [
+              "u n t e",
+              "u s",
+              "u n t e",
+              "u s"
+            ],
+            "failed_pairs": []
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": true,
+          "passed": false,
+          "violation_score": 4,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o zi, când mă duc la munte,\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 2 (\"Mă-ntorc și văd cum te-ai dus\") are 7 silabe în loc de 8 (cu 1 silabe în minus).\n- Versul 3 (\"Pe-o cărare, pe-un loc de punte,\") are 10 silabe în loc de 8 (cu 2 silabe în plus).",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 2,
+          "thought": "Iterația 2/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și-ntr-o zi, când mă duc la munte,\nMă-ntorc și văd cum te-ai dus\nPe-o cărare, pe-un loc de punte,\nUnde-ntr-o clipă am fost dus.",
+          "candidate_lines": [
+            "Și-ntr-o zi, când mă duc la munte,",
+            "Mă-ntorc și văd cum te-ai dus",
+            "Pe-o cărare, pe-un loc de punte,",
+            "Unde-ntr-o clipă am fost dus."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o zi, când mă duc la munte,",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Mă-ntorc și văd cum te-ai dus",
+                "actual_syllables": 7,
+                "target_syllables": 8,
+                "difference": -1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Pe-o cărare, pe-un loc de punte,",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Unde-ntr-o clipă am fost dus.",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": true,
+            "scheme": "ABAB",
+            "endings": [
+              "u n t e",
+              "u s",
+              "u n t e",
+              "u s"
+            ],
+            "failed_pairs": []
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": true,
+          "passed": false,
+          "violation_score": 4,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o zi, când mă duc la munte,\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 2 (\"Mă-ntorc și văd cum te-ai dus\") are 7 silabe în loc de 8 (cu 1 silabe în minus).\n- Versul 3 (\"Pe-o cărare, pe-un loc de punte,\") are 10 silabe în loc de 8 (cu 2 silabe în plus).",
+          "repeated_previous": true
+        },
+        {
+          "iteration": 3,
+          "thought": "Iterația 3/4: reîncerc rescrierea cu variație crescută după repetiția anterioară.",
+          "raw_generation": "Și-ntr-o zi, când mă duc la munte,\nMă-ntorc și văd cum te-ai dus\nPe-o cărare, pe-un loc de punte,\nUnde-am fost și tu, și-ntr-un loc.",
+          "candidate_lines": [
+            "Și-ntr-o zi, când mă duc la munte,",
+            "Mă-ntorc și văd cum te-ai dus",
+            "Pe-o cărare, pe-un loc de punte,",
+            "Unde-am fost și tu, și-ntr-un loc."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o zi, când mă duc la munte,",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Mă-ntorc și văd cum te-ai dus",
+                "actual_syllables": 7,
+                "target_syllables": 8,
+                "difference": -1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Pe-o cărare, pe-un loc de punte,",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Unde-am fost și tu, și-ntr-un loc.",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABAB",
+            "endings": [
+              "u n t e",
+              "u s",
+              "u n t e",
+              "o k"
+            ],
+            "failed_pairs": [
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 3,
+                "expected_ending": "u s",
+                "actual_ending": "o k"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 6,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o zi, când mă duc la munte,\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 2 (\"Mă-ntorc și văd cum te-ai dus\") are 7 silabe în loc de 8 (cu 1 silabe în minus).\n- Versul 3 (\"Pe-o cărare, pe-un loc de punte,\") are 10 silabe în loc de 8 (cu 2 silabe în plus).\n- Schema de rimă ABAB (eticheta 'B') este încălcată: versul 4 (\"Unde-am fost și tu, și-ntr-un loc.\", terminație fonetică [o k]) nu rimează cu versul 2 (\"Mă-ntorc și văd cum te-ai dus\", terminație [u s]).",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 4,
+          "thought": "Iterația 4/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și-ntr-o zi, când mă duc la munte,\nMă-ntorc și văd cum te-ai dus\nPe-o cărare, pe-un loc de punte,\nUnde-am fost și tu, și-ntr-un sus.",
+          "candidate_lines": [
+            "Și-ntr-o zi, când mă duc la munte,",
+            "Mă-ntorc și văd cum te-ai dus",
+            "Pe-o cărare, pe-un loc de punte,",
+            "Unde-am fost și tu, și-ntr-un sus."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o zi, când mă duc la munte,",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Mă-ntorc și văd cum te-ai dus",
+                "actual_syllables": 7,
+                "target_syllables": 8,
+                "difference": -1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Pe-o cărare, pe-un loc de punte,",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Unde-am fost și tu, și-ntr-un sus.",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": true,
+            "scheme": "ABAB",
+            "endings": [
+              "u n t e",
+              "u s",
+              "u n t e",
+              "u s"
+            ],
+            "failed_pairs": []
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "energic",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": true,
+          "passed": false,
+          "violation_score": 4,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o zi, când mă duc la munte,\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 2 (\"Mă-ntorc și văd cum te-ai dus\") are 7 silabe în loc de 8 (cu 1 silabe în minus).\n- Versul 3 (\"Pe-o cărare, pe-un loc de punte,\") are 10 silabe în loc de 8 (cu 2 silabe în plus).",
+          "repeated_previous": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "theme": "sfârșit de vară",
+      "prompt": "Fac o piesă pop pentru vară și am nevoie de o strofă, 4 versuri cu rimă AABB și 10 silabe pe vers, despre cum se termină vacanța. Să aibă ritm alert.",
+      "constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "lines": [
+        "Și-ntr-o dimineață, când soarele stă",
+        "Pe ceruri, când mări și munți se-ntrec,",
+        "Într-o dimineață, când soarele stă",
+        "Pe ceruri, când mări și munți se-ntrec..."
+      ],
+      "lyrics_text": "Și-ntr-o dimineață, când soarele stă\nPe ceruri, când mări și munți se-ntrec,\nÎntr-o dimineață, când soarele stă\nPe ceruri, când mări și munți se-ntrec...",
+      "passed": false,
+      "iterations_used": 4,
+      "retrieved_examples": [],
+      "trace": [
+        {
+          "iteration": 1,
+          "thought": "Iterația 1/4: generez strofa inițială folosind 0 exemple RAG.",
+          "raw_generation": "Și-ntr-o dimineață, când se-ntunecă,\nÎntr-o dimineață, când se-ntunecă,\nÎntr-o dimineață, când se-ntunecă,\nÎntr-o dimineață, când se-ntunecă,",
+          "candidate_lines": [
+            "Și-ntr-o dimineață, când se-ntunecă,",
+            "Într-o dimineață, când se-ntunecă,",
+            "Într-o dimineață, când se-ntunecă,",
+            "Într-o dimineață, când se-ntunecă,"
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o dimineață, când se-ntunecă,",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Într-o dimineață, când se-ntunecă,",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Într-o dimineață, când se-ntunecă,",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Într-o dimineață, când se-ntunecă,",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "AABB",
+            "endings": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 1,
+                "expected_ending": "",
+                "actual_ending": ""
+              },
+              {
+                "label": "B",
+                "expected_line": 2,
+                "actual_line": 3,
+                "expected_ending": "",
+                "actual_ending": ""
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 12,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o dimineață, când se-ntunecă,\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 2 (\"Într-o dimineață, când se-ntunecă,\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 3 (\"Într-o dimineață, când se-ntunecă,\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 4 (\"Într-o dimineață, când se-ntunecă,\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 1 se termină cu cuvântul 'se-ntunecă', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.\n- Versul 2 se termină cu cuvântul 'se-ntunecă', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.\n- Versul 3 se termină cu cuvântul 'se-ntunecă', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.\n- Versul 4 se termină cu cuvântul 'se-ntunecă', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 2,
+          "thought": "Iterația 2/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și-ntr-o dimineață, când se-ntunecă\nȘi-ntr-o dimineață, când se-ntunecă,\nÎntr-o dimineață, când se-ntunecă,\nÎntr-o dimineață, când se-ntunecă,",
+          "candidate_lines": [
+            "Și-ntr-o dimineață, când se-ntunecă",
+            "Și-ntr-o dimineață, când se-ntunecă,",
+            "Într-o dimineață, când se-ntunecă,",
+            "Într-o dimineață, când se-ntunecă,"
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o dimineață, când se-ntunecă",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Și-ntr-o dimineață, când se-ntunecă,",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Într-o dimineață, când se-ntunecă,",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Într-o dimineață, când se-ntunecă,",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "AABB",
+            "endings": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 1,
+                "expected_ending": "",
+                "actual_ending": ""
+              },
+              {
+                "label": "B",
+                "expected_line": 2,
+                "actual_line": 3,
+                "expected_ending": "",
+                "actual_ending": ""
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 12,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o dimineață, când se-ntunecă\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 2 (\"Și-ntr-o dimineață, când se-ntunecă,\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 3 (\"Într-o dimineață, când se-ntunecă,\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 4 (\"Într-o dimineață, când se-ntunecă,\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 1 se termină cu cuvântul 'se-ntunecă', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.\n- Versul 2 se termină cu cuvântul 'se-ntunecă', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.\n- Versul 3 se termină cu cuvântul 'se-ntunecă', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.\n- Versul 4 se termină cu cuvântul 'se-ntunecă', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 3,
+          "thought": "Iterația 3/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și-ntr-o dimineață, când se-ntunecă\nȘi-ntr-o dimineață, când se-ntunecă,\nÎntr-o dimineață, când se-ntunecă,\nÎntr-o dimineață, când se-ntunecă,",
+          "candidate_lines": [
+            "Și-ntr-o dimineață, când se-ntunecă",
+            "Și-ntr-o dimineață, când se-ntunecă,",
+            "Într-o dimineață, când se-ntunecă,",
+            "Într-o dimineață, când se-ntunecă,"
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o dimineață, când se-ntunecă",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Și-ntr-o dimineață, când se-ntunecă,",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Într-o dimineață, când se-ntunecă,",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Într-o dimineață, când se-ntunecă,",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "AABB",
+            "endings": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 1,
+                "expected_ending": "",
+                "actual_ending": ""
+              },
+              {
+                "label": "B",
+                "expected_line": 2,
+                "actual_line": 3,
+                "expected_ending": "",
+                "actual_ending": ""
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 12,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o dimineață, când se-ntunecă\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 2 (\"Și-ntr-o dimineață, când se-ntunecă,\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 3 (\"Într-o dimineață, când se-ntunecă,\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 4 (\"Într-o dimineață, când se-ntunecă,\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 1 se termină cu cuvântul 'se-ntunecă', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.\n- Versul 2 se termină cu cuvântul 'se-ntunecă', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.\n- Versul 3 se termină cu cuvântul 'se-ntunecă', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.\n- Versul 4 se termină cu cuvântul 'se-ntunecă', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.",
+          "repeated_previous": true
+        },
+        {
+          "iteration": 4,
+          "thought": "Iterația 4/4: reîncerc rescrierea cu variație crescută după repetiția anterioară.",
+          "raw_generation": "Și-ntr-o dimineață, când soarele stă\nPe ceruri, când mări și munți se-ntrec,\nÎntr-o dimineață, când soarele stă\nPe ceruri, când mări și munți se-ntrec...",
+          "candidate_lines": [
+            "Și-ntr-o dimineață, când soarele stă",
+            "Pe ceruri, când mări și munți se-ntrec,",
+            "Într-o dimineață, când soarele stă",
+            "Pe ceruri, când mări și munți se-ntrec..."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o dimineață, când soarele stă",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Pe ceruri, când mări și munți se-ntrec,",
+                "actual_syllables": 9,
+                "target_syllables": 10,
+                "difference": -1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Într-o dimineață, când soarele stă",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Pe ceruri, când mări și munți se-ntrec...",
+                "actual_syllables": 9,
+                "target_syllables": 10,
+                "difference": -1,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "AABB",
+            "endings": [
+              "@",
+              "",
+              "@",
+              ""
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 1,
+                "expected_ending": "@",
+                "actual_ending": ""
+              },
+              {
+                "label": "B",
+                "expected_line": 2,
+                "actual_line": 3,
+                "expected_ending": "@",
+                "actual_ending": ""
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 8,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o dimineață, când soarele stă\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 2 (\"Pe ceruri, când mări și munți se-ntrec,\") are 9 silabe în loc de 10 (cu 1 silabe în minus).\n- Versul 3 (\"Într-o dimineață, când soarele stă\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 4 (\"Pe ceruri, când mări și munți se-ntrec...\") are 9 silabe în loc de 10 (cu 1 silabe în minus).\n- Versul 2 se termină cu cuvântul 'se-ntrec', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.\n- Versul 4 se termină cu cuvântul 'se-ntrec', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.",
+          "repeated_previous": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "theme": "ploaie",
+      "prompt": "Rimă îmbrățișată, 4 versuri, 8 silabe. Tema: ploaia.",
+      "constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "lines": [
+        "Și-ntr-o clipă, ca să mă scutur",
+        "De-o măcară de păduri, să mă scutur,",
+        "Mă uit în jos și văd că mă scutur",
+        "De-o măcară de păduri, să mă scutur."
+      ],
+      "lyrics_text": "Și-ntr-o clipă, ca să mă scutur\nDe-o măcară de păduri, să mă scutur,\nMă uit în jos și văd că mă scutur\nDe-o măcară de păduri, să mă scutur.",
+      "passed": false,
+      "iterations_used": 4,
+      "retrieved_examples": [],
+      "trace": [
+        {
+          "iteration": 1,
+          "thought": "Iterația 1/4: generez strofa inițială folosind 0 exemple RAG.",
+          "raw_generation": "Și-ntr-o clipă, ca să mă scutur\nDe-o măcară de păduri, să mă scutur,\nMă uit în jos și văd că mă scutur\nDe-o măcară de păduri, să mă scutur.",
+          "candidate_lines": [
+            "Și-ntr-o clipă, ca să mă scutur",
+            "De-o măcară de păduri, să mă scutur,",
+            "Mă uit în jos și văd că mă scutur",
+            "De-o măcară de păduri, să mă scutur."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o clipă, ca să mă scutur",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "De-o măcară de păduri, să mă scutur,",
+                "actual_syllables": 12,
+                "target_syllables": 8,
+                "difference": 4,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Mă uit în jos și văd că mă scutur",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "De-o măcară de păduri, să mă scutur.",
+                "actual_syllables": 12,
+                "target_syllables": 8,
+                "difference": 4,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": true,
+            "scheme": "ABBA",
+            "endings": [
+              "u t u r",
+              "u t u r",
+              "u t u r",
+              "u t u r"
+            ],
+            "failed_pairs": []
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": true,
+          "passed": false,
+          "violation_score": 11,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o clipă, ca să mă scutur\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 2 (\"De-o măcară de păduri, să mă scutur,\") are 12 silabe în loc de 8 (cu 4 silabe în plus).\n- Versul 3 (\"Mă uit în jos și văd că mă scutur\") are 10 silabe în loc de 8 (cu 2 silabe în plus).\n- Versul 4 (\"De-o măcară de păduri, să mă scutur.\") are 12 silabe în loc de 8 (cu 4 silabe în plus).",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 2,
+          "thought": "Iterația 2/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și-ntr-o clipă, ca să mă scutur\nDe-o măcară de păduri, să mă scutur,\nMă uit în jos și văd că mă scutur\nDe-o măcară de păduri, să mă scutur.",
+          "candidate_lines": [
+            "Și-ntr-o clipă, ca să mă scutur",
+            "De-o măcară de păduri, să mă scutur,",
+            "Mă uit în jos și văd că mă scutur",
+            "De-o măcară de păduri, să mă scutur."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o clipă, ca să mă scutur",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "De-o măcară de păduri, să mă scutur,",
+                "actual_syllables": 12,
+                "target_syllables": 8,
+                "difference": 4,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Mă uit în jos și văd că mă scutur",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "De-o măcară de păduri, să mă scutur.",
+                "actual_syllables": 12,
+                "target_syllables": 8,
+                "difference": 4,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": true,
+            "scheme": "ABBA",
+            "endings": [
+              "u t u r",
+              "u t u r",
+              "u t u r",
+              "u t u r"
+            ],
+            "failed_pairs": []
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": true,
+          "passed": false,
+          "violation_score": 11,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o clipă, ca să mă scutur\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 2 (\"De-o măcară de păduri, să mă scutur,\") are 12 silabe în loc de 8 (cu 4 silabe în plus).\n- Versul 3 (\"Mă uit în jos și văd că mă scutur\") are 10 silabe în loc de 8 (cu 2 silabe în plus).\n- Versul 4 (\"De-o măcară de păduri, să mă scutur.\") are 12 silabe în loc de 8 (cu 4 silabe în plus).",
+          "repeated_previous": true
+        },
+        {
+          "iteration": 3,
+          "thought": "Iterația 3/4: reîncerc rescrierea cu variație crescută după repetiția anterioară.",
+          "raw_generation": "Și-ntr-o clipă, ca să mă scutur\nDe-o măcară de păduri, să mă scutur,\nMă uit în jos și văd că mă scutur\nDe-o măcară de păduri, să mă scutur.",
+          "candidate_lines": [
+            "Și-ntr-o clipă, ca să mă scutur",
+            "De-o măcară de păduri, să mă scutur,",
+            "Mă uit în jos și văd că mă scutur",
+            "De-o măcară de păduri, să mă scutur."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o clipă, ca să mă scutur",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "De-o măcară de păduri, să mă scutur,",
+                "actual_syllables": 12,
+                "target_syllables": 8,
+                "difference": 4,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Mă uit în jos și văd că mă scutur",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "De-o măcară de păduri, să mă scutur.",
+                "actual_syllables": 12,
+                "target_syllables": 8,
+                "difference": 4,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": true,
+            "scheme": "ABBA",
+            "endings": [
+              "u t u r",
+              "u t u r",
+              "u t u r",
+              "u t u r"
+            ],
+            "failed_pairs": []
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": true,
+          "passed": false,
+          "violation_score": 11,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o clipă, ca să mă scutur\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 2 (\"De-o măcară de păduri, să mă scutur,\") are 12 silabe în loc de 8 (cu 4 silabe în plus).\n- Versul 3 (\"Mă uit în jos și văd că mă scutur\") are 10 silabe în loc de 8 (cu 2 silabe în plus).\n- Versul 4 (\"De-o măcară de păduri, să mă scutur.\") are 12 silabe în loc de 8 (cu 4 silabe în plus).",
+          "repeated_previous": true
+        },
+        {
+          "iteration": 4,
+          "thought": "Iterația 4/4: reîncerc rescrierea cu variație crescută după repetiția anterioară.",
+          "raw_generation": "Și-ntr-o clipă, ca să mă scutur\nDe-o măcară de păduri, să mă scutur,\nMă uit în jos și văd că mă scutur\nDe-o măcară de păduri, să mă scutur.",
+          "candidate_lines": [
+            "Și-ntr-o clipă, ca să mă scutur",
+            "De-o măcară de păduri, să mă scutur,",
+            "Mă uit în jos și văd că mă scutur",
+            "De-o măcară de păduri, să mă scutur."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o clipă, ca să mă scutur",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "De-o măcară de păduri, să mă scutur,",
+                "actual_syllables": 12,
+                "target_syllables": 8,
+                "difference": 4,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Mă uit în jos și văd că mă scutur",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "De-o măcară de păduri, să mă scutur.",
+                "actual_syllables": 12,
+                "target_syllables": 8,
+                "difference": 4,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": true,
+            "scheme": "ABBA",
+            "endings": [
+              "u t u r",
+              "u t u r",
+              "u t u r",
+              "u t u r"
+            ],
+            "failed_pairs": []
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": true,
+          "passed": false,
+          "violation_score": 11,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și-ntr-o clipă, ca să mă scutur\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 2 (\"De-o măcară de păduri, să mă scutur,\") are 12 silabe în loc de 8 (cu 4 silabe în plus).\n- Versul 3 (\"Mă uit în jos și văd că mă scutur\") are 10 silabe în loc de 8 (cu 2 silabe în plus).\n- Versul 4 (\"De-o măcară de păduri, să mă scutur.\") are 12 silabe în loc de 8 (cu 4 silabe în plus).",
+          "repeated_previous": true
+        }
+      ]
+    }
+  ]
+}
