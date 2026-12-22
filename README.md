@@ -75,3 +75,9 @@ Run the unit tests (no external lexicon required):
 ```powershell
 python -m pytest tests/test_rhymes.py -v
 ```
+
+## Experiment 3 · Milestone 3
+
+See how fine-tuning, retrieval and self-correction affected rhyme and syllable accuracy
+in the [ablation study](docs/experiment3_ablation.md). The [full report](results/experiment3_summary.md)
+includes charts and before-and-after examples.

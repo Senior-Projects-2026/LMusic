@@ -20,6 +20,8 @@ from src.tools.syllables import count_syllables
 GeneratorFn = Callable[[list[dict[str, str]]], str]
 RetrieverFn = Callable[..., list[dict[str, Any]]]
 
+_PUNCT_STRIP = ".,;:!?…\"'„”«»()[]—–-"
+
 _META_PREFIXES = (
     "bună",
     "iată",
@@ -50,14 +52,18 @@ class AgentConfig:
     base_url: str = "http://localhost:1234/v1"
     api_key: str = "lm-studio"
     adapter_path: str | None = None
+    load_in_4bit: bool = False
     temperature: float = 0.4
+    repetition_penalty: float = 1.0
     max_new_tokens: int = 1024
     timeout: float = 180.0
+    use_system_prompt: bool = True
 
     # ReAct loop settings
     max_iterations: int = 4
     syllable_tolerance: int = 0
     use_mcp_protocol: bool = True
+    anti_repeat: bool = True
 
     # RAG settings (aligned with Experiment 2 winner)
     use_rag: bool = True
@@ -83,6 +89,7 @@ class IterationTrace:
     passed: bool
     violation_score: int
     observation: str
+    repeated_previous: bool = False
 
 
 @dataclass
@@ -117,7 +124,7 @@ def _default_stub_retriever(
     chunk_size: int = 4,
     top_k: int = 3,
 ) -> list[dict[str, Any]]:
-    """Fallback retriever used until src.rag.retriever is merged on dev."""
+    """Fallback retriever used when src.rag.retriever is unavailable."""
     return []
 
 
@@ -169,9 +176,11 @@ class ReActLyricAgent:
         retriever_fn: RetrieverFn | None = None,
     ) -> None:
         self.config = config or AgentConfig()
+        self._custom_retriever = retriever_fn is not None
         self.retriever_fn = retriever_fn or _resolve_retriever()
         self._hf_model: Any = None
         self._hf_tokenizer: Any = None
+        self._repeat_retry = False
 
         if generator_fn is not None:
             self.generator_fn = generator_fn
@@ -187,13 +196,16 @@ class ReActLyricAgent:
 
     def _generate_openai_compatible(self, messages: list[dict[str, str]]) -> str:
         """Call a local OpenAI-compatible server (LM Studio, Ollama, vLLM)."""
-        payload = {
+        temp = self.config.temperature
+        payload: dict[str, Any] = {
             "model": self.config.model_name,
             "messages": messages,
-            "temperature": self.config.temperature,
+            "temperature": min(temp + 0.3, 1.0) if self._repeat_retry else temp,
             "max_tokens": self.config.max_new_tokens,
             "chat_template_kwargs": {"enable_thinking": False},
         }
+        if self._repeat_retry:
+            payload["frequency_penalty"] = 0.2
         headers = {"Authorization": f"Bearer {self.config.api_key}"}
         response = httpx.post(
             f"{self.config.base_url.rstrip('/')}/chat/completions",
@@ -206,20 +218,35 @@ class ReActLyricAgent:
         return data["choices"][0]["message"]["content"]
 
     def _generate_hf_local(self, messages: list[dict[str, str]]) -> str:
-        """Generate locally using HuggingFace Transformers + PEFT (Darius's QLoRA adapters)."""
+        """Generate locally using HuggingFace Transformers + optional PEFT/QLoRA adapters."""
+        import torch
+
         if self._hf_model is None or self._hf_tokenizer is None:
-            import torch
-            from peft import PeftModel
             from transformers import AutoModelForCausalLM, AutoTokenizer
 
             tokenizer_source = self.config.adapter_path or self.config.model_name
             self._hf_tokenizer = AutoTokenizer.from_pretrained(tokenizer_source)
+
+            model_kwargs: dict[str, Any] = {"device_map": "auto"}
+            if self.config.load_in_4bit:
+                from transformers import BitsAndBytesConfig
+
+                model_kwargs["quantization_config"] = BitsAndBytesConfig(
+                    load_in_4bit=True,
+                    bnb_4bit_quant_type="nf4",
+                    bnb_4bit_use_double_quant=True,
+                    bnb_4bit_compute_dtype=torch.float16,
+                )
+            else:
+                model_kwargs["torch_dtype"] = torch.float16
+
             base_model = AutoModelForCausalLM.from_pretrained(
                 self.config.model_name,
-                device_map="auto",
-                torch_dtype=torch.float16,
+                **model_kwargs,
             )
             if self.config.adapter_path:
+                from peft import PeftModel
+
                 self._hf_model = PeftModel.from_pretrained(
                     base_model, self.config.adapter_path
                 )
@@ -227,24 +254,40 @@ class ReActLyricAgent:
                 self._hf_model = base_model
             self._hf_model.eval()
 
-        import torch
-
         prompt_text = self._hf_tokenizer.apply_chat_template(
             messages, tokenize=False, add_generation_prompt=True
         )
-        inputs = self._hf_tokenizer(prompt_text, return_tensors="pt").to(
-            self._hf_model.device
+        # add_special_tokens=False prevents duplicating Llama 3.2's <|begin_of_text|> token.
+        inputs = self._hf_tokenizer(
+            prompt_text, return_tensors="pt", add_special_tokens=False
+        ).to(self._hf_model.device)
+
+        pad_token_id = (
+            self._hf_tokenizer.pad_token_id
+            if self._hf_tokenizer.pad_token_id is not None
+            else self._hf_tokenizer.eos_token_id
         )
+        gen_kwargs: dict[str, Any] = {
+            "max_new_tokens": self.config.max_new_tokens,
+            "pad_token_id": pad_token_id,
+            "use_cache": True,
+        }
+        if self._repeat_retry:
+            gen_kwargs["do_sample"] = True
+            gen_kwargs["temperature"] = min(max(self.config.temperature + 0.3, 0.4), 1.0)
+            gen_kwargs["repetition_penalty"] = max(self.config.repetition_penalty, 1.08)
+        else:
+            gen_kwargs["do_sample"] = self.config.temperature > 0
+            if gen_kwargs["do_sample"]:
+                gen_kwargs["temperature"] = self.config.temperature
+            if self.config.repetition_penalty != 1.0:
+                gen_kwargs["repetition_penalty"] = self.config.repetition_penalty
+
         with torch.no_grad():
-            outputs = self._hf_model.generate(
-                **inputs,
-                max_new_tokens=self.config.max_new_tokens,
-                do_sample=self.config.temperature > 0,
-                temperature=max(self.config.temperature, 1e-5),
-                pad_token_id=self._hf_tokenizer.eos_token_id,
-            )
+            outputs = self._hf_model.generate(**inputs, **gen_kwargs)
         generated_tokens = outputs[0][inputs["input_ids"].shape[-1] :]
-        return self._hf_tokenizer.decode(generated_tokens, skip_special_tokens=True)
+        text = self._hf_tokenizer.decode(generated_tokens, skip_special_tokens=True)
+        return text.replace("<|eot_id|>", "").replace("<|end_of_text|>", "").strip()
 
     @staticmethod
     def _run_coro(coro: Any) -> Any:
@@ -267,6 +310,11 @@ class ReActLyricAgent:
                 return check_rhyme(**arguments)
             if tool_name == "tool_analyze_sentiment":
                 return analyze_sentiment(**arguments)
+            if tool_name == "tool_retrieve_examples":
+                from src.rag.retriever import retrieve_context
+
+                examples = retrieve_context(**arguments)
+                return {"examples": examples, "count": len(examples)}
             raise ValueError(f"Unknown tool: {tool_name}")
 
         async def _invoke() -> dict[str, Any]:
@@ -421,7 +469,8 @@ class ReActLyricAgent:
                 endings = rhyme_report.get("endings", [])
                 for idx, tail in enumerate(endings):
                     if not tail:
-                        last_word = lines[idx].split()[-1] if lines[idx].split() else ""
+                        raw_last = lines[idx].split()[-1] if lines[idx].split() else ""
+                        last_word = raw_last.strip(_PUNCT_STRIP) or raw_last
                         violation_score += 2
                         issues.append(
                             f"- Versul {idx + 1} se termină cu cuvântul '{last_word}', "
@@ -467,6 +516,46 @@ class ReActLyricAgent:
             observation,
         )
 
+    def _retrieve_examples(
+        self,
+        prompt: str,
+        constraints: dict[str, Any],
+    ) -> list[dict[str, Any]]:
+        exp_lines: int | None = constraints.get("lines")
+        exp_scheme: str | None = constraints.get("rhyme_scheme")
+        exp_syllables: int | None = constraints.get("syllables_per_line")
+
+        if not self._custom_retriever and self.config.use_mcp_protocol:
+            payload = self._call_mcp_tool(
+                "tool_retrieve_examples",
+                {
+                    "query": prompt,
+                    "strategy": self.config.rag_strategy,
+                    "chunk_size": self.config.rag_chunk_size,
+                    "top_k": self.config.rag_top_k,
+                    "n_lines": exp_lines,
+                    "rhyme_scheme": exp_scheme,
+                    "syllables": exp_syllables,
+                },
+            )
+            return payload.get("examples", [])
+
+        sig = inspect.signature(self.retriever_fn)
+        kwargs: dict[str, Any] = {}
+        if "strategy" in sig.parameters:
+            kwargs["strategy"] = self.config.rag_strategy
+        if "chunk_size" in sig.parameters:
+            kwargs["chunk_size"] = self.config.rag_chunk_size
+        if "top_k" in sig.parameters:
+            kwargs["top_k"] = self.config.rag_top_k
+        if "n_lines" in sig.parameters and exp_lines is not None:
+            kwargs["n_lines"] = exp_lines
+        if "rhyme_scheme" in sig.parameters and exp_scheme:
+            kwargs["rhyme_scheme"] = exp_scheme
+        if "syllables" in sig.parameters and exp_syllables is not None:
+            kwargs["syllables"] = exp_syllables
+        return self.retriever_fn(prompt, **kwargs)
+
     def generate(
         self,
         prompt: str,
@@ -478,112 +567,126 @@ class ReActLyricAgent:
         exp_scheme: str | None = active_constraints.get("rhyme_scheme")
         max_lines = exp_lines or (len(exp_scheme) if exp_scheme else None)
 
-        # Step 0: Retrieve stylistic context via RAG
         examples: list[dict[str, Any]] = []
         if self.config.use_rag:
-            sig = inspect.signature(self.retriever_fn)
-            kwargs: dict[str, Any] = {}
-            if "strategy" in sig.parameters:
-                kwargs["strategy"] = self.config.rag_strategy
-            if "chunk_size" in sig.parameters:
-                kwargs["chunk_size"] = self.config.rag_chunk_size
-            if "top_k" in sig.parameters:
-                kwargs["top_k"] = self.config.rag_top_k
-            if "n_lines" in sig.parameters and exp_lines is not None:
-                kwargs["n_lines"] = exp_lines
-            if "rhyme_scheme" in sig.parameters and exp_scheme:
-                kwargs["rhyme_scheme"] = exp_scheme
-            if (
-                    "syllables" in sig.parameters
-                    and active_constraints.get("syllables_per_line") is not None
-            ):
-                kwargs["syllables"] = active_constraints["syllables_per_line"]
-            examples = self.retriever_fn(prompt, **kwargs)
+            examples = self._retrieve_examples(prompt, active_constraints)
 
-        messages: list[dict[str, str]] = [
-            {"role": "system", "content": self._build_system_prompt()},
+        messages: list[dict[str, str]] = []
+        if self.config.use_system_prompt:
+            messages.append({"role": "system", "content": self._build_system_prompt()})
+        messages.append(
             {
                 "role": "user",
                 "content": self._build_initial_user_prompt(
                     prompt, active_constraints, examples
                 ),
-            },
-        ]
+            }
+        )
 
         traces: list[IterationTrace] = []
         best_lines: list[str] = []
         best_score = 10**9
+        prev_lines: list[str] | None = None
 
-        for step in range(1, self.config.max_iterations + 1):
-            thought = (
-                f"Iterația {step}/{self.config.max_iterations}: "
-                + (
-                    f"generez strofa inițială folosind {len(examples)} exemple RAG."
-                    if step == 1
-                    else "rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP."
-                )
-            )
-
-            raw_output = self.generator_fn(messages)
-            candidate_lines = clean_lyric_lines(raw_output, max_lines=max_lines)
-
-            (
-                syl_rep,
-                rhyme_rep,
-                sent_rep,
-                line_ok,
-                syl_ok,
-                rhyme_ok,
-                score,
-                observation,
-            ) = self._verify_candidate(candidate_lines, active_constraints)
-
-            passed = line_ok and syl_ok and rhyme_ok
-            traces.append(
-                IterationTrace(
-                    iteration=step,
-                    thought=thought,
-                    raw_generation=raw_output,
-                    candidate_lines=candidate_lines,
-                    syllable_report=syl_rep,
-                    rhyme_report=rhyme_rep,
-                    sentiment_report=sent_rep,
-                    line_count_ok=line_ok,
-                    syllables_ok=syl_ok,
-                    rhyme_ok=rhyme_ok,
-                    passed=passed,
-                    violation_score=score,
-                    observation=observation,
-                )
-            )
-
-            if candidate_lines and score < best_score:
-                best_score = score
-                best_lines = candidate_lines
-
-            if passed:
-                return AgentResult(
-                    prompt=prompt,
-                    constraints=active_constraints,
-                    lines=candidate_lines,
-                    lyrics_text="\n".join(candidate_lines),
-                    passed=True,
-                    iterations_used=step,
-                    retrieved_examples=examples,
-                    trace=traces,
+        self._repeat_retry = False
+        try:
+            for step in range(1, self.config.max_iterations + 1):
+                thought = (
+                    f"Iterația {step}/{self.config.max_iterations}: "
+                    + (
+                        f"generez strofa inițială folosind {len(examples)} exemple RAG."
+                        if step == 1
+                        else (
+                            "reîncerc rescrierea cu variație crescută după repetiția anterioară."
+                            if self._repeat_retry
+                            else "rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP."
+                        )
+                    )
                 )
 
-            messages.append({"role": "assistant", "content": "\n".join(candidate_lines) or raw_output})
-            messages.append(
-                {
-                    "role": "user",
-                    "content": (
-                        f"{observation}\n\n"
-                        "Rescrie strofa astfel încât să repari TOATE problemele de mai sus. "
-                        "Returnează STRICT versurile finale, fără explicații."
-                    ),
-                }
-            )
+                raw_output = self.generator_fn(messages)
+                candidate_lines = clean_lyric_lines(raw_output, max_lines=max_lines)
+                repeated_previous = (
+                    prev_lines is not None
+                    and bool(candidate_lines)
+                    and [line.strip().lower() for line in candidate_lines]
+                    == [line.strip().lower() for line in prev_lines]
+                )
+                prev_lines = candidate_lines
+
+                (
+                    syl_rep,
+                    rhyme_rep,
+                    sent_rep,
+                    line_ok,
+                    syl_ok,
+                    rhyme_ok,
+                    score,
+                    observation,
+                ) = self._verify_candidate(candidate_lines, active_constraints)
+
+                passed = line_ok and syl_ok and rhyme_ok
+                traces.append(
+                    IterationTrace(
+                        iteration=step,
+                        thought=thought,
+                        raw_generation=raw_output,
+                        candidate_lines=candidate_lines,
+                        syllable_report=syl_rep,
+                        rhyme_report=rhyme_rep,
+                        sentiment_report=sent_rep,
+                        line_count_ok=line_ok,
+                        syllables_ok=syl_ok,
+                        rhyme_ok=rhyme_ok,
+                        passed=passed,
+                        violation_score=score,
+                        observation=observation,
+                        repeated_previous=repeated_previous,
+                    )
+                )
+
+                if candidate_lines and score < best_score:
+                    best_score = score
+                    best_lines = candidate_lines
+
+                if passed:
+                    return AgentResult(
+                        prompt=prompt,
+                        constraints=active_constraints,
+                        lines=candidate_lines,
+                        lyrics_text="\n".join(candidate_lines),
+                        passed=True,
+                        iterations_used=step,
+                        retrieved_examples=examples,
+                        trace=traces,
+                    )
+
+                self._repeat_retry = bool(repeated_previous and self.config.anti_repeat)
+                repeat_note = (
+                    "\n\nATENȚIE: Ai repetat exact varianta anterioară fără să o modifici! "
+                    "Nu copia versurile de mai sus: schimbă formularea și cuvintele de la finalul versurilor greșite."
+                    if repeated_previous
+                    else ""
+                )
+
+                messages.append(
+                    {
+                        "role": "assistant",
+                        "content": "\n".join(candidate_lines) or raw_output,
+                    }
+                )
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": (
+                            f"{observation}{repeat_note}\n\n"
+                            "Rescrie strofa astfel încât să repari TOATE problemele de mai sus. "
+                            "Returnează STRICT versurile finale, fără explicații."
+                        ),
+                    }
+                )
+        finally:
+            self._repeat_retry = False
 
         return AgentResult(
             prompt=prompt,

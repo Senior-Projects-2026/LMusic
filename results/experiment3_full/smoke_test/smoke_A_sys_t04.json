@@ -1,0 +1,1118 @@
+{
+  "summary": {
+    "backend": "hf_local",
+    "model_name": "unsloth/Llama-3.2-3B-Instruct",
+    "adapter_path": "adapters/llama-3.2-3b-lyrics-qlora",
+    "load_in_4bit": false,
+    "temperature": 0.4,
+    "max_new_tokens": 1024,
+    "use_system_prompt": true,
+    "rag_enabled": false,
+    "rag_strategy": null,
+    "rag_chunk_size": null,
+    "rag_top_k": null,
+    "rag_cache": null,
+    "max_iterations": 4,
+    "syllable_tolerance": 0,
+    "total_prompts": 3,
+    "first_pass_pct": 0.0,
+    "post_react_pass_pct": 0.0,
+    "avg_iterations": 4.0
+  },
+  "results": [
+    {
+      "id": 1,
+      "theme": "dragoste tristă",
+      "prompt": "4 versuri, rimă încrucișată, 8 silabe: un refren trist despre o dragoste care s-a terminat. Mă ajuți?",
+      "constraints": {
+        "rhyme_scheme": "ABAB",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "lines": [
+        "Și cum se-ntinde-n largul mare",
+        "Marea, ca o mână de vânt,",
+        "În zori de zi, ea se-ntinde-n mare",
+        "Și-n zori de zi se-ntinde-n zare."
+      ],
+      "lyrics_text": "Și cum se-ntinde-n largul mare\nMarea, ca o mână de vânt,\nÎn zori de zi, ea se-ntinde-n mare\nȘi-n zori de zi se-ntinde-n zare.",
+      "passed": false,
+      "iterations_used": 4,
+      "retrieved_examples": [],
+      "trace": [
+        {
+          "iteration": 1,
+          "thought": "Iterația 1/4: generez strofa inițială folosind 0 exemple RAG.",
+          "raw_generation": "Și cum se-ntinde-n largul mare\nMarea, ca o mână de vânt,\nÎn zori de zi, ea se-ntinde-n mare\nȘi-n zori de zi se-ntinde-n zare.",
+          "candidate_lines": [
+            "Și cum se-ntinde-n largul mare",
+            "Marea, ca o mână de vânt,",
+            "În zori de zi, ea se-ntinde-n mare",
+            "Și-n zori de zi se-ntinde-n zare."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și cum se-ntinde-n largul mare",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Marea, ca o mână de vânt,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 2,
+                "text": "În zori de zi, ea se-ntinde-n mare",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Și-n zori de zi se-ntinde-n zare.",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABAB",
+            "endings": [
+              "a r e",
+              "1 n t",
+              "a r e",
+              "a r e"
+            ],
+            "failed_pairs": [
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 3,
+                "expected_ending": "1 n t",
+                "actual_ending": "a r e"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 6,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și cum se-ntinde-n largul mare\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 3 (\"În zori de zi, ea se-ntinde-n mare\") are 10 silabe în loc de 8 (cu 2 silabe în plus).\n- Versul 4 (\"Și-n zori de zi se-ntinde-n zare.\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Schema de rimă ABAB (eticheta 'B') este încălcată: versul 4 (\"Și-n zori de zi se-ntinde-n zare.\", terminație fonetică [a r e]) nu rimează cu versul 2 (\"Marea, ca o mână de vânt,\", terminație [1 n t]).",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 2,
+          "thought": "Iterația 2/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și cum se-ntinde-n largul mare\nMarea, ca o mână de vânt,\nÎn zori de zi ea se-ntinde mare\nȘi se-ntinde în zori de zare.",
+          "candidate_lines": [
+            "Și cum se-ntinde-n largul mare",
+            "Marea, ca o mână de vânt,",
+            "În zori de zi ea se-ntinde mare",
+            "Și se-ntinde în zori de zare."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și cum se-ntinde-n largul mare",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Marea, ca o mână de vânt,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 2,
+                "text": "În zori de zi ea se-ntinde mare",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Și se-ntinde în zori de zare.",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABAB",
+            "endings": [
+              "a r e",
+              "1 n t",
+              "a r e",
+              "a r e"
+            ],
+            "failed_pairs": [
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 3,
+                "expected_ending": "1 n t",
+                "actual_ending": "a r e"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 6,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și cum se-ntinde-n largul mare\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 3 (\"În zori de zi ea se-ntinde mare\") are 10 silabe în loc de 8 (cu 2 silabe în plus).\n- Versul 4 (\"Și se-ntinde în zori de zare.\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Schema de rimă ABAB (eticheta 'B') este încălcată: versul 4 (\"Și se-ntinde în zori de zare.\", terminație fonetică [a r e]) nu rimează cu versul 2 (\"Marea, ca o mână de vânt,\", terminație [1 n t]).",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 3,
+          "thought": "Iterația 3/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și cum se-ntinde pe largul mare\nMarea, ca o mână de vânt,\nÎn zori de zi ea se-ntinde mare\nȘi se-ntinde în zori de zare.",
+          "candidate_lines": [
+            "Și cum se-ntinde pe largul mare",
+            "Marea, ca o mână de vânt,",
+            "În zori de zi ea se-ntinde mare",
+            "Și se-ntinde în zori de zare."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și cum se-ntinde pe largul mare",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Marea, ca o mână de vânt,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 2,
+                "text": "În zori de zi ea se-ntinde mare",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Și se-ntinde în zori de zare.",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABAB",
+            "endings": [
+              "a r e",
+              "1 n t",
+              "a r e",
+              "a r e"
+            ],
+            "failed_pairs": [
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 3,
+                "expected_ending": "1 n t",
+                "actual_ending": "a r e"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 7,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și cum se-ntinde pe largul mare\") are 10 silabe în loc de 8 (cu 2 silabe în plus).\n- Versul 3 (\"În zori de zi ea se-ntinde mare\") are 10 silabe în loc de 8 (cu 2 silabe în plus).\n- Versul 4 (\"Și se-ntinde în zori de zare.\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Schema de rimă ABAB (eticheta 'B') este încălcată: versul 4 (\"Și se-ntinde în zori de zare.\", terminație fonetică [a r e]) nu rimează cu versul 2 (\"Marea, ca o mână de vânt,\", terminație [1 n t]).",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 4,
+          "thought": "Iterația 4/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și cum se-ntinde pe largul mare\nMarea, ca o mână de vânt,\nÎn zori de zi ea se-ntinde mare\nȘi se-ntinde în zori de zare.",
+          "candidate_lines": [
+            "Și cum se-ntinde pe largul mare",
+            "Marea, ca o mână de vânt,",
+            "În zori de zi ea se-ntinde mare",
+            "Și se-ntinde în zori de zare."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și cum se-ntinde pe largul mare",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 1,
+                "text": "Marea, ca o mână de vânt,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 2,
+                "text": "În zori de zi ea se-ntinde mare",
+                "actual_syllables": 10,
+                "target_syllables": 8,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Și se-ntinde în zori de zare.",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABAB",
+            "endings": [
+              "a r e",
+              "1 n t",
+              "a r e",
+              "a r e"
+            ],
+            "failed_pairs": [
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 3,
+                "expected_ending": "1 n t",
+                "actual_ending": "a r e"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "neutru",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 7,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 1 (\"Și cum se-ntinde pe largul mare\") are 10 silabe în loc de 8 (cu 2 silabe în plus).\n- Versul 3 (\"În zori de zi ea se-ntinde mare\") are 10 silabe în loc de 8 (cu 2 silabe în plus).\n- Versul 4 (\"Și se-ntinde în zori de zare.\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Schema de rimă ABAB (eticheta 'B') este încălcată: versul 4 (\"Și se-ntinde în zori de zare.\", terminație fonetică [a r e]) nu rimează cu versul 2 (\"Marea, ca o mână de vânt,\", terminație [1 n t]).",
+          "repeated_previous": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "theme": "sfârșit de vară",
+      "prompt": "Fac o piesă pop pentru vară și am nevoie de o strofă, 4 versuri cu rimă AABB și 10 silabe pe vers, despre cum se termină vacanța. Să aibă ritm alert.",
+      "constraints": {
+        "rhyme_scheme": "AABB",
+        "lines": 4,
+        "syllables_per_line": 10
+      },
+      "lines": [
+        "Și-ntr-o dimineață, când se-ntinde",
+        "A noastre lume, cu soarele-n zare,",
+        "Am fost singură, și-am stat să mă-ndure",
+        "De-așa de multe zile de soare."
+      ],
+      "lyrics_text": "Și-ntr-o dimineață, când se-ntinde\nA noastre lume, cu soarele-n zare,\nAm fost singură, și-am stat să mă-ndure\nDe-așa de multe zile de soare.",
+      "passed": false,
+      "iterations_used": 4,
+      "retrieved_examples": [],
+      "trace": [
+        {
+          "iteration": 1,
+          "thought": "Iterația 1/4: generez strofa inițială folosind 0 exemple RAG.",
+          "raw_generation": "Și-ntr-o dimineață, când se-ntinde\nA noastre lume, cu soarele-n zare,\nAm fost singură, și-am stat să mă-ndure\nDe-așa de multe zile de soare.",
+          "candidate_lines": [
+            "Și-ntr-o dimineață, când se-ntinde",
+            "A noastre lume, cu soarele-n zare,",
+            "Am fost singură, și-am stat să mă-ndure",
+            "De-așa de multe zile de soare."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o dimineață, când se-ntinde",
+                "actual_syllables": 10,
+                "target_syllables": 10,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 1,
+                "text": "A noastre lume, cu soarele-n zare,",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Am fost singură, și-am stat să mă-ndure",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "De-așa de multe zile de soare.",
+                "actual_syllables": 10,
+                "target_syllables": 10,
+                "difference": 0,
+                "matched": true
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "AABB",
+            "endings": [
+              "",
+              "a r e",
+              "",
+              "a r e"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 1,
+                "expected_ending": "",
+                "actual_ending": "a r e"
+              },
+              {
+                "label": "B",
+                "expected_line": 2,
+                "actual_line": 3,
+                "expected_ending": "",
+                "actual_ending": "a r e"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "melancolic",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 6,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 2 (\"A noastre lume, cu soarele-n zare,\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 3 (\"Am fost singură, și-am stat să mă-ndure\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 1 se termină cu cuvântul 'se-ntinde', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.\n- Versul 3 se termină cu cuvântul 'mă-ndure', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 2,
+          "thought": "Iterația 2/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și-ntr-o dimineață, când se-ntinde\nA noastre lume, cu soarele-n zare,\nAm fost singură, și-am stat să mă-nfioară\nDe-așa de multe zile de soare.",
+          "candidate_lines": [
+            "Și-ntr-o dimineață, când se-ntinde",
+            "A noastre lume, cu soarele-n zare,",
+            "Am fost singură, și-am stat să mă-nfioară",
+            "De-așa de multe zile de soare."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o dimineață, când se-ntinde",
+                "actual_syllables": 10,
+                "target_syllables": 10,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 1,
+                "text": "A noastre lume, cu soarele-n zare,",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Am fost singură, și-am stat să mă-nfioară",
+                "actual_syllables": 12,
+                "target_syllables": 10,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "De-așa de multe zile de soare.",
+                "actual_syllables": 10,
+                "target_syllables": 10,
+                "difference": 0,
+                "matched": true
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "AABB",
+            "endings": [
+              "",
+              "a r e",
+              "",
+              "a r e"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 1,
+                "expected_ending": "",
+                "actual_ending": "a r e"
+              },
+              {
+                "label": "B",
+                "expected_line": 2,
+                "actual_line": 3,
+                "expected_ending": "",
+                "actual_ending": "a r e"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "melancolic",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 7,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 2 (\"A noastre lume, cu soarele-n zare,\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 3 (\"Am fost singură, și-am stat să mă-nfioară\") are 12 silabe în loc de 10 (cu 2 silabe în plus).\n- Versul 1 se termină cu cuvântul 'se-ntinde', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.\n- Versul 3 se termină cu cuvântul 'mă-nfioară', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 3,
+          "thought": "Iterația 3/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și-ntr-o dimineață, când se-ntinde\nA noastre lume, cu soarele-n zare,\nAm fost singură, și-am stat să mă-nfioară\nDe-așa de multe zile de soare.",
+          "candidate_lines": [
+            "Și-ntr-o dimineață, când se-ntinde",
+            "A noastre lume, cu soarele-n zare,",
+            "Am fost singură, și-am stat să mă-nfioară",
+            "De-așa de multe zile de soare."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o dimineață, când se-ntinde",
+                "actual_syllables": 10,
+                "target_syllables": 10,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 1,
+                "text": "A noastre lume, cu soarele-n zare,",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Am fost singură, și-am stat să mă-nfioară",
+                "actual_syllables": 12,
+                "target_syllables": 10,
+                "difference": 2,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "De-așa de multe zile de soare.",
+                "actual_syllables": 10,
+                "target_syllables": 10,
+                "difference": 0,
+                "matched": true
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "AABB",
+            "endings": [
+              "",
+              "a r e",
+              "",
+              "a r e"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 1,
+                "expected_ending": "",
+                "actual_ending": "a r e"
+              },
+              {
+                "label": "B",
+                "expected_line": 2,
+                "actual_line": 3,
+                "expected_ending": "",
+                "actual_ending": "a r e"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "melancolic",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 7,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 2 (\"A noastre lume, cu soarele-n zare,\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 3 (\"Am fost singură, și-am stat să mă-nfioară\") are 12 silabe în loc de 10 (cu 2 silabe în plus).\n- Versul 1 se termină cu cuvântul 'se-ntinde', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.\n- Versul 3 se termină cu cuvântul 'mă-nfioară', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.",
+          "repeated_previous": true
+        },
+        {
+          "iteration": 4,
+          "thought": "Iterația 4/4: reîncerc rescrierea cu variație crescută după repetiția anterioară.",
+          "raw_generation": "Și-ntr-o dimineață, când se-ntinde\nA noastre lume, cu soarele-n zare,\nAm fost singură, și-am stat să morminte\nDe-așa de multe zile de soare.",
+          "candidate_lines": [
+            "Și-ntr-o dimineață, când se-ntinde",
+            "A noastre lume, cu soarele-n zare,",
+            "Am fost singură, și-am stat să morminte",
+            "De-așa de multe zile de soare."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și-ntr-o dimineață, când se-ntinde",
+                "actual_syllables": 10,
+                "target_syllables": 10,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 1,
+                "text": "A noastre lume, cu soarele-n zare,",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "Am fost singură, și-am stat să morminte",
+                "actual_syllables": 11,
+                "target_syllables": 10,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "De-așa de multe zile de soare.",
+                "actual_syllables": 10,
+                "target_syllables": 10,
+                "difference": 0,
+                "matched": true
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "AABB",
+            "endings": [
+              "",
+              "a r e",
+              "i n t e",
+              "a r e"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 1,
+                "expected_ending": "",
+                "actual_ending": "a r e"
+              },
+              {
+                "label": "B",
+                "expected_line": 2,
+                "actual_line": 3,
+                "expected_ending": "i n t e",
+                "actual_ending": "a r e"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "melancolic",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 6,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 2 (\"A noastre lume, cu soarele-n zare,\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 3 (\"Am fost singură, și-am stat să morminte\") are 11 silabe în loc de 10 (cu 1 silabe în plus).\n- Versul 1 se termină cu cuvântul 'se-ntinde', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.\n- Schema de rimă AABB (eticheta 'B') este încălcată: versul 4 (\"De-așa de multe zile de soare.\", terminație fonetică [a r e]) nu rimează cu versul 3 (\"Am fost singură, și-am stat să morminte\", terminație [i n t e]).",
+          "repeated_previous": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "theme": "ploaie",
+      "prompt": "Rimă îmbrățișată, 4 versuri, 8 silabe. Tema: ploaia.",
+      "constraints": {
+        "rhyme_scheme": "ABBA",
+        "lines": 4,
+        "syllables_per_line": 8
+      },
+      "lines": [
+        "Și când ploaia cade din nori,",
+        "Zgomot de clopot de minte,",
+        "E ca și când se-ntunecă",
+        "Într-o zi de toamnă lină."
+      ],
+      "lyrics_text": "Și când ploaia cade din nori,\nZgomot de clopot de minte,\nE ca și când se-ntunecă\nÎntr-o zi de toamnă lină.",
+      "passed": false,
+      "iterations_used": 4,
+      "retrieved_examples": [],
+      "trace": [
+        {
+          "iteration": 1,
+          "thought": "Iterația 1/4: generez strofa inițială folosind 0 exemple RAG.",
+          "raw_generation": "Și când ploaia cade din nori,\nZgomot de clopot de morminte,\nE ca și când se-ntunecă nori\nÎntr-o zi de toamnă grea.",
+          "candidate_lines": [
+            "Și când ploaia cade din nori,",
+            "Zgomot de clopot de morminte,",
+            "E ca și când se-ntunecă nori",
+            "Într-o zi de toamnă grea."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și când ploaia cade din nori,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 1,
+                "text": "Zgomot de clopot de morminte,",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "E ca și când se-ntunecă nori",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Într-o zi de toamnă grea.",
+                "actual_syllables": 7,
+                "target_syllables": 8,
+                "difference": -1,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABBA",
+            "endings": [
+              "o r i_0",
+              "i n t e",
+              "o r i_0",
+              "a"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 3,
+                "expected_ending": "o r i_0",
+                "actual_ending": "a"
+              },
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 2,
+                "expected_ending": "i n t e",
+                "actual_ending": "o r i_0"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "melancolic",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 7,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 2 (\"Zgomot de clopot de morminte,\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 3 (\"E ca și când se-ntunecă nori\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 4 (\"Într-o zi de toamnă grea.\") are 7 silabe în loc de 8 (cu 1 silabe în minus).\n- Schema de rimă ABBA (eticheta 'A') este încălcată: versul 4 (\"Într-o zi de toamnă grea.\", terminație fonetică [a]) nu rimează cu versul 1 (\"Și când ploaia cade din nori,\", terminație [o r i_0]).\n- Schema de rimă ABBA (eticheta 'B') este încălcată: versul 3 (\"E ca și când se-ntunecă nori\", terminație fonetică [o r i_0]) nu rimează cu versul 2 (\"Zgomot de clopot de morminte,\", terminație [i n t e]).",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 2,
+          "thought": "Iterația 2/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și când ploaia cade din nori,\nZgomot de clopot de morminte,\nE ca și când se-ntunecă nori,\nÎntr-o zi de toamnă grea.",
+          "candidate_lines": [
+            "Și când ploaia cade din nori,",
+            "Zgomot de clopot de morminte,",
+            "E ca și când se-ntunecă nori,",
+            "Într-o zi de toamnă grea."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și când ploaia cade din nori,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 1,
+                "text": "Zgomot de clopot de morminte,",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 2,
+                "text": "E ca și când se-ntunecă nori,",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Într-o zi de toamnă grea.",
+                "actual_syllables": 7,
+                "target_syllables": 8,
+                "difference": -1,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABBA",
+            "endings": [
+              "o r i_0",
+              "i n t e",
+              "o r i_0",
+              "a"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 3,
+                "expected_ending": "o r i_0",
+                "actual_ending": "a"
+              },
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 2,
+                "expected_ending": "i n t e",
+                "actual_ending": "o r i_0"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "melancolic",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 7,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 2 (\"Zgomot de clopot de morminte,\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 3 (\"E ca și când se-ntunecă nori,\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 4 (\"Într-o zi de toamnă grea.\") are 7 silabe în loc de 8 (cu 1 silabe în minus).\n- Schema de rimă ABBA (eticheta 'A') este încălcată: versul 4 (\"Într-o zi de toamnă grea.\", terminație fonetică [a]) nu rimează cu versul 1 (\"Și când ploaia cade din nori,\", terminație [o r i_0]).\n- Schema de rimă ABBA (eticheta 'B') este încălcată: versul 3 (\"E ca și când se-ntunecă nori,\", terminație fonetică [o r i_0]) nu rimează cu versul 2 (\"Zgomot de clopot de morminte,\", terminație [i n t e]).",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 3,
+          "thought": "Iterația 3/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și când ploaia cade din nori,\nZgomot de clopot de minte,\nE ca și când se-ntunecă nori,\nÎntr-o zi de toamnă grea.",
+          "candidate_lines": [
+            "Și când ploaia cade din nori,",
+            "Zgomot de clopot de minte,",
+            "E ca și când se-ntunecă nori,",
+            "Într-o zi de toamnă grea."
+          ],
+          "syllable_report": {
+            "passed": false,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și când ploaia cade din nori,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 1,
+                "text": "Zgomot de clopot de minte,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 2,
+                "text": "E ca și când se-ntunecă nori,",
+                "actual_syllables": 9,
+                "target_syllables": 8,
+                "difference": 1,
+                "matched": false
+              },
+              {
+                "line_index": 3,
+                "text": "Într-o zi de toamnă grea.",
+                "actual_syllables": 7,
+                "target_syllables": 8,
+                "difference": -1,
+                "matched": false
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABBA",
+            "endings": [
+              "o r i_0",
+              "i n t e",
+              "o r i_0",
+              "a"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 3,
+                "expected_ending": "o r i_0",
+                "actual_ending": "a"
+              },
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 2,
+                "expected_ending": "i n t e",
+                "actual_ending": "o r i_0"
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "melancolic",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": false,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 6,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 3 (\"E ca și când se-ntunecă nori,\") are 9 silabe în loc de 8 (cu 1 silabe în plus).\n- Versul 4 (\"Într-o zi de toamnă grea.\") are 7 silabe în loc de 8 (cu 1 silabe în minus).\n- Schema de rimă ABBA (eticheta 'A') este încălcată: versul 4 (\"Într-o zi de toamnă grea.\", terminație fonetică [a]) nu rimează cu versul 1 (\"Și când ploaia cade din nori,\", terminație [o r i_0]).\n- Schema de rimă ABBA (eticheta 'B') este încălcată: versul 3 (\"E ca și când se-ntunecă nori,\", terminație fonetică [o r i_0]) nu rimează cu versul 2 (\"Zgomot de clopot de minte,\", terminație [i n t e]).",
+          "repeated_previous": false
+        },
+        {
+          "iteration": 4,
+          "thought": "Iterația 4/4: rescriu strofa pentru a corecta abaterile de silabe/rimă semnalate de MCP.",
+          "raw_generation": "Și când ploaia cade din nori,\nZgomot de clopot de minte,\nE ca și când se-ntunecă\nÎntr-o zi de toamnă lină.",
+          "candidate_lines": [
+            "Și când ploaia cade din nori,",
+            "Zgomot de clopot de minte,",
+            "E ca și când se-ntunecă",
+            "Într-o zi de toamnă lină."
+          ],
+          "syllable_report": {
+            "passed": true,
+            "line_count": 4,
+            "lines": [
+              {
+                "line_index": 0,
+                "text": "Și când ploaia cade din nori,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 1,
+                "text": "Zgomot de clopot de minte,",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 2,
+                "text": "E ca și când se-ntunecă",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              },
+              {
+                "line_index": 3,
+                "text": "Într-o zi de toamnă lină.",
+                "actual_syllables": 8,
+                "target_syllables": 8,
+                "difference": 0,
+                "matched": true
+              }
+            ]
+          },
+          "rhyme_report": {
+            "passed": false,
+            "scheme": "ABBA",
+            "endings": [
+              "o r i_0",
+              "i n t e",
+              "",
+              "i n @"
+            ],
+            "failed_pairs": [
+              {
+                "label": "A",
+                "expected_line": 0,
+                "actual_line": 3,
+                "expected_ending": "o r i_0",
+                "actual_ending": "i n @"
+              },
+              {
+                "label": "B",
+                "expected_line": 1,
+                "actual_line": 2,
+                "expected_ending": "i n t e",
+                "actual_ending": ""
+              }
+            ]
+          },
+          "sentiment_report": {
+            "advisory": true,
+            "detected_mood": "melancolic",
+            "target_mood": null,
+            "aligned": true
+          },
+          "line_count_ok": true,
+          "syllables_ok": true,
+          "rhyme_ok": false,
+          "passed": false,
+          "violation_score": 4,
+          "observation": "Verificarea deterministă MCP a detectat următoarele erori:\n- Versul 3 se termină cu cuvântul 'se-ntunecă', care nu poate fi validat fonetic pentru rimă (cuvânt necunoscut sau accent ambiguu). Înlocuiește ultimul cuvânt cu unul clar în limba română.\n- Schema de rimă ABBA (eticheta 'A') este încălcată: versul 4 (\"Într-o zi de toamnă lină.\", terminație fonetică [i n @]) nu rimează cu versul 1 (\"Și când ploaia cade din nori,\", terminație [o r i_0]).",
+          "repeated_previous": false
+        }
+      ]
+    }
+  ]
+}
