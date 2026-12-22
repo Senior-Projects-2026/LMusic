@@ -96,6 +96,7 @@ def test_tool_returns_examples(in_memory_retriever):
             "top_k": 2,
         }
     )
-    examples = out["result"] if isinstance(out, dict) and "result" in out else out
+    examples = out["examples"]
+    assert out["count"] == len(examples)
     assert isinstance(examples, list) and 1 <= len(examples) <= 2
     assert "text" in examples[0] and "author" in examples[0]
