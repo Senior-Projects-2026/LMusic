@@ -11,7 +11,7 @@ Experiment 2.
 request ──► retriever ──► Qdrant (dense + BM25, RRF) ──► 3 stanzas ──► agent prompt
              │  standard : query as is, form filters
              │  hyde     : LLM writes a hypothetical stanza, search with it
-             │  evaluator: LLM grades top-8, rewrites the query once if needed
+             │  evaluator: LLM grades top-10, rewrites the query once if needed
 ```
 
 * **Corpus**: public-domain poems from Romanian Wikisource (authors who
@@ -112,6 +112,26 @@ Experiment 2.
 An index built before the per-folder layout is moved, without re-embedding,
 with `python scripts/split_qdrant.py`.
 
+### 2.5 Add your own texts
+
+One UTF-8 `.txt` file per text, with a blank line between stanzas. LM Studio
+must run with the embedding model loaded; the corpus is not re-embedded.
+
+```bash
+python -m src.rag.ingest song.txt --title "Cântec" --author "Ana"
+python -m src.rag.ingest --list
+python -m src.rag.ingest --remove --title "Cântec" --author "Ana"
+python -m src.rag.ingest --restore
+```
+
+Texts go into the natural stanzas and the 8-line chunks (`--chunks` selects
+others). From Python: `src.rag.ingest.ingest_text(text, title, author)`.
+Added texts are kept in `data/raw/user/poems.jsonl` and never reach git. After
+`indexer --recreate`, `--restore` puts them back. Remove them before re-running
+an experiment, so results stay comparable. Add only texts you may use.
+
+### 2.6 What is committed
+
 `data/raw/` stays local. `data/corpus/*.jsonl` and `bm25_params*.json` are
 public domain and are committed, so teammates only run step 3.
 
@@ -130,9 +150,10 @@ public domain and are committed, so teammates only run step 3.
 | `src/rag/wikitext.py` | wikitext `<poem>` → clean stanzas | 2 ✅ |
 | `src/rag/annotate.py` | syllables, rhyme scheme per stanza | 2 ✅ |
 | `src/rag/indexer.py` | corpus → Qdrant | 2 ✅ |
+| `src/rag/ingest.py` | add, list, remove and restore user texts | 5 ✅ |
 | `src/rag/retriever.py` | 3 strategies, `retrieve_context()` | 3 ✅ |
-| `scripts/evaluate_rag.py` | Experiment 2 | 4 |
-| `src/mcp_server.py` | `tool_retrieve_examples` | 5 |
+| `scripts/evaluate_rag.py` | Experiment 2 | 4 ✅ |
+| `src/mcp_server.py` | `tool_retrieve_examples` | 5 ✅ |
 
 ## 4. Steps and PRs
 
